@@ -1,0 +1,243 @@
+---
+import {
+  DEFAULT_BRIEF,
+  roles,
+  needs,
+  stages,
+  languages,
+  offers,
+  paths,
+  steps,
+  fit,
+  findById,
+  resolveOfferId,
+  resolveStartText,
+  computeBriefCode,
+  briefSentence,
+  briefLinks,
+} from "../data/work-with-me.js";
+
+const defaultRole = findById(roles, DEFAULT_BRIEF.roleId);
+const defaultNeed = findById(needs, DEFAULT_BRIEF.needId);
+const defaultStage = findById(stages, DEFAULT_BRIEF.stageId);
+const defaultOffer = findById(offers, resolveOfferId(defaultRole.id, defaultNeed.id));
+const defaultSentence = briefSentence(defaultRole, defaultNeed, defaultStage);
+const defaultLinks = briefLinks(defaultSentence, defaultOffer, DEFAULT_BRIEF.langId);
+const defaultCode = computeBriefCode(defaultRole.id, defaultNeed.id, defaultStage.id, DEFAULT_BRIEF.langId);
+const defaultStart = resolveStartText(defaultOffer, defaultStage.id);
+
+function pathHref(path) {
+  const role = findById(roles, path.roleId);
+  const need = findById(needs, path.needId);
+  const stage = findById(stages, path.stageId);
+  const offer = findById(offers, path.offerId);
+  return briefLinks(briefSentence(role, need, stage), offer).cal;
+}
+
+function isExternal(href) {
+  return href.startsWith("http") || href.endsWith(".pdf");
+}
+---
+
+<section id="work-with-me" class="workwith" aria-labelledby="workwith-heading" data-section-accent="primary" data-brief>
+  <div class="workwith__intro" data-animate="fade-up">
+    <div class="workwith__eyebrow-row">
+      <span class="workwith__eyebrow">Builds · Advisory · Mentorship</span>
+      <span class="workwith__arabic" lang="ar" dir="rtl">لنعمل معاً</span>
+    </div>
+    <h2 id="workwith-heading" class="workwith__heading">Work with me</h2>
+    <p class="workwith__lede">Finish one sentence or pick a path below. You'll get a clear starting point backed by real work I've shipped.</p>
+    <p class="workwith__meta">
+      <span class="workwith__meta-dot" aria-hidden="true"></span>
+      <span>Taking select builds &amp; advisory · Amman (GMT+3) &amp; Remote Worldwide · English &amp; العربية</span>
+    </p>
+  </div>
+
+  <div class="workwith__sheet" data-animate="fade-up">
+    <div class="workwith__studio">
+      <div class="workwith__studio-bar">
+        <span class="workwith__code">WORK ORDER · NO. <span data-brief-code>{defaultCode}</span></span>
+        <div class="workwith__langs" role="group" aria-label="Preferred language">
+          {languages.map((lang) => (
+            <button
+              type="button"
+              class="workwith__lang-btn"
+              data-brief-lang={lang.id}
+              aria-pressed={lang.id === DEFAULT_BRIEF.langId ? "true" : "false"}
+              lang={lang.ar ? "ar" : undefined}
+            >{lang.label}</button>
+          ))}
+        </div>
+      </div>
+
+      <form class="workwith__sentence-form">
+        <p class="workwith__sentence">
+          <span class="workwith__say">I'm</span>
+          <select class="workwith__blank" id="brief-role" data-brief-role aria-label="Who you are">
+            {roles.map((role) => (
+              <option value={role.id} selected={role.id === defaultRole.id}>{role.label}</option>
+            ))}
+          </select>
+          <span class="workwith__say">and I need</span>
+          <span class="workwith__clause">
+            <select class="workwith__blank" id="brief-need" data-brief-need aria-label="What you need">
+              {needs.map((need) => (
+                <option value={need.id} selected={need.id === defaultNeed.id}>{need.label}</option>
+              ))}
+            </select>
+            <span class="workwith__period" aria-hidden="true">.</span>
+          </span>
+          <span class="workwith__line">
+            <span class="workwith__say">Right now I'm</span>
+            <span class="workwith__clause">
+              <select class="workwith__blank" id="brief-stage" data-brief-stage aria-label="Where things stand">
+                {stages.map((stage) => (
+                  <option value={stage.id} selected={stage.id === defaultStage.id}>{stage.label}</option>
+                ))}
+              </select>
+              <span class="workwith__period" aria-hidden="true">.</span>
+            </span>
+          </span>
+        </p>
+      </form>
+    </div>
+
+    <p class="sr-only" data-brief-status aria-live="polite"></p>
+
+    <article class="workwith__slip" data-brief-slip data-offer={defaultOffer.id}>
+      <div class="workwith__slip-head">
+        <span class="workwith__kicker" data-brief-kicker>{defaultOffer.kicker}</span>
+        <span class="workwith__stamp" data-brief-badge>{defaultOffer.badge}</span>
+      </div>
+      <h3 class="workwith__title" data-brief-title>{defaultOffer.title}</h3>
+      <p class="workwith__summary" data-brief-summary>{defaultOffer.summary}</p>
+
+      <div class="workwith__split">
+        <div>
+          <h4 class="workwith__label">What you get</h4>
+          <ul class="workwith__list" data-brief-gets>
+            {defaultOffer.gets.map((item) => <li>{item}</li>)}
+          </ul>
+        </div>
+        <div>
+          <h4 class="workwith__label">How we start</h4>
+          <p class="workwith__start" data-brief-start>{defaultStart}</p>
+          <p class="workwith__note" data-brief-student-note hidden>{defaultOffer.studentNote || ""}</p>
+        </div>
+      </div>
+
+      <div class="workwith__proof-block">
+        <h4 class="workwith__label">Proof it works</h4>
+        <ul class="workwith__proof" data-brief-proof>
+          {defaultOffer.proof.map((item) => {
+            const external = isExternal(item.href);
+            return (
+              <li>
+                <a
+                  class="workwith__proof-link"
+                  href={item.href}
+                  {...(external ? { target: "_blank", rel: "noopener" } : {})}
+                >
+                  <span class="workwith__proof-top">
+                    <span class="workwith__proof-label">{item.label}</span>
+                    <span class="workwith__proof-arrow" aria-hidden="true">{external ? "↗" : "→"}</span>
+                  </span>
+                  <span class="workwith__proof-note">{item.note}</span>
+                </a>
+              </li>
+            );
+          })}
+        </ul>
+      </div>
+
+      <div class="workwith__actions">
+        <a class="workwith__book" data-brief-book href={defaultLinks.cal} target="_blank" rel="noopener">
+          <span data-brief-book-label>{defaultOffer.bookLabel}</span>
+          <span class="workwith__book-arrow" aria-hidden="true">↗</span>
+        </a>
+        <a class="workwith__quiet" data-brief-mail href={defaultLinks.mailto}>Email this brief</a>
+        <button type="button" class="workwith__quiet" data-brief-copy>
+          <span data-brief-copy-label>Copy brief</span>
+        </button>
+      </div>
+
+      <p class="workwith__scope-line">Scoped transparently on a free 30-min call · No surprises · Available alongside my full-time role</p>
+    </article>
+  </div>
+
+  <div class="workwith__paths" data-animate="fade-up">
+    <div class="workwith__subhead">
+      <h3 class="workwith__paths-heading">Or pick a path</h3>
+      <span class="workwith__subhead-note">Click any track to load its brief</span>
+    </div>
+    <div class="workwith__path-list">
+      {paths.map((path) => {
+        const offer = findById(offers, path.offerId);
+        const current = path.offerId === defaultOffer.id;
+        return (
+          <a
+            class="workwith__path"
+            href={pathHref(path)}
+            target="_blank"
+            rel="noopener"
+            data-preset-offer={path.offerId}
+            data-preset-role={path.roleId}
+            data-preset-need={path.needId}
+            data-preset-stage={path.stageId}
+            aria-current={current ? "true" : "false"}
+          >
+            <div class="workwith__path-top">
+              <span class="workwith__path-num" aria-hidden="true">{path.num}</span>
+              <span class="workwith__path-kicker">{offer.kicker}</span>
+            </div>
+            <span class="workwith__path-title">{offer.title}</span>
+            <span class="workwith__path-line">{offer.summary}</span>
+          </a>
+        );
+      })}
+    </div>
+  </div>
+
+  <div class="workwith__steps" data-animate="fade-up">
+    <h3 class="workwith__paths-heading">How we work</h3>
+    <ol class="workwith__step-list">
+      {steps.map((step) => (
+        <li>
+          <span class="workwith__step-num" aria-hidden="true">{step.num}</span>
+          <h4>{step.title}</h4>
+          <p>{step.text}</p>
+        </li>
+      ))}
+    </ol>
+  </div>
+
+  <div class="workwith__fit" data-animate="fade-up">
+    <div class="workwith__fit-col workwith__fit-col--good">
+      <h3>A good fit</h3>
+      <ul>
+        {fit.good.map((item) => <li>{item}</li>)}
+      </ul>
+    </div>
+    <div class="workwith__fit-col workwith__fit-col--not">
+      <h3>Not a fit</h3>
+      <ul>
+        {fit.not.map((item) => <li>{item}</li>)}
+      </ul>
+    </div>
+  </div>
+
+  <div class="workwith__hiring" data-animate="fade-up">
+    <p class="workwith__hiring-copy">Hiring for a senior, staff, or principal engineering role?</p>
+    <div class="workwith__hiring-actions">
+      <button
+        type="button"
+        class="workwith__hiring-set"
+        data-preset-offer="hire"
+        data-preset-role="hiring"
+        data-preset-need="hire"
+        data-preset-stage="hire"
+      >Load hiring brief</button>
+      <a class="workwith__hiring-link" href="/mohammad-noor-abu-khlaif-software-engineer-resume.pdf" target="_blank" rel="noopener">View resume ↗</a>
+    </div>
+  </div>
+</section>

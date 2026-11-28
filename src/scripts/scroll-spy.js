@@ -13,6 +13,7 @@ const SECTION_ACCENTS = {
   journey: '#265138',
   skills: '#1b1712',
   recommendations: '#265138',
+  'work-with-me': '#8a6414',
   links: '#8a6414',
   'prep-kit': '#1a3a28',
 };
