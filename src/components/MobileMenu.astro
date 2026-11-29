@@ -10,10 +10,11 @@ const isKitActive = active === "kit";
     <nav class="mobile-menu__nav" aria-label="Mobile navigation">
       <ul class="mobile-menu__links">
         <li class="mobile-menu__item"><a href={prefix + "#highlights"} class="mobile-menu__link"><span class="mobile-menu__link-index">01</span>Proof</a></li>
-        <li class="mobile-menu__item"><a href={prefix + "#projects"} class="mobile-menu__link"><span class="mobile-menu__link-index">02</span>Work</a></li>
+        <li class="mobile-menu__item"><a href={prefix + "#projects"} class="mobile-menu__link"><span class="mobile-menu__link-index">02</span>Shipped</a></li>
         <li class="mobile-menu__item"><a href={prefix + "#journey"} class="mobile-menu__link"><span class="mobile-menu__link-index">03</span>Journey</a></li>
-        <li class="mobile-menu__item"><a href={prefix + "#teach"} class="mobile-menu__link"><span class="mobile-menu__link-index">04</span>Teaching</a></li>
-        <li class="mobile-menu__item"><a href={prefix + "#links"} class="mobile-menu__link"><span class="mobile-menu__link-index">05</span>Connect</a></li>
+        <li class="mobile-menu__item"><a href={prefix + "#work-with-me"} class="mobile-menu__link"><span class="mobile-menu__link-index">04</span>Work with me</a></li>
+        <li class="mobile-menu__item"><a href={prefix + "#teach"} class="mobile-menu__link"><span class="mobile-menu__link-index">05</span>Teaching</a></li>
+        <li class="mobile-menu__item"><a href={prefix + "#links"} class="mobile-menu__link"><span class="mobile-menu__link-index">06</span>Connect</a></li>
         <li class={`mobile-menu__item mobile-menu__item--accordion${isKitActive ? ' is-open' : ''}`}>
           <button
             type="button"
@@ -22,7 +23,7 @@ const isKitActive = active === "kit";
             aria-controls="mobile-more-drawer"
             id="mobile-more-trigger"
           >
-            <span class="mobile-menu__link-index">06</span>
+            <span class="mobile-menu__link-index">07</span>
             <span class="mobile-menu__accordion-title">More</span>
             <svg
               class="mobile-menu__accordion-chevron"

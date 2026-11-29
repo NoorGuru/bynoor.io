@@ -1,5 +1,6 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+import WorkWithMe from "../components/WorkWithMe.astro";
 ---
 <BaseLayout prefix="" active={null} logoHref="#hero">
   <Fragment slot="head">
@@ -306,7 +307,10 @@ import BaseLayout from "../layouts/BaseLayout.astro";
             { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "AI Platform Engineering & Architecture", "description": "Design and build AI-native platforms, implement Model Context Protocol (MCP) servers, and orchestrate autonomous agentic workflows." } },
             { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "SDK Platform & API Gateway Design", "description": "Architect self-service SDK platforms and API gateways handling millions of daily requests" } },
             { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Framework Migration Automation", "description": "AI-powered migration platforms that reduce weeks-long migrations to hours" } },
-            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Full-Stack Software Development", "description": "End-to-end development with Kotlin, Java, Python, TypeScript, Spring Boot, React, and cloud infrastructure" } }
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Full-Stack Software Development", "description": "End-to-end development with Kotlin, Java, Python, TypeScript, Spring Boot, React, and cloud infrastructure" } },
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Website Design and Build", "description": "Brand, writing, and a deployed site. Seen in areej.io and HireFound." } },
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Portfolio and Personal Brand Sites", "description": "Proof-led pages for engineers and independents, including bynoor.io itself." } },
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Web Application Development", "description": "Product builds such as Aura and Nebula, from shape to deploy." } }
           ]
         },
         {
@@ -360,6 +364,14 @@ import BaseLayout from "../layouts/BaseLayout.astro";
         "acceptedAnswer": {
           "@type": "Answer",
           "text": "EG Wizard is an AI-powered migration platform invented by Noor at Expedia Group. It turns weeks-long framework migrations into hours using autonomous agents, MCP servers, and chain-of-tools architecture. Started as a 3-day proof-of-concept, it became the team's official 3-year strategic roadmap endorsed by Senior Directors and recognized by SVP."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can I hire Mohammad Noor to build a website, product, or AI system?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes, for a small number of engagements alongside his full-time role. He builds websites, portfolios, and web apps, designs AI systems, advises on architecture, runs workshops, and coaches interviews. Scope is set on a call. Book at https://cal.com/mohammad-noor or see https://bynoor.io/#work-with-me."
         }
       },
       {
@@ -463,6 +475,9 @@ import BaseLayout from "../layouts/BaseLayout.astro";
         <li>University of Jordan — B.Sc. Computer Engineering, Top 10% (2012–2017)</li>
       </ul>
       
+      <h2>Work with me</h2>
+      <p>Websites, portfolios, web apps, AI systems, technical advisory, workshops, and coaching. A few engagements at a time, alongside a full-time engineering role. Book a conversation or email moh.noor94@gmail.com.</p>
+
       <h2>Contact</h2>
       <p>Email: <a href="mailto:moh.noor94@gmail.com">moh.noor94@gmail.com</a></p>
       <p>LinkedIn: <a href="https://www.linkedin.com/in/mohnoor94">linkedin.com/in/mohnoor94</a></p>
@@ -1359,6 +1374,8 @@ import BaseLayout from "../layouts/BaseLayout.astro";
         </div>
       </div>
     </section>
+    <hr class="section-divider" aria-hidden="true">
+    <WorkWithMe />
     <hr class="section-divider" aria-hidden="true">
     <section id="teach" class="teach" aria-labelledby="teach-heading" data-section-accent="secondary">
       <div class="teach__container">

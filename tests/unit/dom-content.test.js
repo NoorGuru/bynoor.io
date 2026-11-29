@@ -302,10 +302,11 @@ describe('Navigation', () => {
     expect(hrefs).toContain('#projects');
     expect(hrefs).toContain('#journey');
     expect(hrefs).toContain('#teach');
+    expect(hrefs).toContain('#work-with-me');
     expect(hrefs).toContain('#links');
   });
 
-  it('renders 5 desktop navigation links matching vertical DOM order', () => {
+  it('renders 6 desktop navigation links matching vertical DOM order', () => {
     const navLinks = Array.from(document.querySelectorAll('.nav__links .nav__link'));
     const items = navLinks.map((l) => ({
       href: l.getAttribute('href'),
@@ -314,14 +315,15 @@ describe('Navigation', () => {
 
     expect(items).toEqual([
       { href: '#highlights', text: 'proof' },
-      { href: '#projects', text: 'work' },
+      { href: '#projects', text: 'shipped' },
       { href: '#journey', text: 'journey' },
+      { href: '#work-with-me', text: 'work with me' },
       { href: '#teach', text: 'teaching' },
       { href: '#links', text: 'connect' },
     ]);
   });
 
-  it('renders mobile menu links with 01..05 indices in order', () => {
+  it('renders mobile menu links with 01..06 indices in order', () => {
     const mobileLinks = Array.from(document.querySelectorAll('.mobile-menu__link'));
     const items = mobileLinks.map((l) => {
       const index = l.querySelector('.mobile-menu__link-index')?.textContent.trim();
@@ -335,10 +337,11 @@ describe('Navigation', () => {
 
     expect(items).toEqual([
       { index: '01', text: 'proof', href: '#highlights' },
-      { index: '02', text: 'work', href: '#projects' },
+      { index: '02', text: 'shipped', href: '#projects' },
       { index: '03', text: 'journey', href: '#journey' },
-      { index: '04', text: 'teaching', href: '#teach' },
-      { index: '05', text: 'connect', href: '#links' },
+      { index: '04', text: 'work with me', href: '#work-with-me' },
+      { index: '05', text: 'teaching', href: '#teach' },
+      { index: '06', text: 'connect', href: '#links' },
     ]);
   });
 
@@ -367,10 +370,10 @@ describe('Navigation', () => {
     expect(dropdown.querySelector('a[href="https://void.bynoor.io"]')).not.toBeNull();
   });
 
-  it('renders mobile More accordion with 06 index and Technical Interview Preparation Kit link', () => {
+  it('renders mobile More accordion with 07 index and Technical Interview Preparation Kit link', () => {
     const moreTrigger = document.querySelector('.mobile-menu__accordion-trigger');
     expect(moreTrigger).not.toBeNull();
-    expect(moreTrigger.textContent).toContain('06');
+    expect(moreTrigger.textContent).toContain('07');
     expect(moreTrigger.textContent).toContain('More');
 
     const kitLink = document.querySelector('.mobile-menu__drawer a[href="/technical-interview-preparation-kit/"]');
@@ -706,4 +709,34 @@ describe('Journey Section', () => {
     });
   });
 });
+
+describe('Work With Me Section', () => {
+  it('renders between recommendations and teach with heading, MSA Arabic label, and brief controls', () => {
+    const section = document.querySelector('#work-with-me');
+    expect(section).not.toBeNull();
+    expect(section.querySelector('#workwith-heading')?.textContent.trim()).toBe('Work with me');
+    expect(section.querySelector('.workwith__arabic')?.textContent.trim()).toBe('لنعمل معاً');
+
+    expect(section.querySelector('#brief-role')).not.toBeNull();
+    expect(section.querySelector('#brief-need')).not.toBeNull();
+    expect(section.querySelector('#brief-stage')).not.toBeNull();
+    expect(section.querySelectorAll('[data-brief-lang]').length).toBe(3);
+  });
+
+  it('renders a complete default work order, 7 paths with booking URLs, 4 steps, and hiring strip', () => {
+    const section = document.querySelector('#work-with-me');
+    const bookLink = section.querySelector('[data-brief-book]');
+    expect(bookLink?.getAttribute('href')).toContain('https://cal.com/mohammad-noor?notes=');
+
+    const paths = section.querySelectorAll('.workwith__path');
+    expect(paths.length).toBe(7);
+    paths.forEach((p) => {
+      expect(p.getAttribute('href')).toContain('https://cal.com/mohammad-noor?notes=');
+    });
+
+    expect(section.querySelectorAll('.workwith__step-list li').length).toBe(4);
+    expect(section.querySelector('.workwith__hiring a[href="/mohammad-noor-abu-khlaif-software-engineer-resume.pdf"]')).not.toBeNull();
+  });
+});
+
 
