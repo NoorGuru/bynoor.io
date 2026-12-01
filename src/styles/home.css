@@ -2404,7 +2404,6 @@ body.menu-open {
 .wizard-console__tab.is-active::before {
   height: 3px;
   background: var(--wz-brass);
-  animation: wz-tread 520ms var(--ease);
 }
 
 @keyframes wz-tread {
@@ -2429,8 +2428,7 @@ body.menu-open {
 }
 
 .wizard-console__panel:focus-visible,
-.wizard-deepdive__panel:focus-visible,
-.wizard-skills:focus-visible {
+.wizard-deepdive__panel:focus-visible {
   outline: 2px solid var(--wz-brass);
   outline-offset: -2px;
 }
@@ -2524,7 +2522,6 @@ body.menu-open {
   background: var(--wz-raise-2);
   border-radius: 0 0 14px 14px;
   overflow: hidden;
-  animation: wz-panel-in 380ms var(--ease);
 }
 
 @keyframes wz-panel-in {
@@ -2542,8 +2539,6 @@ body.menu-open {
   gap: 0.75rem;
   padding: 1.1rem 0.5rem 1rem;
   background-color: var(--wz-deep);
-  background-image: radial-gradient(rgba(221, 211, 191, 0.09) 1px, transparent 1.2px);
-  background-size: 20px 20px;
   min-width: 0;
 }
 
@@ -2587,8 +2582,6 @@ body.menu-open {
 .wizard-blueprint__svg g {
   transform-box: fill-box;
   transform-origin: center;
-  animation: wb-node-in 460ms var(--ease) both;
-  animation-delay: calc(var(--i, 0) * 45ms + 80ms);
 }
 
 @keyframes wb-node-in {
@@ -2676,8 +2669,6 @@ body.menu-open {
   stroke-linecap: round;
   stroke-dasharray: 1;
   stroke-dashoffset: 0;
-  animation: wb-draw 420ms var(--ease) both;
-  animation-delay: calc(var(--i, 0) * 45ms + 420ms);
 }
 
 .wb-wire {
@@ -2693,14 +2684,11 @@ body.menu-open {
 
 .wb-wire--animated {
   stroke-dasharray: 5 5;
-  animation: wb-flow 2.4s linear infinite;
 }
 
 .wb-wire--draw {
   stroke-dasharray: 1;
   stroke-dashoffset: 0;
-  animation: wb-draw 620ms var(--ease) both;
-  animation-delay: 320ms;
 }
 
 @keyframes wb-flow {
@@ -2796,8 +2784,6 @@ body.menu-open {
 
 .wizard-story__ver > span {
   display: inline-block;
-  animation: wz-roll 560ms var(--ease) both;
-  animation-delay: 60ms;
 }
 
 @keyframes wz-roll {
@@ -2862,11 +2848,6 @@ body.menu-open {
   grid-template-columns: 2rem minmax(0, 1fr);
   padding: 0.3rem 0.9rem 0.3rem 0;
   color: var(--wz-ink-muted);
-  animation: wz-line-in 360ms var(--ease) both;
-}
-
-.wizard-diff__line + .wizard-diff__line {
-  animation-delay: 90ms;
 }
 
 @keyframes wz-line-in {
@@ -2982,7 +2963,6 @@ body.menu-open {
   padding: 2.25rem var(--wz-pad) var(--wz-pad);
   background: var(--wz-deep);
   min-width: 0;
-  animation: wz-fade-up 420ms var(--ease) both 120ms;
 }
 
 @media (min-width: 640px) {
@@ -3035,7 +3015,6 @@ body.menu-open {
 .wizard-deepdive__tab.is-active::before {
   height: 3px;
   background: var(--wz-brass);
-  animation: wz-tread 420ms var(--ease);
 }
 
 @media (hover: hover) and (pointer: fine) {
@@ -3074,7 +3053,6 @@ body.menu-open {
 
 .wizard-deepdive__panel {
   min-width: 0;
-  animation: wz-fade-up 320ms var(--ease);
 }
 
 .wizard-deepdive__panel[hidden] {
@@ -3096,24 +3074,15 @@ body.menu-open {
   max-width: 72ch;
 }
 
-/* Skills: swipeable on phones, a row of four on desktop */
+/* Skills: stacked 1-col on phones (zero horizontal clipping), 2x2 on tablet, 4-up on desktop */
 .wizard-skills {
   list-style: none;
-  margin: 0 calc(-1 * var(--wz-pad));
-  padding: 0 var(--wz-pad) 0.25rem;
+  margin: 0;
+  padding: 0;
   display: grid;
-  grid-auto-flow: column;
-  grid-auto-columns: 82%;
+  grid-template-columns: 1fr;
   gap: 0.75rem;
-  overflow-x: auto;
-  scroll-snap-type: x mandatory;
-  scroll-padding-inline: var(--wz-pad);
-  scrollbar-width: none;
-  overscroll-behavior-x: contain;
-}
-
-.wizard-skills::-webkit-scrollbar {
-  display: none;
+  min-width: 0;
 }
 
 .wizard-skills__item {
@@ -3123,10 +3092,7 @@ body.menu-open {
   padding: 1.15rem 1.15rem 1.25rem;
   border-radius: 12px;
   background: var(--wz-raise);
-  scroll-snap-align: start;
   min-width: 0;
-  animation: wz-fade-up 420ms var(--ease) both;
-  animation-delay: calc(var(--i) * 60ms);
 }
 
 .wizard-skills__name {
@@ -3141,7 +3107,7 @@ body.menu-open {
   display: inline-flex;
   align-items: center;
   gap: 0.4rem;
-  font-size: 0.8rem;
+  font-size: 0.84rem;
   font-weight: 600;
 }
 
@@ -3165,11 +3131,7 @@ body.menu-open {
 
 @media (min-width: 640px) {
   .wizard-skills {
-    margin: 0;
-    padding: 0;
-    grid-auto-flow: row;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    overflow: visible;
   }
 }
 
@@ -3420,8 +3382,6 @@ body.menu-open {
   padding: 0.95rem 1.1rem;
   border-radius: 10px;
   background: color-mix(in oklab, var(--wz-raise-2) calc(100% - var(--i) * 22%), var(--wz-raise));
-  animation: wz-layer-in 480ms var(--ease) both;
-  animation-delay: calc(var(--i) * 70ms);
 }
 
 @keyframes wz-layer-in {
@@ -3470,6 +3430,115 @@ body.menu-open {
 
 .projects__featured--wizard .projects__stat-value {
   font-size: clamp(1.1rem, 2.4vw, 1.65rem);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .wizard-console__tab.is-active::before {
+    animation: wz-tread 520ms var(--ease);
+  }
+
+  .wizard-stage {
+    animation: wz-panel-in 380ms var(--ease);
+  }
+
+  .wizard-blueprint__svg g {
+    animation: wb-node-in 460ms var(--ease) both;
+    animation-delay: calc(var(--i, 0) * 45ms + 80ms);
+  }
+
+  .wb-strike {
+    animation: wb-draw 420ms var(--ease) both;
+    animation-delay: calc(var(--i, 0) * 45ms + 420ms);
+  }
+
+  .wb-wire--animated {
+    animation: wb-flow 2.4s linear infinite;
+  }
+
+  .wb-wire--draw {
+    animation: wb-draw 620ms var(--ease) both;
+    animation-delay: 320ms;
+  }
+
+  .wizard-story__ver > span {
+    animation: wz-roll 560ms var(--ease) both;
+    animation-delay: 60ms;
+  }
+
+  .wizard-diff__line {
+    animation: wz-line-in 360ms var(--ease) both;
+  }
+
+  .wizard-diff__line + .wizard-diff__line {
+    animation-delay: 90ms;
+  }
+
+  .wizard-deepdive {
+    animation: wz-fade-up 420ms var(--ease) both 120ms;
+  }
+
+  .wizard-deepdive__tab.is-active::before {
+    animation: wz-tread 420ms var(--ease);
+  }
+
+  .wizard-deepdive__panel {
+    animation: wz-fade-up 320ms var(--ease);
+  }
+
+  .wizard-skills__item {
+    animation: wz-fade-up 420ms var(--ease) both;
+    animation-delay: calc(var(--i) * 60ms);
+  }
+
+  .wizard-layers__item {
+    animation: wz-layer-in 480ms var(--ease) both;
+    animation-delay: calc(var(--i) * 70ms);
+  }
+
+  .wizard-console__panel:not([hidden]) .wb-vt-core {
+    view-transition-name: wz-node-core;
+  }
+
+  .wizard-console__panel:not([hidden]) .wb-vt-mcp {
+    view-transition-name: wz-node-mcp;
+  }
+
+  .wizard-console__panel:not([hidden]) .wb-vt-hosts {
+    view-transition-name: wz-node-hosts;
+  }
+
+  .wizard-console__panel:not([hidden]) .wb-vt-pipeline {
+    view-transition-name: wz-node-pipeline;
+  }
+
+  .wizard-console__panel:not([hidden]) .wb-vt-outcome {
+    view-transition-name: wz-node-outcome;
+  }
+
+  .wizard-console__panel:not([hidden]) .wizard-story__ver {
+    view-transition-name: wz-story-ver;
+  }
+
+  html.wizard-vt-active .wizard-stage,
+  html.wizard-vt-active .wizard-blueprint__svg g,
+  html.wizard-vt-active .wizard-story__ver > span {
+    animation: none;
+  }
+
+  ::view-transition-group(wz-node-core),
+  ::view-transition-group(wz-node-mcp),
+  ::view-transition-group(wz-node-hosts),
+  ::view-transition-group(wz-node-pipeline),
+  ::view-transition-group(wz-node-outcome),
+  ::view-transition-group(wz-story-ver) {
+    animation-duration: 380ms;
+    animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  html.wizard-vt-active::view-transition-old(root),
+  html.wizard-vt-active::view-transition-new(root) {
+    animation-duration: 160ms;
+  }
 }
 
 .projects__grid {

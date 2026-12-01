@@ -275,8 +275,16 @@ describe('Projects Section', () => {
 
     const panels = Array.from(wizard.querySelectorAll('[data-wizard-panel]'));
     expect(panels.length).toBe(5);
+    const vtClasses = ['.wb-vt-core', '.wb-vt-mcp', '.wb-vt-hosts', '.wb-vt-pipeline', '.wb-vt-outcome'];
     panels.forEach((panel) => {
-      expect(panel.querySelector('.wizard-blueprint__svg')).not.toBeNull();
+      const svg = panel.querySelector('.wizard-blueprint__svg');
+      expect(svg).not.toBeNull();
+      vtClasses.forEach((cls) => {
+        expect(svg.querySelectorAll(cls).length).toBeLessThanOrEqual(1);
+      });
+      expect(svg.querySelectorAll('.wb-vt-core').length).toBe(1);
+      expect(svg.querySelectorAll('.wb-vt-mcp').length).toBe(1);
+      expect(svg.querySelectorAll('.wb-vt-pipeline').length).toBe(1);
     });
 
     const stepper = wizard.querySelector('.wizard-console__stepper');

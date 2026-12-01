@@ -1,3 +1,58 @@
+import { prefersReducedMotion } from './utils/reduced-motion.js';
+
+function isReducedMotion() {
+  if (typeof window === 'undefined' || typeof window.matchMedia !== 'function') {
+    return false;
+  }
+  return prefersReducedMotion();
+}
+
+let activeTransitions = 0;
+
+/**
+ * Runs a DOM state switch inside document.startViewTransition() when supported
+ * and reduced motion is not requested, falling back to a synchronous update.
+ */
+function runWithViewTransition(updateDom) {
+  if (
+    typeof document === 'undefined' ||
+    typeof document.startViewTransition !== 'function' ||
+    isReducedMotion()
+  ) {
+    updateDom();
+    return null;
+  }
+
+  const rootEl = document.documentElement;
+  activeTransitions += 1;
+  rootEl.classList.add('wizard-vt-active');
+
+  let transition;
+  try {
+    transition = document.startViewTransition(() => {
+      updateDom();
+    });
+  } catch {
+    activeTransitions = Math.max(0, activeTransitions - 1);
+    if (activeTransitions === 0) {
+      rootEl.classList.remove('wizard-vt-active');
+    }
+    updateDom();
+    return null;
+  }
+
+  Promise.resolve(transition?.finished)
+    .catch(() => {})
+    .finally(() => {
+      activeTransitions = Math.max(0, activeTransitions - 1);
+      if (activeTransitions === 0) {
+        rootEl.classList.remove('wizard-vt-active');
+      }
+    });
+
+  return transition;
+}
+
 /**
  * Binds accessible click + arrow/Home/End keyboard switching for a tablist/tabpanel pair.
  */
@@ -6,6 +61,7 @@ function bindTabGroup({
   tabs,
   panels,
   stopKeyPropagation = false,
+  useViewTransition = false,
   onActivate,
 }) {
   if (!tablist || tabs.length === 0 || tabs.length !== panels.length) {
@@ -14,20 +70,36 @@ function bindTabGroup({
 
   function activate(index, { focus = false } = {}) {
     const targetIndex = ((index % tabs.length) + tabs.length) % tabs.length;
+    const currentSelected = tabs.findIndex((tab) => tab.getAttribute('aria-selected') === 'true');
 
-    tabs.forEach((tab, i) => {
-      const selected = i === targetIndex;
-      tab.setAttribute('aria-selected', selected ? 'true' : 'false');
-      tab.setAttribute('tabindex', selected ? '0' : '-1');
-      tab.classList.toggle('is-active', selected);
-    });
+    if (useViewTransition && targetIndex === currentSelected) {
+      if (focus) {
+        tabs[targetIndex].focus();
+      }
+      return;
+    }
 
-    panels.forEach((panel, i) => {
-      panel.hidden = i !== targetIndex;
-    });
+    const applyDom = () => {
+      tabs.forEach((tab, i) => {
+        const selected = i === targetIndex;
+        tab.setAttribute('aria-selected', selected ? 'true' : 'false');
+        tab.setAttribute('tabindex', selected ? '0' : '-1');
+        tab.classList.toggle('is-active', selected);
+      });
 
-    if (onActivate) {
-      onActivate(targetIndex, tabs[targetIndex]);
+      panels.forEach((panel, i) => {
+        panel.hidden = i !== targetIndex;
+      });
+
+      if (onActivate) {
+        onActivate(targetIndex, tabs[targetIndex]);
+      }
+    };
+
+    if (useViewTransition) {
+      runWithViewTransition(applyDom);
+    } else {
+      applyDom();
     }
 
     if (focus) {
@@ -129,6 +201,7 @@ export function initWizardConsole(root = document) {
       tablist,
       tabs,
       panels,
+      useViewTransition: true,
       onActivate(targetIndex, activeTab) {
         const direction = forcedDirection || (targetIndex >= activeIndex ? 'forward' : 'back');
         forcedDirection = null;

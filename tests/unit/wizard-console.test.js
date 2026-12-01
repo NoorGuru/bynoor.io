@@ -1,4 +1,4 @@
-import { describe, it, expect, beforeEach } from 'vitest';
+import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
 import { initWizardConsole } from '../../src/scripts/wizard-console.js';
 
 const CONSOLE_HTML = `
@@ -41,8 +41,24 @@ const CONSOLE_HTML = `
 
 describe('wizard console', () => {
   beforeEach(() => {
+    delete document.startViewTransition;
+    document.documentElement.classList.remove('wizard-vt-active');
+    vi.stubGlobal(
+      'matchMedia',
+      vi.fn(() => ({
+        matches: false,
+        addEventListener: vi.fn(),
+      }))
+    );
     document.body.innerHTML = CONSOLE_HTML;
     initWizardConsole();
+  });
+
+  afterEach(() => {
+    delete document.startViewTransition;
+    document.documentElement.classList.remove('wizard-vt-active');
+    vi.restoreAllMocks();
+    vi.unstubAllGlobals();
   });
 
   it('starts with v5 active and other panels hidden', () => {
@@ -202,5 +218,58 @@ describe('wizard console', () => {
     expect(subTabs[3].getAttribute('aria-selected')).toBe('true');
     expect(document.activeElement).toBe(subTabs[3]);
     expect(outerTabs[3].getAttribute('aria-selected')).toBe('true');
+  });
+
+  it('uses document.startViewTransition() on era switch when reduced motion is not active', async () => {
+    let resolveFinished;
+    const finished = new Promise((res) => {
+      resolveFinished = res;
+    });
+    const startViewTransition = vi.fn((cb) => {
+      cb();
+      return { finished };
+    });
+    document.startViewTransition = startViewTransition;
+
+    const tabs = document.querySelectorAll('[data-wizard-tab]');
+    const panels = document.querySelectorAll('[data-wizard-panel]');
+
+    tabs[0].click();
+
+    expect(startViewTransition).toHaveBeenCalledTimes(1);
+    expect(document.documentElement.classList.contains('wizard-vt-active')).toBe(true);
+    expect(tabs[0].getAttribute('aria-selected')).toBe('true');
+    expect(panels[0].hidden).toBe(false);
+
+    // Clicking an already active tab is a no-op and does not start a View Transition
+    tabs[0].click();
+    expect(startViewTransition).toHaveBeenCalledTimes(1);
+
+    resolveFinished();
+    await finished;
+    await Promise.resolve();
+    expect(document.documentElement.classList.contains('wizard-vt-active')).toBe(false);
+  });
+
+  it('skips document.startViewTransition() when prefers-reduced-motion: reduce is active', () => {
+    vi.stubGlobal(
+      'matchMedia',
+      vi.fn(() => ({
+        matches: true,
+        addEventListener: vi.fn(),
+      }))
+    );
+    const startViewTransition = vi.fn();
+    document.startViewTransition = startViewTransition;
+
+    const tabs = document.querySelectorAll('[data-wizard-tab]');
+    const panels = document.querySelectorAll('[data-wizard-panel]');
+
+    tabs[1].click();
+
+    expect(startViewTransition).not.toHaveBeenCalled();
+    expect(document.documentElement.classList.contains('wizard-vt-active')).toBe(false);
+    expect(tabs[1].getAttribute('aria-selected')).toBe('true');
+    expect(panels[1].hidden).toBe(false);
   });
 });

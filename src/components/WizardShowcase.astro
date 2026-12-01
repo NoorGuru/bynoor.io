@@ -126,25 +126,25 @@ const diffSign = { add: '+', del: '−', meta: '~' };
                     <rect x="10" y="40" width="500" height="100" rx="12" class="wb-frame" />
                     <text x="24" y="60" class="wb-caption">VS Code · GitHub Copilot chat</text>
 
-                    <g style="--i:1">
+                    <g class="wb-vt-pipeline" style="--i:1">
                       <rect x="20" y="74" width="96" height="54" rx="8" class="wb-node" />
                       <text x="68" y="98" class="wb-label">Workspace</text>
                       <text x="68" y="115" class="wb-sub">POM + versions</text>
                     </g>
                     <line x1="116" y1="101" x2="144" y2="101" class="wb-wire wb-wire--animated" marker-end="url(#wb-arrow)" />
-                    <g style="--i:2">
+                    <g class="wb-vt-mcp" style="--i:2">
                       <rect x="148" y="74" width="108" height="54" rx="8" class="wb-node" />
                       <text x="202" y="98" class="wb-label">Guide lookup</text>
                       <text x="202" y="115" class="wb-sub">Dropwizard docs</text>
                     </g>
                     <line x1="256" y1="101" x2="284" y2="101" class="wb-wire wb-wire--animated" marker-end="url(#wb-arrow)" />
-                    <g style="--i:3">
+                    <g class="wb-vt-core" style="--i:3">
                       <rect x="288" y="74" width="104" height="54" rx="8" class="wb-node wb-node--brass" />
                       <text x="340" y="98" class="wb-label wb-label--brass">Prompt box</text>
                       <text x="340" y="115" class="wb-sub">Merged context</text>
                     </g>
                     <line x1="392" y1="101" x2="420" y2="101" class="wb-wire wb-wire--animated" marker-end="url(#wb-arrow)" />
-                    <g style="--i:4">
+                    <g class="wb-vt-hosts" style="--i:4">
                       <rect x="424" y="74" width="76" height="54" rx="8" class="wb-node" />
                       <text x="462" y="98" class="wb-label">Copilot chat</text>
                       <text x="462" y="115" class="wb-sub">Advice</text>
@@ -155,7 +155,7 @@ const diffSign = { add: '+', del: '−', meta: '~' };
                       <text x="148" y="191" class="wb-label wb-label--del">Weeks of manual work</text>
                     </g>
                     <line x1="244" y1="186" x2="272" y2="186" class="wb-wire wb-wire--animated" marker-end="url(#wb-arrow)" />
-                    <g style="--i:8">
+                    <g class="wb-vt-outcome" style="--i:8">
                       <rect x="280" y="166" width="184" height="40" rx="9" class="wb-node wb-node--brass" />
                       <text x="372" y="191" class="wb-label wb-label--brass">One guided chat</text>
                     </g>
@@ -165,17 +165,17 @@ const diffSign = { add: '+', del: '−', meta: '~' };
                 {era.id === 'v3' && (
                   <svg class="wizard-blueprint__svg" viewBox="0 28 520 218" aria-hidden="true">
 
-                    <g style="--i:0">
+                    <g class="wb-vt-core" style="--i:0">
                       <rect x="180" y="40" width="160" height="54" rx="10" class="wb-node wb-node--brass" />
                       <text x="260" y="64" class="wb-label wb-label--brass">Agent mode</text>
                       <text x="260" y="81" class="wb-sub">Plans &amp; dispatches tools</text>
                     </g>
-                    <g style="--i:2">
+                    <g class="wb-vt-pipeline" style="--i:2">
                       <rect x="314" y="176" width="176" height="58" rx="10" class="wb-node wb-node--add" />
                       <text x="402" y="201" class="wb-label wb-label--add">Direct file edits</text>
                       <text x="402" y="218" class="wb-sub">Analyze + mutate code</text>
                     </g>
-                    <g style="--i:4">
+                    <g class="wb-vt-mcp" style="--i:4">
                       <rect x="30" y="176" width="176" height="58" rx="10" class="wb-node" />
                       <text x="118" y="201" class="wb-label">Live repo state</text>
                       <text x="118" y="218" class="wb-sub">POMs · dependencies · files</text>
@@ -185,7 +185,7 @@ const diffSign = { add: '+', del: '−', meta: '~' };
                     <path d="M 314 205 L 210 205" fill="none" class="wb-wire wb-wire--animated" marker-end="url(#wb-arrow)" />
                     <path d="M 110 176 C 102 122, 114 74, 176 67" fill="none" class="wb-wire wb-wire--animated" marker-end="url(#wb-arrow)" />
 
-                    <g style="--i:6">
+                    <g class="wb-vt-outcome" style="--i:6">
                       <rect x="184" y="128" width="152" height="28" rx="14" class="wb-pill wb-pill--brass" />
                       <text x="260" y="146" class="wb-pill-text wb-pill-text--brass">Advice → action</text>
                     </g>
@@ -195,7 +195,7 @@ const diffSign = { add: '+', del: '−', meta: '~' };
                 {era.id === 'v4' && (
                   <svg class="wizard-blueprint__svg" viewBox="0 18 520 226" aria-hidden="true">
 
-                    <g style="--i:0">
+                    <g class="wb-vt-core" style="--i:0">
                       <rect x="20" y="96" width="110" height="72" rx="10" class="wb-node wb-node--brass" />
                       <text x="75" y="128" class="wb-label wb-label--brass">Core lib</text>
                       <text x="75" y="145" class="wb-sub">Shared logic</text>
@@ -204,41 +204,44 @@ const diffSign = { add: '+', del: '−', meta: '~' };
                     <path d="M 130 116 C 146 116, 146 72, 166 72" fill="none" class="wb-wire wb-wire--animated" marker-end="url(#wb-arrow)" />
                     <path d="M 130 148 C 146 148, 146 190, 166 190" fill="none" class="wb-wire wb-wire--animated" marker-end="url(#wb-arrow)" />
 
-                    <g style="--i:2">
+                    <g class="wb-vt-mcp" style="--i:2">
                       <rect x="170" y="44" width="122" height="54" rx="9" class="wb-node wb-node--add" />
                       <text x="231" y="68" class="wb-label wb-label--add">MCP server</text>
                       <text x="231" y="85" class="wb-sub">Live repo analysis</text>
                     </g>
-                    <g style="--i:3">
-                      <rect x="170" y="162" width="122" height="54" rx="9" class="wb-node" />
-                      <text x="231" y="186" class="wb-label">Generator</text>
-                      <text x="231" y="203" class="wb-sub">Host instructions</text>
-                    </g>
 
-                    <path d="M 292 174 C 322 174, 326 48, 356 48" fill="none" class="wb-wire wb-wire--draw" pathLength="1" />
-                    <path d="M 292 182 C 322 182, 326 102, 356 102" fill="none" class="wb-wire wb-wire--draw" pathLength="1" />
-                    <path d="M 292 192 C 322 192, 326 156, 356 156" fill="none" class="wb-wire wb-wire--draw" pathLength="1" />
-                    <path d="M 292 200 C 322 200, 326 210, 356 210" fill="none" class="wb-wire wb-wire--draw" pathLength="1" />
+                    <g class="wb-vt-hosts">
+                      <g style="--i:3">
+                        <rect x="170" y="162" width="122" height="54" rx="9" class="wb-node" />
+                        <text x="231" y="186" class="wb-label">Generator</text>
+                        <text x="231" y="203" class="wb-sub">Host instructions</text>
+                      </g>
 
-                    <g style="--i:5">
-                      <rect x="360" y="30" width="140" height="36" rx="7" class="wb-node" />
-                      <text x="430" y="53" class="wb-label">Claude</text>
-                    </g>
-                    <g style="--i:6">
-                      <rect x="360" y="84" width="140" height="36" rx="7" class="wb-node" />
-                      <text x="430" y="107" class="wb-label">Codex</text>
-                    </g>
-                    <g style="--i:7">
-                      <rect x="360" y="138" width="140" height="36" rx="7" class="wb-node" />
-                      <text x="430" y="161" class="wb-label">Cursor</text>
-                    </g>
-                    <g style="--i:8">
-                      <rect x="360" y="192" width="140" height="36" rx="7" class="wb-node" />
-                      <text x="430" y="215" class="wb-label">VS Code · Copilot</text>
+                      <path d="M 292 174 C 322 174, 326 48, 356 48" fill="none" class="wb-wire wb-wire--draw" pathLength="1" />
+                      <path d="M 292 182 C 322 182, 326 102, 356 102" fill="none" class="wb-wire wb-wire--draw" pathLength="1" />
+                      <path d="M 292 192 C 322 192, 326 156, 356 156" fill="none" class="wb-wire wb-wire--draw" pathLength="1" />
+                      <path d="M 292 200 C 322 200, 326 210, 356 210" fill="none" class="wb-wire wb-wire--draw" pathLength="1" />
+
+                      <g style="--i:5">
+                        <rect x="360" y="30" width="140" height="36" rx="7" class="wb-node" />
+                        <text x="430" y="53" class="wb-label">Claude</text>
+                      </g>
+                      <g style="--i:6">
+                        <rect x="360" y="84" width="140" height="36" rx="7" class="wb-node" />
+                        <text x="430" y="107" class="wb-label">Codex</text>
+                      </g>
+                      <g style="--i:7">
+                        <rect x="360" y="138" width="140" height="36" rx="7" class="wb-node" />
+                        <text x="430" y="161" class="wb-label">Cursor</text>
+                      </g>
+                      <g style="--i:8">
+                        <rect x="360" y="192" width="140" height="36" rx="7" class="wb-node" />
+                        <text x="430" y="215" class="wb-label">VS Code · Copilot</text>
+                      </g>
                     </g>
 
                     <line x1="75" y1="172" x2="75" y2="192" class="wb-wire wb-wire--animated" marker-start="url(#wb-arrow)" marker-end="url(#wb-arrow)" />
-                    <g style="--i:9">
+                    <g class="wb-vt-pipeline" style="--i:9">
                       <rect x="10" y="196" width="130" height="42" rx="9" class="wb-node wb-node--add" />
                       <text x="75" y="214" class="wb-label wb-label--add">Internal search</text>
                       <text x="75" y="230" class="wb-sub">Company knowledge</text>
@@ -249,70 +252,78 @@ const diffSign = { add: '+', del: '−', meta: '~' };
                 {era.id === 'v5' && (
                   <svg class="wizard-blueprint__svg" viewBox="0 0 520 266" aria-hidden="true">
 
-                    <g style="--i:0">
-                      <rect x="18" y="12" width="106" height="28" rx="6" class="wb-node wb-node--pruned" />
-                      <text x="71" y="30" class="wb-sub wb-sub--del">VS Code ext</text>
-                      <line x1="24" y1="35" x2="118" y2="17" class="wb-strike" pathLength="1" />
-                    </g>
-                    <g style="--i:1">
-                      <rect x="132" y="12" width="106" height="28" rx="6" class="wb-node wb-node--pruned" />
-                      <text x="185" y="30" class="wb-sub wb-sub--del">Per-host gen</text>
-                      <line x1="138" y1="35" x2="232" y2="17" class="wb-strike" pathLength="1" />
-                    </g>
-                    <g style="--i:2">
-                      <rect x="246" y="12" width="106" height="28" rx="6" class="wb-node wb-node--pruned" />
-                      <text x="299" y="30" class="wb-sub wb-sub--del">Dup guides</text>
-                      <line x1="252" y1="35" x2="346" y2="17" class="wb-strike" pathLength="1" />
-                    </g>
-                    <g style="--i:3">
-                      <rect x="364" y="13" width="138" height="26" rx="13" class="wb-pill wb-pill--del" />
-                      <text x="433" y="30" class="wb-pill-text wb-pill-text--del">Pruned in v5</text>
-                    </g>
-
-                    <rect x="16" y="50" width="488" height="206" rx="12" class="wb-frame" />
-                    <text x="30" y="72" class="wb-caption">One plugin · MCP built in · skills · hooks</text>
-
-                    <g style="--i:4">
-                      <rect x="30" y="84" width="104" height="24" rx="6" class="wb-node" />
-                      <text x="82" y="100" class="wb-sub">Dropwizard</text>
-                    </g>
-                    <g style="--i:5">
-                      <rect x="142" y="84" width="136" height="24" rx="6" class="wb-node wb-node--add" />
-                      <text x="210" y="100" class="wb-sub wb-sub--add">Spring Boot (v5.1)</text>
-                    </g>
-                    <g style="--i:6">
-                      <rect x="288" y="84" width="128" height="24" rx="12" class="wb-pill wb-pill--add" />
-                      <text x="352" y="100" class="wb-pill-text wb-pill-text--add">No dup skills</text>
+                    <g class="wb-vt-hosts">
+                      <g style="--i:0">
+                        <rect x="18" y="12" width="106" height="28" rx="6" class="wb-node wb-node--pruned" />
+                        <text x="71" y="30" class="wb-sub wb-sub--del">VS Code ext</text>
+                        <line x1="24" y1="35" x2="118" y2="17" class="wb-strike" pathLength="1" />
+                      </g>
+                      <g style="--i:1">
+                        <rect x="132" y="12" width="106" height="28" rx="6" class="wb-node wb-node--pruned" />
+                        <text x="185" y="30" class="wb-sub wb-sub--del">Per-host gen</text>
+                        <line x1="138" y1="35" x2="232" y2="17" class="wb-strike" pathLength="1" />
+                      </g>
+                      <g style="--i:2">
+                        <rect x="246" y="12" width="106" height="28" rx="6" class="wb-node wb-node--pruned" />
+                        <text x="299" y="30" class="wb-sub wb-sub--del">Dup guides</text>
+                        <line x1="252" y1="35" x2="346" y2="17" class="wb-strike" pathLength="1" />
+                      </g>
+                      <g style="--i:3">
+                        <rect x="364" y="13" width="138" height="26" rx="13" class="wb-pill wb-pill--del" />
+                        <text x="433" y="30" class="wb-pill-text wb-pill-text--del">Pruned in v5</text>
+                      </g>
                     </g>
 
-                    <g style="--i:7">
-                      <rect x="28" y="122" width="80" height="54" rx="8" class="wb-node" />
-                      <text x="68" y="145" class="wb-label">Preflight</text>
-                      <text x="68" y="162" class="wb-sub">Clean tree</text>
+                    <g class="wb-vt-core">
+                      <rect x="16" y="50" width="488" height="206" rx="12" class="wb-frame" />
+                      <text x="30" y="72" class="wb-caption">One plugin · MCP built in · skills · hooks</text>
                     </g>
-                    <line x1="108" y1="149" x2="120" y2="149" class="wb-wire wb-wire--animated" marker-end="url(#wb-arrow)" />
-                    <g style="--i:8">
-                      <rect x="124" y="122" width="80" height="54" rx="8" class="wb-node" />
-                      <text x="164" y="145" class="wb-label">Baseline</text>
-                      <text x="164" y="162" class="wb-sub">Build first</text>
+
+                    <g class="wb-vt-mcp">
+                      <g style="--i:4">
+                        <rect x="30" y="84" width="104" height="24" rx="6" class="wb-node" />
+                        <text x="82" y="100" class="wb-sub">Dropwizard</text>
+                      </g>
+                      <g style="--i:5">
+                        <rect x="142" y="84" width="136" height="24" rx="6" class="wb-node wb-node--add" />
+                        <text x="210" y="100" class="wb-sub wb-sub--add">Spring Boot (v5.1)</text>
+                      </g>
+                      <g style="--i:6">
+                        <rect x="288" y="84" width="128" height="24" rx="12" class="wb-pill wb-pill--add" />
+                        <text x="352" y="100" class="wb-pill-text wb-pill-text--add">No dup skills</text>
+                      </g>
                     </g>
-                    <line x1="204" y1="149" x2="216" y2="149" class="wb-wire wb-wire--animated" marker-end="url(#wb-arrow)" />
-                    <g style="--i:9">
-                      <rect x="220" y="122" width="80" height="54" rx="8" class="wb-node" />
-                      <text x="260" y="145" class="wb-label">Edit</text>
-                      <text x="260" y="162" class="wb-sub">POMs + code</text>
-                    </g>
-                    <line x1="300" y1="149" x2="312" y2="149" class="wb-wire wb-wire--animated" marker-end="url(#wb-arrow)" />
-                    <g style="--i:10">
-                      <rect x="316" y="122" width="80" height="54" rx="8" class="wb-node" />
-                      <text x="356" y="145" class="wb-label">Validate</text>
-                      <text x="356" y="162" class="wb-sub">Fix loop</text>
-                    </g>
-                    <line x1="396" y1="149" x2="408" y2="149" class="wb-wire wb-wire--animated" marker-end="url(#wb-arrow)" />
-                    <g style="--i:11">
-                      <rect x="412" y="122" width="80" height="54" rx="8" class="wb-node wb-node--brass" />
-                      <text x="452" y="145" class="wb-label wb-label--brass">Report</text>
-                      <text x="452" y="162" class="wb-sub">One status</text>
+
+                    <g class="wb-vt-pipeline">
+                      <g style="--i:7">
+                        <rect x="28" y="122" width="80" height="54" rx="8" class="wb-node" />
+                        <text x="68" y="145" class="wb-label">Preflight</text>
+                        <text x="68" y="162" class="wb-sub">Clean tree</text>
+                      </g>
+                      <line x1="108" y1="149" x2="120" y2="149" class="wb-wire wb-wire--animated" marker-end="url(#wb-arrow)" />
+                      <g style="--i:8">
+                        <rect x="124" y="122" width="80" height="54" rx="8" class="wb-node" />
+                        <text x="164" y="145" class="wb-label">Baseline</text>
+                        <text x="164" y="162" class="wb-sub">Build first</text>
+                      </g>
+                      <line x1="204" y1="149" x2="216" y2="149" class="wb-wire wb-wire--animated" marker-end="url(#wb-arrow)" />
+                      <g style="--i:9">
+                        <rect x="220" y="122" width="80" height="54" rx="8" class="wb-node" />
+                        <text x="260" y="145" class="wb-label">Edit</text>
+                        <text x="260" y="162" class="wb-sub">POMs + code</text>
+                      </g>
+                      <line x1="300" y1="149" x2="312" y2="149" class="wb-wire wb-wire--animated" marker-end="url(#wb-arrow)" />
+                      <g style="--i:10">
+                        <rect x="316" y="122" width="80" height="54" rx="8" class="wb-node" />
+                        <text x="356" y="145" class="wb-label">Validate</text>
+                        <text x="356" y="162" class="wb-sub">Fix loop</text>
+                      </g>
+                      <line x1="396" y1="149" x2="408" y2="149" class="wb-wire wb-wire--animated" marker-end="url(#wb-arrow)" />
+                      <g style="--i:11">
+                        <rect x="412" y="122" width="80" height="54" rx="8" class="wb-node wb-node--brass" />
+                        <text x="452" y="145" class="wb-label wb-label--brass">Report</text>
+                        <text x="452" y="162" class="wb-sub">One status</text>
+                      </g>
                     </g>
 
                     <path d="M 452 176 L 452 194 L 110 194 L 110 212" fill="none" class="wb-wire wb-wire--draw" pathLength="1" />
@@ -320,21 +331,23 @@ const diffSign = { add: '+', del: '−', meta: '~' };
                     <path d="M 304 194 L 304 212" fill="none" class="wb-wire wb-wire--draw" pathLength="1" />
                     <path d="M 408 194 L 408 212" fill="none" class="wb-wire wb-wire--draw" pathLength="1" />
 
-                    <g style="--i:12">
-                      <rect x="62" y="214" width="96" height="28" rx="7" class="wb-pill wb-pill--add" />
-                      <text x="110" y="232" class="wb-pill-text wb-pill-text--add">OK</text>
-                    </g>
-                    <g style="--i:13">
-                      <rect x="158" y="214" width="96" height="28" rx="7" class="wb-pill wb-pill--brass" />
-                      <text x="206" y="232" class="wb-pill-text wb-pill-text--brass">Partial</text>
-                    </g>
-                    <g style="--i:14">
-                      <rect x="256" y="214" width="96" height="28" rx="7" class="wb-pill wb-pill--del" />
-                      <text x="304" y="232" class="wb-pill-text wb-pill-text--del">Blocked</text>
-                    </g>
-                    <g style="--i:15">
-                      <rect x="360" y="214" width="96" height="28" rx="7" class="wb-pill wb-pill--slate" />
-                      <text x="408" y="232" class="wb-pill-text wb-pill-text--slate">Degraded</text>
+                    <g class="wb-vt-outcome">
+                      <g style="--i:12">
+                        <rect x="62" y="214" width="96" height="28" rx="7" class="wb-pill wb-pill--add" />
+                        <text x="110" y="232" class="wb-pill-text wb-pill-text--add">OK</text>
+                      </g>
+                      <g style="--i:13">
+                        <rect x="158" y="214" width="96" height="28" rx="7" class="wb-pill wb-pill--brass" />
+                        <text x="206" y="232" class="wb-pill-text wb-pill-text--brass">Partial</text>
+                      </g>
+                      <g style="--i:14">
+                        <rect x="256" y="214" width="96" height="28" rx="7" class="wb-pill wb-pill--del" />
+                        <text x="304" y="232" class="wb-pill-text wb-pill-text--del">Blocked</text>
+                      </g>
+                      <g style="--i:15">
+                        <rect x="360" y="214" width="96" height="28" rx="7" class="wb-pill wb-pill--slate" />
+                        <text x="408" y="232" class="wb-pill-text wb-pill-text--slate">Degraded</text>
+                      </g>
                     </g>
                   </svg>
                 )}
@@ -349,28 +362,28 @@ const diffSign = { add: '+', del: '−', meta: '~' };
                     <line x1="326" y1="170" x2="368" y2="200" class="wb-wire wb-wire--animated" />
                     <line x1="260" y1="110" x2="260" y2="74" class="wb-wire wb-wire--animated" />
 
-                    <g style="--i:0">
+                    <g class="wb-vt-core" style="--i:0">
                       <rect x="172" y="110" width="176" height="76" rx="12" class="wb-node wb-node--brass" />
                       <text x="260" y="138" class="wb-label wb-label--brass">Shared plugin</text>
                       <text x="260" y="156" class="wb-sub">Knowledge pipeline</text>
                       <text x="260" y="172" class="wb-sub">+ default-deny telemetry</text>
                     </g>
-                    <g style="--i:2">
+                    <g class="wb-vt-mcp" style="--i:2">
                       <rect x="18" y="46" width="134" height="50" rx="9" class="wb-node" />
                       <text x="85" y="67" class="wb-label">Advise</text>
                       <text x="85" y="84" class="wb-sub">Framework choice</text>
                     </g>
-                    <g style="--i:3">
+                    <g class="wb-vt-hosts" style="--i:3">
                       <rect x="368" y="46" width="134" height="50" rx="9" class="wb-node" />
                       <text x="435" y="67" class="wb-label">Scaffold</text>
                       <text x="435" y="84" class="wb-sub">New services</text>
                     </g>
-                    <g style="--i:4">
+                    <g class="wb-vt-pipeline" style="--i:4">
                       <rect x="18" y="200" width="134" height="50" rx="9" class="wb-node" />
                       <text x="85" y="221" class="wb-label">Onboard</text>
                       <text x="85" y="238" class="wb-sub">Pipeline to running</text>
                     </g>
-                    <g style="--i:5">
+                    <g class="wb-vt-outcome" style="--i:5">
                       <rect x="368" y="200" width="134" height="50" rx="9" class="wb-node" />
                       <text x="435" y="221" class="wb-label">Performance</text>
                       <text x="435" y="238" class="wb-sub">AOT caching first</text>
@@ -466,7 +479,7 @@ const diffSign = { add: '+', del: '−', meta: '~' };
                         <p class="wizard-deepdive__intro">{lens.intro}</p>
 
                         {lens.items && (
-                          <ul class="wizard-skills" tabindex="0" aria-label="The four v5 skills">
+                          <ul class="wizard-skills" aria-label="The four v5 skills">
                             {lens.items.map((item, i) => (
                               <li class="wizard-skills__item" style={`--i: ${i}`}>
                                 <code class="wizard-skills__name">{item.name}</code>
