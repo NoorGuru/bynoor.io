@@ -1,5 +1,5 @@
 /**
- * Animation Engine — scroll-triggered entrance animations
+ * Animation Engine: scroll-triggered entrance animations
  *
  * Replaces the basic animations.js with a full-featured animation system:
  * - Single IntersectionObserver with threshold 0.2
@@ -8,15 +8,15 @@
  * - Reduced-motion support: skips animate-hidden, elements visible immediately
  *
  * Configuration via data attributes:
- *   data-animate="fade-up|fade-in|scale-in" — animation type
- *   data-animate-delay="<ms>" — explicit delay
- *   data-animate-stagger="<ms>" — parent-level: auto-delays children by increment
+ *   data-animate="fade-up|fade-in|scale-in": animation type
+ *   data-animate-delay="<ms>": explicit delay
+ *   data-animate-stagger="<ms>": parent-level, auto-delays children by increment
  */
 
 import { prefersReducedMotion } from './utils/reduced-motion.js';
 import { onBreakpointChange } from './utils/breakpoints.js';
 
-/** Maximum stagger/entrance delay in ms — caps runaway chains (e.g. 0..1000ms). */
+/** Maximum stagger/entrance delay in ms; caps runaway chains (e.g. 0..1000ms). */
 export const MAX_ENTRANCE_DELAY_MS = 300;
 
 /**
@@ -29,20 +29,20 @@ export function initAnimationEngine() {
 
   if (!elements.length) return;
 
-  // If user prefers reduced motion, skip all animations —
+  // If user prefers reduced motion, skip all animations;
   // elements stay visible via the CSS reduced-motion override.
   if (prefersReducedMotion()) {
     return;
   }
 
-  // JS has loaded (class added in main.js) — CSS rule
+  // JS has loaded (class added in main.js); CSS rule
   // `html.js-loaded [data-animate] { opacity: 0 }` hides elements
   // until they scroll into view.
 
   // Apply stagger delays to children of containers with data-animate-stagger
   applyStaggerDelays();
 
-  // Single observer — reveals elements when they enter the viewport
+  // Single observer: reveals elements when they enter the viewport
   const observer = new IntersectionObserver(
     (entries) => {
       entries.forEach((entry) => {
@@ -208,7 +208,7 @@ export function initParallax() {
   }
 
   /**
-   * Scroll handler — uses RAF to batch DOM writes.
+   * Scroll handler: uses RAF to batch DOM writes.
    */
   function onScroll() {
     if (!enabled) return;

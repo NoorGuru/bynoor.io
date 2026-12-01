@@ -1,6 +1,6 @@
 /* Self-hosted font declarations (files live in public/fonts/) */
 
-/* JetBrains Mono — Regular */
+/* JetBrains Mono: Regular */
 @font-face {
   font-family: 'JetBrains Mono';
   font-style: normal;
@@ -9,7 +9,7 @@
   src: url('/fonts/jetbrains-mono-regular.woff2') format('woff2');
 }
 
-/* DM Sans — Variable weight (100–900), body text */
+/* DM Sans: Variable weight (100–900), body text */
 @font-face {
   font-family: 'DM Sans';
   font-style: normal;
@@ -18,7 +18,7 @@
   src: url('/fonts/dm-sans-variable.woff2') format('woff2');
 }
 
-/* Fraunces — Variable optical size + weight (300–900), display serif */
+/* Fraunces: Variable optical size + weight (300–900), display serif */
 @font-face {
   font-family: 'Fraunces';
   font-style: normal;

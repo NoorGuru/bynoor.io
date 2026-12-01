@@ -11,10 +11,10 @@ import { initWizardConsole } from './wizard-console.js';
 
 // Initialize modules when DOM is ready
 document.addEventListener('DOMContentLoaded', () => {
-  // Signal that JS is loaded — used by CSS for no-JS fallbacks
+  // Signal that JS is loaded (used by CSS for no-JS fallbacks)
   document.documentElement.classList.add('js-loaded');
 
-  // Critical UI — initialize immediately
+  // Critical UI: initialize immediately
   initNavigation();
   initScrollSpy();
   initRecommendations();

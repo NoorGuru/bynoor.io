@@ -66,13 +66,13 @@ export function initScrollSpy() {
    * Determines which section should be active based on current state.
    */
   function updateActiveSection() {
-    // Edge case: scrolled to very top — highlight logo/home
+    // Edge case: scrolled to very top, highlight logo/home
     if (window.scrollY < 100) {
       setActiveLink('hero');
       return;
     }
 
-    // Edge case: scrolled to bottom — highlight Connect (last on-page section)
+    // Edge case: scrolled to bottom, highlight Connect (last on-page section)
     if (window.innerHeight + window.scrollY >= document.body.scrollHeight - 50) {
       setActiveLink('links');
       return;

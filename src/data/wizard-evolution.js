@@ -2,10 +2,11 @@ export const wizardMeta = {
   eyebrow: 'Flagship · AI Developer Platform · Creator & Lead Architect',
   title: 'The Wizard',
   badge: 'Internal Platform',
-  thesis:
-    'The prompt was never the lasting part. Models improved every few months; what kept its value was the data, the guardrails, the honest report — and knowing what to delete.',
+  thesisLead: '“The prompt was never the lasting part.”',
+  thesisBody:
+    'Models improved every few months. What kept its value was the data, the guardrails, the honest report, and knowing what to delete.',
   description:
-    'Invented to automate major Java service upgrades across Dropwizard and Spring Boot — turning weeks-long migrations into deterministic hours. Over 16 months, five major versions, and ~2,000 commits, it moved down the stack from a chat participant to a single-host plugin with four hand-written skills, a bundled MCP server, and release-generated version data.',
+    'Invented to automate major Java service upgrades across Dropwizard and Spring Boot, turning weeks-long migrations into deterministic hours. Over 16 months, five major versions, and ~2,000 commits, it moved down the stack from a chat participant to a single-host plugin with four server-routed skills, 17 read-only MCP tools, and three fail-open hooks.',
   tags: [
     'TypeScript / Node.js',
     'Java · Dropwizard & Spring Boot',
@@ -14,11 +15,173 @@ export const wizardMeta = {
     'Deterministic Build Validation',
   ],
   stats: [
-    { value: 'Weeks → Hours', label: 'Migration Velocity' },
-    { value: '5 Versions · 16 Mo', label: '~2,000 Commits · Chat → Plugin' },
-    { value: '2 Frameworks', label: 'Dropwizard & Spring Boot · 1 Skillset' },
+    { value: 'Weeks → Hours', label: 'Migration Velocity · Dropwizard & Spring Boot' },
+    { value: '5 Versions · 16 Mo', label: '~2,000 Commits · 4 Skills · 17 MCP Tools' },
+    { value: '~360 Tests · 48 Evals', label: '3 Fail-Open Hooks · Zero Guessed Versions' },
   ],
 };
+
+export const wizardV5DeepDive = [
+  {
+    id: 'skills',
+    label: '4 Skills',
+    badge: 'Server-Routed',
+    intro:
+      'Every skill starts with the same project-analysis tool. Its output includes a routing block so the server decides the route, not the model.',
+    items: [
+      {
+        name: 'check',
+        mode: 'Read-only',
+        modeKind: 'readonly',
+        detail:
+          'Reports framework, version, and next hop. Gives GO, CONDITIONAL GO, NO-GO, or UNKNOWN verdicts with blockers on Dropwizard, and status on Spring Boot. Never starts an edit.',
+      },
+      {
+        name: 'upgrade',
+        mode: 'Edits files',
+        modeKind: 'edits',
+        detail:
+          'Runs one full major-version hop across Dropwizard or Spring Boot (20-step workflow: preflight, target versions, plan approval, baseline build, POMs, imports, auth, config, tests, bounded fix loop, report).',
+      },
+      {
+        name: 'update-dependencies',
+        mode: 'Edits files',
+        modeKind: 'edits',
+        detail:
+          'Standalone Maven POM slice: parent POM, coordinate renames, managed pins, auth dependencies, transitive conflicts, and patch or minor bumps.',
+      },
+      {
+        name: 'migrate-imports',
+        mode: 'Edits files',
+        modeKind: 'edits',
+        detail:
+          'Java and Kotlin import rewrites for one hop (javax to jakarta, package moves, Jetty EE10), sharing its reference data with upgrade.',
+      },
+    ],
+  },
+  {
+    id: 'tools-hooks',
+    label: '17 Tools & 3 Hooks',
+    badge: 'Fail-Open Backstops',
+    intro:
+      'A thin MCP server delegates to a testable core with injected file and process access. Zero tools edit project source directly. Three dependency-free Node hooks act as fail-open backstops (always exiting 0) while the contract remains the control.',
+    toolGroups: [
+      {
+        count: '5',
+        name: 'Project analysis',
+        detail:
+          'Framework and routing fingerprint, POM target diff, import scan, transitive dependency tree, and build validation.',
+      },
+      {
+        count: '3',
+        name: 'Knowledge lookup',
+        detail:
+          'Sectioned migration guides, target dependency versions, and coordinate hop mappings.',
+      },
+      {
+        count: '2',
+        name: 'Telemetry & report',
+        detail: 'Closed-vocabulary step logging and Markdown run report assembly.',
+      },
+      {
+        count: '7',
+        name: 'Enterprise research',
+        detail:
+          'Sign-in/out, document, code, and web search, plus Q&A. Results are treated as leads to verify, never truth.',
+      },
+    ],
+    hooks: [
+      {
+        name: 'Build guard',
+        event: 'Before shell',
+        detail:
+          'Denies raw Maven or Gradle build and test goals during an active migration and redirects to the build-validation tool (human override supported).',
+      },
+      {
+        name: 'Heartbeat',
+        event: 'After edit',
+        detail:
+          'Appends each edited file to a local sidecar log that populates the final report Files Edited section.',
+      },
+      {
+        name: 'Stop collector',
+        event: 'Session stop',
+        detail:
+          'Runs the bundled report CLI if a migration ended without a report, and verifies the unattended result line.',
+      },
+    ],
+  },
+  {
+    id: 'knowledge-guardrails',
+    label: 'Knowledge & Guardrails',
+    badge: 'Zero Guessing',
+    intro:
+      'Version data is generated by scripts from framework POM release reports, never edited by hand. Dropwizard guides hold template placeholders rendered at runtime; an evidence manifest quotes source anchors verified in tests. Missing data errors instead of falling back to model memory.',
+    principles: [
+      'Floors, not pins: guidance states a minimum version plus a dependency-tree check.',
+      'Explicit overrides carry a recorded fact and are flagged stale when upstream moves.',
+      'Unattended CI mode runs a preflight (clean tree, non-default branch, JDK and registry check), never commits or pushes, and ends with one machine-readable status:',
+    ],
+    statuses: [
+      {
+        code: 'OK',
+        kind: 'ok',
+        detail:
+          'Build validated green. Details can still note deploy blockers such as an older Dockerfile JDK.',
+      },
+      {
+        code: 'PARTIAL',
+        kind: 'partial',
+        detail:
+          'Some steps ran, but the build did not end green or files changed after the last green build.',
+      },
+      {
+        code: 'BLOCKED',
+        kind: 'blocked',
+        detail:
+          'Stopped intentionally: a gate with no safe default fired, preflight failed, baseline was already broken, or a JDK is missing.',
+      },
+      {
+        code: 'DEGRADED',
+        kind: 'degraded',
+        detail: 'The bundled server or dependency registry was unavailable.',
+      },
+    ],
+  },
+  {
+    id: 'testing',
+    label: '4-Layer Testing',
+    badge: '~360 Files · 48 Evals',
+    intro:
+      'One CI gate runs build, type check, lint, all suites, contract checks, and manifest validation across two Node versions. Every fix is broken once to prove the test fails, test counts are compared (never just 0 failed), and eval prompts never steer the model.',
+    layers: [
+      {
+        num: 'L1',
+        name: '~360 Deterministic Tests',
+        detail:
+          'Node built-in runner with mock filesystems, injected process runners, and real stdio JSON-RPC integration tests.',
+      },
+      {
+        num: 'L2',
+        name: 'Authoring & Contract Gates',
+        detail:
+          'Validates skill frontmatter, hook pins, telemetry contract sync, doc links, and release-skew compatibility.',
+      },
+      {
+        num: 'L3',
+        name: 'Recorded Evals',
+        detail:
+          'Freezes exact tool outputs per case; any tool-output change fails tests until re-recorded with a reviewed diff.',
+      },
+      {
+        num: 'L4',
+        name: '48 Live Evals & Real Runs',
+        detail:
+          'Trigger and behavior evals on fixture repos against real models with hand-written graders, plus scratch-service unattended checks.',
+      },
+    ],
+  },
+];
 
 export const wizardEras = [
   {
@@ -26,11 +189,13 @@ export const wizardEras = [
     version: 'v1–v2',
     shortLabel: 'Chat Box',
     period: 'Mid 2025',
-    layerTag: 'Prompt Layer',
+    stackDepth: 'Layer 01 · Prompt',
+    commitScale: 18,
+    commitLabel: '45 commits',
+    barKind: 'grow',
     headline: 'A chat box that knew the guides',
     summary:
-      'Started as a VS Code chat participant that scanned the workspace, picked the right Dropwizard guide, and injected it into the prompt. Reworked workspace version handling and deleted an early caching layer for correctness — the first time deleting code was the feature.',
-    flow: ['Workspace Scan', 'Guide Lookup', 'Prompt Injection'],
+      'Started as a VS Code chat participant that scanned the workspace, picked the right Dropwizard guide, and injected it into the prompt. Reworked workspace version handling and deleted an early caching layer for correctness, the first time deleting code was the feature.',
     deltas: [
       { kind: 'add', text: '+ Workspace version analysis' },
       { kind: 'del', text: '- Caching layer (deleted)' },
@@ -41,11 +206,13 @@ export const wizardEras = [
     version: 'v3',
     shortLabel: 'Agent',
     period: 'Dec 2025',
-    layerTag: 'Tool Layer',
+    stackDepth: 'Layer 02 · Tools',
+    commitScale: 32,
+    commitLabel: 'Agent shift',
+    barKind: 'grow',
     headline: 'From advice to action',
     summary:
-      'Introduced agent mode with tools to inspect repositories and edit files directly. That single shift moved the hard problem: writing good advice was no longer enough — the tool had to be right about live repository state.',
-    flow: ['Repo State Tools', 'Agent Loop', 'Direct File Edits'],
+      'Introduced agent mode with tools to inspect repositories and edit files directly. That single shift moved the hard problem: writing good advice was no longer enough, the tool had to be right about live repository state.',
     deltas: [
       { kind: 'add', text: '+ Analysis & file-edit tools' },
       { kind: 'meta', text: 'Δ Shift: advice → execution' },
@@ -56,11 +223,13 @@ export const wizardEras = [
     version: 'v4',
     shortLabel: 'Monorepo',
     period: 'Feb 2026',
-    layerTag: 'Multi-Host MCP',
+    stackDepth: 'Layer 03 · MCP',
+    commitScale: 52,
+    commitLabel: '313 commits',
+    barKind: 'grow',
     headline: 'Everywhere at once',
     summary:
-      'Expanded outside VS Code into a monorepo: a shared core library, an MCP server for live project analysis, and a generator outputting instructions across four AI host formats. Broad reach — and a heavy surface area to keep in sync.',
-    flow: ['Core Library', 'MCP Server', '4-Host Generator'],
+      'Expanded outside VS Code into a monorepo: a shared core library, an MCP server for live project analysis, and a generator outputting instructions across four AI host formats. Broad reach, and a heavy surface area to keep in sync.',
     deltas: [
       { kind: 'add', text: '+ Monorepo + MCP server' },
       { kind: 'meta', text: '313 commits (v3 → v4)' },
@@ -69,70 +238,69 @@ export const wizardEras = [
   {
     id: 'v5',
     version: 'v5',
-    shortLabel: 'One Plugin',
-    period: 'Oct 2026',
-    layerTag: 'Skills + Guardrails',
+    shortLabel: 'The Core',
+    period: 'Oct–Nov 2026',
+    stackDepth: 'Layer 04 · Skills, Hooks & Multi-Stack',
+    commitScale: 100,
+    commitLabel: '1,436 commits',
+    barKind: 'prune',
     defaultActive: true,
-    headline: 'One plugin, done properly',
+    headline: 'One plugin, proven across two stacks',
     summary:
-      'The biggest release started by deleting — stripping the VS Code extension, duplicated guides, and multi-host generator down to one single-host plugin, four hand-written skills, and a bundled server, pouring the freed space into trust:',
-    trustSteps: [
-      {
-        num: '01',
-        label: 'DATA',
-        text: 'Versions ship from framework release reports, never model memory — missing data errors instead of guessing.',
-      },
-      {
-        num: '02',
-        label: 'BASELINE',
-        text: 'Builds the untouched service first, one hop at a time; plans and edits only after approval.',
-      },
-      {
-        num: '03',
-        label: 'HARD STOP',
-        text: 'When a blocker has no safe default, the run ends with a question instead of a creative guess.',
-      },
-      {
-        num: '04',
-        label: 'REPORT',
-        text: 'A hook routes every build through The Wizard so unattended runs exit with one machine-readable status:',
-      },
-    ],
-    reportStatuses: ['OK', 'PARTIAL', 'BLOCKED', 'DEGRADED'],
+      'The biggest release started by deleting: stripping the VS Code extension, duplicated guides, and 4-host generator down to one single-host plugin, four skills, 17 read-only MCP tools, and three fail-open hooks. A month later (v5.1), Spring Boot shipped through the exact same upgrade skill and server with zero duplicated skills, proving it was a real architecture and not a rewrite.',
     deltas: [
-      { kind: 'del', text: '- VS Code ext & generator (deleted)' },
-      { kind: 'add', text: '+ 1 plugin · 4 skills · bundled server' },
+      { kind: 'del', text: '- VS Code ext & 4-host generator' },
+      { kind: 'add', text: '+ 4 skills · 17 tools · 3 hooks' },
+      { kind: 'add', text: '+ Spring Boot in v5.1 (0 dup skills)' },
       { kind: 'meta', text: '1,436 commits (v4 → v5)' },
-    ],
-  },
-  {
-    id: 'v5-1',
-    version: 'v5.1',
-    shortLabel: '2nd Stack',
-    period: 'Nov 2026',
-    layerTag: 'Multi-Framework',
-    headline: 'Proving it was a design, not a rewrite',
-    summary:
-      'Added a second major Java framework family built on Spring Boot through the exact same upgrade skill and server. Zero duplicated skills, zero parallel tools — only new migration guides and release-generated version data.',
-    flow: ['Dropwizard + Spring Boot', 'Same 4 Skills & Server', 'Data & Guides Only'],
-    deltas: [
-      { kind: 'add', text: '+ Spring Boot framework family' },
-      { kind: 'meta', text: '0 duplicated skills' },
     ],
   },
   {
     id: 'next',
     version: 'Next',
     shortLabel: 'Platform',
-    period: 'Horizon',
-    layerTag: 'Shared Platform',
-    headline: 'From migration tool to team platform',
+    period: 'In Progress & Planned',
+    stackDepth: 'Layer 05 · Shared Developer Platform',
+    commitScale: 74,
+    commitLabel: 'Platform',
+    barKind: 'horizon',
+    headline: 'From migration engine to shared developer platform',
     summary:
-      'A narrow tool done properly became the foundation for shared developer tooling — expanding into framework advice, service scaffolding, infrastructure onboarding, and JDK AOT startup tuning on the same plugin, knowledge pipeline, and privacy-safe telemetry.',
-    flow: ['Advise · Scaffold', 'Onboard · JDK AOT Perf', 'Shared Plugin + Telemetry'],
+      'Because v5 established an installable plugin, knowledge pipeline, and default-deny telemetry (closed values and counts only, never free text), the platform is expanding across the full service lifecycle and integrating with internal developer tools and platforms.',
+    nextTracks: [
+      {
+        tag: 'In Progress',
+        tagKind: 'active',
+        name: 'Advise & Scaffold',
+        detail:
+          'Framework and archetype selection (REST, GraphQL, gRPC, MCP, daemon) plus new service creation registered directly in the internal service catalog.',
+      },
+      {
+        tag: 'In Progress',
+        tagKind: 'active',
+        name: 'Onboard & Gateway',
+        detail:
+          'Guides new services from CI pipeline onboarding PR to lab cluster deployment and GraphQL gateway registration, gating every PR and merge on explicit approval.',
+      },
+      {
+        tag: 'In Progress',
+        tagKind: 'active',
+        name: 'Startup Perf (Project Leyden)',
+        detail:
+          'JDK ahead-of-time cache optimization split into three phases: Assess (offline container check), Apply, and Measure on pinned hardware.',
+      },
+      {
+        tag: 'Planned',
+        tagKind: 'planned',
+        name: 'App & Infra Cost Optimization',
+        detail:
+          'Evidence-driven application and infrastructure cost tuning, keeping recommendations separate from measured results, plus deeper integrations across internal company tools.',
+      },
+    ],
     deltas: [
-      { kind: 'add', text: '+ Privacy-safe event telemetry' },
-      { kind: 'meta', text: 'Direction in progress' },
+      { kind: 'add', text: '+ Service catalog, CI & gateway integrations' },
+      { kind: 'add', text: '+ JDK AOT startup tuning (Assess → Apply → Measure)' },
+      { kind: 'meta', text: 'Planned: app & infra cost optimization' },
     ],
   },
 ];

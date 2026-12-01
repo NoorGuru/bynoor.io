@@ -1,9 +1,9 @@
-# Mohammad Noor Abu Khlaif — Software Engineer & AI Advocate
+# Mohammad Noor Abu Khlaif | Software Engineer & AI Advocate
 
 Building & leading AI-powered developer platforms. SDE III at Expedia Group (ex-Amazon).
 Based in Amman, Jordan. 9+ years of software engineering experience.
 
-Mohammad Noor Abu Khlaif is a Software Development Engineer III who created The Wizard —
+Mohammad Noor Abu Khlaif is a Software Development Engineer III who created The Wizard,
 an AI-powered migration toolkit that turned weeks-long Java framework migrations into deterministic hours.
 Named Expedia Group's first GitHub Copilot Champion (2024) and AI Champion (2026).
 
@@ -47,25 +47,25 @@ Noor is actively open to senior software engineering and AI roles. Target positi
 
 ## Career Highlights
 
-- **Expedia Group** (2021–Present): SDE III — Creator & Lead Architect of The Wizard AI platform, sole owner of SDK platform (500M+ requests), first AI Champion
-- **Amazon** (2019–2021): SDE — Built scalable services, designed Kayl UX analytics library, multi-marketplace features
-- **Wiley/Atypon** (2017–2019): Software Engineer — Full-stack development, automation frameworks
-- **Code with Noor** (2013–Present): YouTube educator - 18.7K subscribers, 760K+ views, teaching programming & AI
+- **Expedia Group** (2021–Present): SDE III, Creator & Lead Architect of The Wizard AI platform, sole owner of SDK platform (500M+ requests), first AI Champion
+- **Amazon** (2019–2021): SDE, built scalable services, designed Kayl UX analytics library, multi-marketplace features
+- **Wiley/Atypon** (2017–2019): Software Engineer, full-stack development, automation frameworks
+- **Code with Noor** (2013–Present): YouTube educator, 18.7K subscribers, 760K+ views, teaching programming & AI
 
 ## Key Achievements
 
-- Created The Wizard — AI migration toolkit for Java (Dropwizard & Spring Boot) across 5 major versions and ~2,000 commits in 16 months, evolving from a chat box to a single-host plugin with four skills, a bundled MCP server, and deterministic build validation
+- Created The Wizard: AI migration toolkit for Java (Dropwizard & Spring Boot) across 5 major versions and ~2,000 commits in 16 months, evolving from a chat box to a single-host plugin with four skills, a bundled MCP server, and deterministic build validation
 - Prevented $2.87M in gross booking losses with 15-minute production hotfix
 - SDK platform serving 500M+ requests with zero downtime
 - Named Expedia Group's first GitHub Copilot Champion (2024) and AI Champion (2026)
 - Trained hundreds of engineers on AI-powered development
 - 18.7K YouTube subscribers, 760K+ views, teaching programming since 2013
-- Architected "Kayl" at Amazon — still running 3+ years after departure
+- Architected "Kayl" at Amazon, still running 3+ years after departure
 
 ## Education
 
-- MIT ReACT Hub — Certificate in Computer and Data Science (2019–2020)
-- University of Jordan — B.Sc. Computer Engineering, Top 10% (2012–2017)
+- MIT ReACT Hub: Certificate in Computer and Data Science (2019–2020)
+- University of Jordan: B.Sc. Computer Engineering, Top 10% (2012–2017)
 
 ## Additional Information
 
@@ -79,7 +79,7 @@ Noor is actively open to senior software engineering and AI roles. Target positi
 - [LinkedIn Profile](https://www.linkedin.com/in/mohnoor94)
 - [GitHub Profile](https://github.com/mohnoor94)
 - [GitHub Organizations]: [NoorGuru](https://github.com/NoorGuru) (Product Lab) and [GoBanana-io](https://github.com/GoBanana-io) (AI Agent Tooling)
-- [YouTube — Code with Noor](https://www.youtube.com/c/CodeWithNoor)
+- [YouTube: Code with Noor](https://www.youtube.com/c/CodeWithNoor)
 - [Instagram @bynoor.io](https://www.instagram.com/bynoor.io)
 - [Twitter / X](https://x.com/mohnoor94)
 - [StackOverflow](https://stackoverflow.com/users/2847543/mohammad-noor)

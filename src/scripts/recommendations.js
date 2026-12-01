@@ -1,4 +1,4 @@
-// Recommendations — expand/collapse toggle
+// Recommendations: expand/collapse toggle
 export function initRecommendations() {
   const toggles = document.querySelectorAll('.recommendations__toggle');
 

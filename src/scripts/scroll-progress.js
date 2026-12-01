@@ -16,7 +16,7 @@ export function initScrollProgress() {
   if (!progressBar) return;
 
   let ticking = false;
-  // scrollHeight forces layout — cache it and recompute at most once per
+  // scrollHeight forces layout: cache it and recompute at most once per
   // second (plus on resize) instead of on every scroll frame.
   let cachedMaxScroll = -1;
   let lastMeasured = 0;
