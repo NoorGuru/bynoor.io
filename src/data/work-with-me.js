@@ -70,11 +70,11 @@ export const engagements = [
 
 export const fullTimeRole = {
   eyebrow: 'Full-time · Fast-lane',
-  title: 'Hiring for a Senior, Staff, or Principal role?',
-  summary: 'Open to select Staff, Principal, SDE III/IV, and AI Platform leadership roles across Amman, GCC, Europe, Canada, Australia, or remote.',
+  title: 'Hiring for a Senior or Staff engineering role?',
+  summary: 'Open to select Senior, Staff, and AI Platform leadership roles across Amman, GCC, Europe, Canada, Australia, or remote.',
   links: buildTopicLinks(
-    'Senior / Staff / Principal role',
-    'Interested in discussing a Senior / Staff / Principal engineering role.'
+    'Senior / Staff engineering role',
+    'Interested in discussing a Senior or Staff engineering role.'
   ),
   resumeHref: RESUME_HREF,
 };
