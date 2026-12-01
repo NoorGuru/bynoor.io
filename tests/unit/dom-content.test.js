@@ -252,7 +252,7 @@ describe('Projects Section', () => {
     });
   });
 
-  it('has The Wizard flagship card with interactive 6-era evolution console and verified metrics', () => {
+  it('has The Wizard flagship card with 5-era evolution console, v5 deep dive, and verified metrics', () => {
     const wizard = document.querySelector('.projects__featured--wizard');
     expect(wizard).not.toBeNull();
 
@@ -260,13 +260,12 @@ describe('Projects Section', () => {
     expect(title.textContent).toBe('The Wizard');
 
     const tabs = Array.from(wizard.querySelectorAll('[data-wizard-tab]'));
-    expect(tabs.length).toBe(6);
+    expect(tabs.length).toBe(5);
     expect(tabs.map((t) => t.querySelector('.wizard-console__tab-ver').textContent)).toEqual([
       'v1–v2',
       'v3',
       'v4',
       'v5',
-      'v5.1',
       'Next',
     ]);
 
@@ -275,16 +274,48 @@ describe('Projects Section', () => {
     expect(activeTabs[0].id).toBe('wizard-tab-v5');
 
     const panels = Array.from(wizard.querySelectorAll('[data-wizard-panel]'));
-    expect(panels.length).toBe(6);
+    expect(panels.length).toBe(5);
+    panels.forEach((panel) => {
+      expect(panel.querySelector('.wizard-blueprint__svg')).not.toBeNull();
+    });
+
+    const footer = wizard.querySelector('.wizard-console__footer');
+    expect(footer).not.toBeNull();
+    expect(footer.querySelector('[data-wizard-prev]')).not.toBeNull();
+    expect(footer.querySelector('[data-wizard-next]')).not.toBeNull();
+
     const visiblePanels = panels.filter((p) => !p.hasAttribute('hidden'));
     expect(visiblePanels.length).toBe(1);
     expect(visiblePanels[0].id).toBe('wizard-panel-v5');
 
-    const v5Text = visiblePanels[0].textContent;
-    expect(v5Text).toContain('OK');
-    expect(v5Text).toContain('PARTIAL');
-    expect(v5Text).toContain('BLOCKED');
-    expect(v5Text).toContain('DEGRADED');
+    const v5Panel = visiblePanels[0];
+    const subtabs = Array.from(v5Panel.querySelectorAll('[data-wizard-subtab]'));
+    const subpanels = Array.from(v5Panel.querySelectorAll('[data-wizard-subpanel]'));
+    expect(subtabs.length).toBe(4);
+    expect(subpanels.length).toBe(4);
+    expect(subtabs[0].getAttribute('aria-selected')).toBe('true');
+    expect(subpanels[0].hasAttribute('hidden')).toBe(false);
+
+    const v5Text = v5Panel.textContent;
+    ['check', 'upgrade', 'update-dependencies', 'migrate-imports'].forEach((skill) => {
+      expect(v5Text).toContain(skill);
+    });
+    ['Build guard', 'Heartbeat', 'Stop collector'].forEach((hook) => {
+      expect(v5Text).toContain(hook);
+    });
+    ['OK', 'PARTIAL', 'BLOCKED', 'DEGRADED'].forEach((status) => {
+      expect(v5Text).toContain(status);
+    });
+    expect(v5Text).toContain('~360');
+    expect(v5Text).toContain('48');
+
+    const nextPanel = wizard.querySelector('#wizard-panel-next');
+    expect(nextPanel).not.toBeNull();
+    const nextText = nextPanel.textContent;
+    expect(nextText).toContain('Project Leyden');
+    expect(nextText).toContain('cost optimization');
+    expect(nextText).toContain('service catalog');
+    expect(nextText).toContain('GraphQL gateway');
 
     const cardText = wizard.textContent;
     expect(cardText).not.toMatch(/eg\s*wizard/i);
@@ -297,7 +328,7 @@ describe('Projects Section', () => {
     const statsText = wizard.querySelector('.projects__featured-stats').textContent;
     expect(statsText).toContain('Weeks → Hours');
     expect(statsText).toContain('5 Versions · 16 Mo');
-    expect(statsText).toContain('2 Frameworks');
+    expect(statsText).toContain('~360 Tests · 48 Evals');
   });
 
   it('has featured case study cards in narrative order (The Wizard, Aura, Nebula)', () => {
@@ -314,6 +345,16 @@ describe('Projects Section', () => {
     expect(featuredArticles[0]).toBe(wizard);
     expect(featuredArticles[1]).toBe(aura);
     expect(featuredArticles[2]).toBe(nebula);
+  });
+
+  it('has zero em dashes anywhere in built site HTML', () => {
+    const indexHtml = readFileSync(resolve(__dirname, '../../dist/index.html'), 'utf-8');
+    const kitHtml = readFileSync(
+      resolve(__dirname, '../../dist/technical-interview-preparation-kit/index.html'),
+      'utf-8'
+    );
+    expect(indexHtml).not.toMatch(/—|&mdash;|&#8212;/);
+    expect(kitHtml).not.toMatch(/—|&mdash;|&#8212;/);
   });
 });
 

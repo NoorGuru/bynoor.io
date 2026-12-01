@@ -1,7 +1,7 @@
 User-agent: *
 Allow: /
 
-# AI crawlers — explicitly welcome them
+# AI crawlers: explicitly welcome them
 User-agent: GPTBot
 Allow: /
 

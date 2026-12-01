@@ -1,34 +1,36 @@
 ---
-import { wizardMeta, wizardEras } from '../data/wizard-evolution.js';
+import { wizardMeta, wizardEras, wizardV5DeepDive } from '../data/wizard-evolution.js';
 
 const defaultIndex = Math.max(
   0,
   wizardEras.findIndex((era) => era.defaultActive)
 );
+const defaultEra = wizardEras[defaultIndex];
 ---
 
 <article class="projects__featured projects__featured--wizard" data-animate="fade-up">
-  <div class="projects__featured-content">
-    <div class="projects__featured-header">
+  <div class="wizard-masthead">
+    <div class="wizard-masthead__kicker">
       <span class="projects__featured-eyebrow">{wizardMeta.eyebrow}</span>
-      <div class="projects__featured-title-wrapper">
-        <h3 class="projects__featured-title">{wizardMeta.title}</h3>
-        <div class="projects__featured-actions">
-          <span class="projects__action-tag">{wizardMeta.badge}</span>
-        </div>
-      </div>
+      <span class="projects__action-tag">{wizardMeta.badge}</span>
     </div>
 
-    <blockquote class="wizard__thesis">
-      <p>{wizardMeta.thesis}</p>
-    </blockquote>
+    <div class="wizard-masthead__grid">
+      <div class="wizard-masthead__lead">
+        <h3 class="projects__featured-title wizard-masthead__title">{wizardMeta.title}</h3>
+        <p class="projects__featured-desc wizard-masthead__desc">{wizardMeta.description}</p>
+        <div class="projects__featured-tags" aria-label="The Wizard technologies">
+          {wizardMeta.tags.map((tag) => (
+            <span class="projects__tag">{tag}</span>
+          ))}
+        </div>
+      </div>
 
-    <p class="projects__featured-desc">{wizardMeta.description}</p>
-
-    <div class="projects__featured-tags" aria-label="The Wizard technologies">
-      {wizardMeta.tags.map((tag) => (
-        <span class="projects__tag">{tag}</span>
-      ))}
+      <blockquote class="wizard__thesis">
+        <span class="wizard__thesis-label">Core Architectural Lesson</span>
+        <p class="wizard__thesis-lead">{wizardMeta.thesisLead}</p>
+        <p class="wizard__thesis-body">{wizardMeta.thesisBody}</p>
+      </blockquote>
     </div>
   </div>
 
@@ -39,35 +41,53 @@ const defaultIndex = Math.max(
         <span class="projects__browser-dot projects__browser-dot--min"></span>
         <span class="projects__browser-dot projects__browser-dot--expand"></span>
       </div>
-      <div class="wizard-console__title">wizard // evolution.log</div>
-      <div class="wizard-console__chrome-badge">16 MO · 5 VERSIONS</div>
+      <div class="wizard-console__title">wizard // architecture-plate.svg</div>
+      <div class="wizard-console__chrome-badge">16 MO · 5 MAJOR VERSIONS</div>
     </div>
 
-    <div
-      class="wizard-console__tabs"
-      role="tablist"
-      aria-label="The Wizard evolution timeline"
-      style={`--wizard-step: ${defaultIndex}`}
-    >
-      {wizardEras.map((era, index) => {
-        const isActive = Boolean(era.defaultActive);
-        return (
-          <button
-            type="button"
-            class={`wizard-console__tab${isActive ? ' is-active' : ''}`}
-            role="tab"
-            id={`wizard-tab-${era.id}`}
-            aria-controls={`wizard-panel-${era.id}`}
-            aria-selected={isActive ? 'true' : 'false'}
-            tabindex={isActive ? '0' : '-1'}
-            data-wizard-tab
-            data-era-index={index}
-          >
-            <span class="wizard-console__tab-ver">{era.version}</span>
-            <span class="wizard-console__tab-name">{era.shortLabel}</span>
-          </button>
-        );
-      })}
+    <div class="wizard-console__rail-wrap">
+      <div class="wizard-console__rail-track" aria-hidden="true">
+        <div
+          class="wizard-console__rail-fill"
+          data-wizard-rail-fill
+          style={`transform: scaleX(${(defaultIndex + 1) / wizardEras.length})`}
+        ></div>
+      </div>
+
+      <div
+        class="wizard-console__tabs"
+        role="tablist"
+        aria-label="The Wizard evolution timeline"
+      >
+        {wizardEras.map((era, index) => {
+          const isActive = Boolean(era.defaultActive);
+          return (
+            <button
+              type="button"
+              class={`wizard-console__tab${isActive ? ' is-active' : ''}`}
+              role="tab"
+              id={`wizard-tab-${era.id}`}
+              aria-controls={`wizard-panel-${era.id}`}
+              aria-selected={isActive ? 'true' : 'false'}
+              tabindex={isActive ? '0' : '-1'}
+              data-wizard-tab
+              data-era-index={index}
+              data-period={era.period}
+            >
+              <span class="wizard-console__tab-top">
+                <span class="wizard-console__tab-ver">{era.version}</span>
+                <span class="wizard-console__spark" aria-hidden="true">
+                  <span
+                    class={`wizard-console__spark-bar wizard-console__spark-bar--${era.barKind}`}
+                    style={`height: ${era.commitScale}%`}
+                  ></span>
+                </span>
+              </span>
+              <span class="wizard-console__tab-name">{era.shortLabel}</span>
+            </button>
+          );
+        })}
+      </div>
     </div>
 
     <div class="wizard-console__panels">
@@ -83,58 +103,442 @@ const defaultIndex = Math.max(
             hidden={!isActive}
             data-wizard-panel
           >
-            <div class="wizard-console__panel-meta">
-              <span class="wizard-console__period">{era.period}</span>
-              <span class="wizard-console__layer">{era.layerTag}</span>
-            </div>
+            <div class="wizard-stage">
+              <div class="wizard-blueprint">
+                {era.id === 'v1-v2' && (
+                  <svg class="wizard-blueprint__svg" viewBox="0 0 520 270" aria-hidden="true">
+                    <defs>
+                      <marker id="wb-arrow-v1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                        <path d="M 1 1 L 9 5 L 1 9 z" fill="#e8c468" />
+                      </marker>
+                    </defs>
+                    <text x="20" y="24" class="wb-caption">ERA 01 · PROMPT INJECTION + FIRST DELETION</text>
 
-            <h4 class="wizard-console__headline">{era.headline}</h4>
-            <p class="wizard-console__summary">{era.summary}</p>
+                    <rect x="20" y="48" width="96" height="54" rx="8" class="wb-node" />
+                    <text x="68" y="72" text-anchor="middle" class="wb-label">Workspace</text>
+                    <text x="68" y="88" text-anchor="middle" class="wb-sub">POM + versions</text>
 
-            {era.trustSteps ? (
-              <div class="wizard-console__trust-wrap">
-                <ol class="wizard-console__trust" aria-label="Trust and guardrail architecture">
-                  {era.trustSteps.map((step) => (
-                    <li class="wizard-console__trust-item">
-                      <span class="wizard-console__trust-num">{step.num}</span>
-                      <span class="wizard-console__trust-label">{step.label}</span>
-                      <span class="wizard-console__trust-text">{step.text}</span>
-                    </li>
-                  ))}
-                </ol>
-                {era.reportStatuses && (
-                  <div class="wizard-console__statuses" aria-label="Machine-readable run statuses">
-                    {era.reportStatuses.map((status) => (
-                      <span class={`wizard-console__status wizard-console__status--${status.toLowerCase()}`}>
-                        {status}
-                      </span>
-                    ))}
-                  </div>
+                    <line x1="116" y1="75" x2="144" y2="75" class="wb-wire wb-wire--animated" marker-end="url(#wb-arrow-v1)" />
+
+                    <rect x="148" y="48" width="108" height="54" rx="8" class="wb-node" />
+                    <text x="202" y="72" text-anchor="middle" class="wb-label">Guide Lookup</text>
+                    <text x="202" y="88" text-anchor="middle" class="wb-sub">Dropwizard docs</text>
+
+                    <line x1="256" y1="75" x2="284" y2="75" class="wb-wire wb-wire--animated" marker-end="url(#wb-arrow-v1)" />
+
+                    <rect x="288" y="48" width="104" height="54" rx="8" class="wb-node wb-node--brass" />
+                    <text x="340" y="72" text-anchor="middle" class="wb-label wb-label--brass">Prompt Box</text>
+                    <text x="340" y="88" text-anchor="middle" class="wb-sub">Merged context</text>
+
+                    <line x1="392" y1="75" x2="420" y2="75" class="wb-wire wb-wire--animated" marker-end="url(#wb-arrow-v1)" />
+
+                    <rect x="424" y="48" width="76" height="54" rx="8" class="wb-node" />
+                    <text x="462" y="72" text-anchor="middle" class="wb-label">Chat LLM</text>
+                    <text x="462" y="88" text-anchor="middle" class="wb-sub">Advice</text>
+
+                    <path d="M 68 102 L 68 180 L 144 180" fill="none" class="wb-wire wb-wire--muted" />
+                    <rect x="148" y="148" width="244" height="62" rx="9" class="wb-node wb-node--pruned" />
+                    <text x="270" y="174" text-anchor="middle" class="wb-label wb-label--coral">Early Caching Layer</text>
+                    <text x="270" y="192" text-anchor="middle" class="wb-sub">Stale state source</text>
+                    <line x1="158" y1="202" x2="382" y2="156" class="wb-strike" />
+                    <rect x="206" y="224" width="128" height="22" rx="11" class="wb-pill wb-pill--coral" />
+                    <text x="270" y="239" text-anchor="middle" class="wb-pill-text wb-pill-text--coral">DELETED IN v2</text>
+                  </svg>
+                )}
+
+                {era.id === 'v3' && (
+                  <svg class="wizard-blueprint__svg" viewBox="0 0 520 270" aria-hidden="true">
+                    <defs>
+                      <marker id="wb-arrow-v3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                        <path d="M 1 1 L 9 5 L 1 9 z" fill="#e8c468" />
+                      </marker>
+                    </defs>
+                    <text x="20" y="24" class="wb-caption">ERA 02 · CLOSED TOOL-EXECUTION LOOP</text>
+
+                    <rect x="180" y="40" width="160" height="54" rx="10" class="wb-node wb-node--brass" />
+                    <text x="260" y="64" text-anchor="middle" class="wb-label wb-label--brass">Agent Mode</text>
+                    <text x="260" y="81" text-anchor="middle" class="wb-sub">Plans &amp; dispatches tools</text>
+
+                    <rect x="30" y="176" width="176" height="58" rx="10" class="wb-node" />
+                    <text x="118" y="201" text-anchor="middle" class="wb-label">Live Repo State</text>
+                    <text x="118" y="218" text-anchor="middle" class="wb-sub">POMs · dependencies · files</text>
+
+                    <rect x="314" y="176" width="176" height="58" rx="10" class="wb-node wb-node--emerald" />
+                    <text x="402" y="201" text-anchor="middle" class="wb-label wb-label--emerald">Direct File Edits</text>
+                    <text x="402" y="218" text-anchor="middle" class="wb-sub">Analyze + mutate code</text>
+
+                    <path d="M 340 67 C 412 72, 422 122, 410 172" fill="none" class="wb-wire wb-wire--animated" marker-end="url(#wb-arrow-v3)" />
+                    <path d="M 314 205 L 210 205" fill="none" class="wb-wire wb-wire--animated" marker-end="url(#wb-arrow-v3)" />
+                    <path d="M 110 176 C 102 122, 114 74, 176 67" fill="none" class="wb-wire wb-wire--animated" marker-end="url(#wb-arrow-v3)" />
+
+                    <rect x="184" y="128" width="152" height="28" rx="14" class="wb-pill wb-pill--brass" />
+                    <text x="260" y="146" text-anchor="middle" class="wb-pill-text wb-pill-text--brass">ADVICE → ACTION</text>
+                  </svg>
+                )}
+
+                {era.id === 'v4' && (
+                  <svg class="wizard-blueprint__svg" viewBox="0 0 520 270" aria-hidden="true">
+                    <defs>
+                      <marker id="wb-arrow-v4" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                        <path d="M 1 1 L 9 5 L 1 9 z" fill="#e8c468" />
+                      </marker>
+                    </defs>
+                    <text x="20" y="24" class="wb-caption">ERA 03 · MONOREPO FAN-OUT (313 COMMITS)</text>
+
+                    <rect x="20" y="96" width="110" height="72" rx="10" class="wb-node wb-node--brass" />
+                    <text x="75" y="128" text-anchor="middle" class="wb-label wb-label--brass">Core Lib</text>
+                    <text x="75" y="145" text-anchor="middle" class="wb-sub">Shared logic</text>
+
+                    <path d="M 130 116 C 146 116, 146 72, 166 72" fill="none" class="wb-wire wb-wire--animated" marker-end="url(#wb-arrow-v4)" />
+                    <path d="M 130 148 C 146 148, 146 190, 166 190" fill="none" class="wb-wire wb-wire--animated" marker-end="url(#wb-arrow-v4)" />
+
+                    <rect x="170" y="44" width="122" height="54" rx="9" class="wb-node wb-node--emerald" />
+                    <text x="231" y="68" text-anchor="middle" class="wb-label wb-label--emerald">MCP Server</text>
+                    <text x="231" y="84" text-anchor="middle" class="wb-sub">Live repo analysis</text>
+
+                    <rect x="170" y="162" width="122" height="54" rx="9" class="wb-node" />
+                    <text x="231" y="186" text-anchor="middle" class="wb-label">Generator</text>
+                    <text x="231" y="202" text-anchor="middle" class="wb-sub">4 output formats</text>
+
+                    <path d="M 292 174 C 322 174, 326 48, 356 48" fill="none" class="wb-wire wb-wire--draw" />
+                    <path d="M 292 182 C 322 182, 326 102, 356 102" fill="none" class="wb-wire wb-wire--draw" />
+                    <path d="M 292 192 C 322 192, 326 156, 356 156" fill="none" class="wb-wire wb-wire--draw" />
+                    <path d="M 292 200 C 322 200, 326 210, 356 210" fill="none" class="wb-wire wb-wire--draw" />
+
+                    <rect x="360" y="30" width="140" height="36" rx="7" class="wb-node" />
+                    <text x="430" y="52" text-anchor="middle" class="wb-label">AI Host Format 01</text>
+
+                    <rect x="360" y="84" width="140" height="36" rx="7" class="wb-node" />
+                    <text x="430" y="106" text-anchor="middle" class="wb-label">AI Host Format 02</text>
+
+                    <rect x="360" y="138" width="140" height="36" rx="7" class="wb-node" />
+                    <text x="430" y="160" text-anchor="middle" class="wb-label">AI Host Format 03</text>
+
+                    <rect x="360" y="192" width="140" height="36" rx="7" class="wb-node" />
+                    <text x="430" y="214" text-anchor="middle" class="wb-label">Plain Markdown</text>
+
+                    <text x="20" y="252" class="wb-sub">Heavy surface area: 4 formats to keep in sync</text>
+                  </svg>
+                )}
+
+                {era.id === 'v5' && (
+                  <svg class="wizard-blueprint__svg" viewBox="0 0 520 270" aria-hidden="true">
+                    <defs>
+                      <marker id="wb-arrow-v5" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                        <path d="M 1 1 L 9 5 L 1 9 z" fill="#e8c468" />
+                      </marker>
+                    </defs>
+
+                    <rect x="18" y="12" width="106" height="28" rx="6" class="wb-node wb-node--pruned" />
+                    <text x="71" y="30" text-anchor="middle" class="wb-sub wb-sub--coral">VS Code Ext</text>
+                    <line x1="24" y1="35" x2="118" y2="17" class="wb-strike" />
+
+                    <rect x="132" y="12" width="106" height="28" rx="6" class="wb-node wb-node--pruned" />
+                    <text x="185" y="30" text-anchor="middle" class="wb-sub wb-sub--coral">4-Host Gen</text>
+                    <line x1="138" y1="35" x2="232" y2="17" class="wb-strike" />
+
+                    <rect x="246" y="12" width="106" height="28" rx="6" class="wb-node wb-node--pruned" />
+                    <text x="299" y="30" text-anchor="middle" class="wb-sub wb-sub--coral">Dup Guides</text>
+                    <line x1="252" y1="35" x2="346" y2="17" class="wb-strike" />
+
+                    <rect x="364" y="13" width="138" height="26" rx="13" class="wb-pill wb-pill--coral" />
+                    <text x="433" y="30" text-anchor="middle" class="wb-pill-text wb-pill-text--coral">PRUNED · 1,436</text>
+
+                    <rect x="16" y="50" width="488" height="206" rx="12" class="wb-frame" />
+                    <text x="30" y="70" class="wb-caption">1 PLUGIN · 4 SKILLS · 17 READ-ONLY TOOLS · 3 HOOKS</text>
+
+                    <rect x="30" y="82" width="104" height="24" rx="6" class="wb-node" />
+                    <text x="82" y="98" text-anchor="middle" class="wb-sub">Dropwizard</text>
+
+                    <rect x="142" y="82" width="136" height="24" rx="6" class="wb-node wb-node--emerald" />
+                    <text x="210" y="98" text-anchor="middle" class="wb-sub wb-pill-text--emerald">Spring Boot (v5.1)</text>
+
+                    <rect x="288" y="82" width="112" height="24" rx="12" class="wb-pill wb-pill--emerald" />
+                    <text x="344" y="98" text-anchor="middle" class="wb-pill-text wb-pill-text--emerald">0 DUP SKILLS</text>
+
+                    <rect x="28" y="120" width="96" height="54" rx="8" class="wb-node" />
+                    <text x="76" y="143" text-anchor="middle" class="wb-label">01 Data</text>
+                    <text x="76" y="159" text-anchor="middle" class="wb-sub">Release reports</text>
+
+                    <line x1="124" y1="147" x2="144" y2="147" class="wb-wire wb-wire--animated" marker-end="url(#wb-arrow-v5)" />
+
+                    <rect x="148" y="120" width="96" height="54" rx="8" class="wb-node" />
+                    <text x="196" y="143" text-anchor="middle" class="wb-label">02 Baseline</text>
+                    <text x="196" y="159" text-anchor="middle" class="wb-sub">Build untouched</text>
+
+                    <line x1="244" y1="147" x2="264" y2="147" class="wb-wire wb-wire--animated" marker-end="url(#wb-arrow-v5)" />
+
+                    <rect x="268" y="120" width="96" height="54" rx="8" class="wb-node" />
+                    <text x="316" y="143" text-anchor="middle" class="wb-label">03 Stop</text>
+                    <text x="316" y="159" text-anchor="middle" class="wb-sub">No safe guess</text>
+
+                    <line x1="364" y1="147" x2="384" y2="147" class="wb-wire wb-wire--animated" marker-end="url(#wb-arrow-v5)" />
+
+                    <rect x="388" y="120" width="104" height="54" rx="8" class="wb-node wb-node--brass" />
+                    <text x="440" y="143" text-anchor="middle" class="wb-label wb-label--brass">04 Hooks</text>
+                    <text x="440" y="159" text-anchor="middle" class="wb-sub">Guard + Report</text>
+
+                    <path d="M 440 174 L 440 194 L 110 194 L 110 212" fill="none" class="wb-wire wb-wire--draw" />
+                    <path d="M 206 194 L 206 212" fill="none" class="wb-wire wb-wire--draw" />
+                    <path d="M 304 194 L 304 212" fill="none" class="wb-wire wb-wire--draw" />
+                    <path d="M 408 194 L 408 212" fill="none" class="wb-wire wb-wire--draw" />
+
+                    <rect x="68" y="214" width="84" height="28" rx="7" class="wb-pill wb-pill--emerald" />
+                    <text x="110" y="232" text-anchor="middle" class="wb-pill-text wb-pill-text--emerald">OK</text>
+
+                    <rect x="162" y="214" width="86" height="28" rx="7" class="wb-pill wb-pill--amber" />
+                    <text x="205" y="232" text-anchor="middle" class="wb-pill-text wb-pill-text--amber">PARTIAL</text>
+
+                    <rect x="260" y="214" width="88" height="28" rx="7" class="wb-pill wb-pill--coral" />
+                    <text x="304" y="232" text-anchor="middle" class="wb-pill-text wb-pill-text--coral">BLOCKED</text>
+
+                    <rect x="360" y="214" width="96" height="28" rx="7" class="wb-pill wb-pill--slate" />
+                    <text x="408" y="232" text-anchor="middle" class="wb-pill-text wb-pill-text--slate">DEGRADED</text>
+                  </svg>
+                )}
+
+                {era.id === 'next' && (
+                  <svg class="wizard-blueprint__svg" viewBox="0 0 520 270" aria-hidden="true">
+                    <text x="20" y="22" class="wb-caption">HORIZON · LIFECYCLE PLATFORM &amp; INTEGRATIONS</text>
+
+                    <circle cx="260" cy="148" r="94" fill="none" class="wb-orbit" />
+
+                    <line x1="194" y1="126" x2="146" y2="88" class="wb-wire wb-wire--animated" />
+                    <line x1="326" y1="126" x2="374" y2="88" class="wb-wire wb-wire--animated" />
+                    <line x1="194" y1="170" x2="146" y2="206" class="wb-wire wb-wire--animated" />
+                    <line x1="326" y1="170" x2="374" y2="206" class="wb-wire wb-wire--animated" />
+                    <line x1="260" y1="110" x2="260" y2="74" class="wb-wire wb-wire--muted" />
+
+                    <rect x="190" y="30" width="140" height="44" rx="9" class="wb-node wb-node--planned" />
+                    <text x="260" y="49" text-anchor="middle" class="wb-label wb-label--brass">Cost Tuning</text>
+                    <text x="260" y="64" text-anchor="middle" class="wb-sub">Planned · app + infra</text>
+
+                    <rect x="18" y="46" width="134" height="50" rx="9" class="wb-node" />
+                    <text x="85" y="67" text-anchor="middle" class="wb-label">Advise</text>
+                    <text x="85" y="83" text-anchor="middle" class="wb-sub">JVM archetype pick</text>
+
+                    <rect x="368" y="46" width="134" height="50" rx="9" class="wb-node" />
+                    <text x="435" y="67" text-anchor="middle" class="wb-label">Scaffold</text>
+                    <text x="435" y="83" text-anchor="middle" class="wb-sub">Service catalog sync</text>
+
+                    <rect x="18" y="194" width="134" height="50" rx="9" class="wb-node" />
+                    <text x="85" y="215" text-anchor="middle" class="wb-label">Onboard</text>
+                    <text x="85" y="231" text-anchor="middle" class="wb-sub">CI + GraphQL gateway</text>
+
+                    <rect x="368" y="194" width="134" height="50" rx="9" class="wb-node wb-node--emerald" />
+                    <text x="435" y="215" text-anchor="middle" class="wb-label wb-label--emerald">Startup Perf</text>
+                    <text x="435" y="231" text-anchor="middle" class="wb-sub">Project Leyden AOT</text>
+
+                    <rect x="172" y="110" width="176" height="76" rx="12" class="wb-node wb-node--brass" />
+                    <text x="260" y="137" text-anchor="middle" class="wb-label wb-label--brass">Shared Plugin</text>
+                    <text x="260" y="155" text-anchor="middle" class="wb-sub">Knowledge Pipeline</text>
+                    <text x="260" y="171" text-anchor="middle" class="wb-sub">+ Default-Deny Telemetry</text>
+                  </svg>
                 )}
               </div>
-            ) : (
-              <ol class="wizard-console__flow" aria-label="Architecture flow">
-                {era.flow.map((node, nodeIndex) => (
-                  <li class="wizard-console__flow-step">
-                    <span class="wizard-console__flow-node">{node}</span>
-                    {nodeIndex < era.flow.length - 1 && (
-                      <span class="wizard-console__flow-arrow" aria-hidden="true">→</span>
-                    )}
-                  </li>
-                ))}
-              </ol>
-            )}
 
-            <div class="wizard-console__deltas" aria-label="Release architectural changes">
-              {era.deltas.map((delta) => (
-                <span class={`wizard-console__delta wizard-console__delta--${delta.kind}`}>
-                  {delta.text}
-                </span>
-              ))}
+              <div class="wizard-story">
+                <span class="wizard-story__watermark" aria-hidden="true">{era.version}</span>
+
+                <div class="wizard-console__panel-meta">
+                  <span class="wizard-console__period">{era.period}</span>
+                  <span class="wizard-console__layer">{era.stackDepth}</span>
+                </div>
+
+                <h4 class="wizard-console__headline">{era.headline}</h4>
+                <p class="wizard-console__summary">{era.summary}</p>
+
+                {era.nextTracks && (
+                  <ul class="wizard-tracks" aria-label="Next phase capabilities">
+                    {era.nextTracks.map((track) => (
+                      <li class="wizard-tracks__item">
+                        <div class="wizard-tracks__head">
+                          <span class="wizard-tracks__name">{track.name}</span>
+                          <span class={`wizard-tracks__badge wizard-tracks__badge--${track.tagKind}`}>
+                            {track.tag}
+                          </span>
+                        </div>
+                        <p class="wizard-tracks__detail">{track.detail}</p>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+
+                <div class="wizard-console__deltas" aria-label="Release architectural changes">
+                  {era.deltas.map((delta) => (
+                    <span class={`wizard-console__delta wizard-console__delta--${delta.kind}`}>
+                      {delta.text}
+                    </span>
+                  ))}
+                </div>
+              </div>
             </div>
+
+            {era.id === 'v5' && (
+              <div class="wizard-deepdive" data-wizard-subtabs>
+                <div class="wizard-deepdive__bar">
+                  <span class="wizard-deepdive__eyebrow">v5 // UNDER THE HOOD</span>
+                  <span class="wizard-deepdive__hint">4 skills · 17 tools · 3 hooks · 4-layer testing</span>
+                </div>
+
+                <div
+                  class="wizard-deepdive__tabs"
+                  role="tablist"
+                  aria-label="v5 architecture deep dive"
+                >
+                  {wizardV5DeepDive.map((lens, lensIndex) => {
+                    const isFirst = lensIndex === 0;
+                    return (
+                      <button
+                        type="button"
+                        class={`wizard-deepdive__tab${isFirst ? ' is-active' : ''}`}
+                        role="tab"
+                        id={`wizard-subtab-${lens.id}`}
+                        aria-controls={`wizard-subpanel-${lens.id}`}
+                        aria-selected={isFirst ? 'true' : 'false'}
+                        tabindex={isFirst ? '0' : '-1'}
+                        data-wizard-subtab
+                      >
+                        <span class="wizard-deepdive__tab-label">{lens.label}</span>
+                        <span class="wizard-deepdive__tab-badge">{lens.badge}</span>
+                      </button>
+                    );
+                  })}
+                </div>
+
+                <div class="wizard-deepdive__panels">
+                  {wizardV5DeepDive.map((lens, lensIndex) => {
+                    const isFirst = lensIndex === 0;
+                    return (
+                      <div
+                        class="wizard-deepdive__panel"
+                        role="tabpanel"
+                        id={`wizard-subpanel-${lens.id}`}
+                        aria-labelledby={`wizard-subtab-${lens.id}`}
+                        tabindex="0"
+                        hidden={!isFirst}
+                        data-wizard-subpanel
+                      >
+                        <p class="wizard-deepdive__intro">{lens.intro}</p>
+
+                        {lens.items && (
+                          <div class="wizard-deepdive__grid wizard-deepdive__grid--4">
+                            {lens.items.map((item) => (
+                              <div class="wizard-deepdive__card">
+                                <div class="wizard-deepdive__card-head">
+                                  <code class="wizard-deepdive__code">{item.name}</code>
+                                  <span class={`wizard-deepdive__pill wizard-deepdive__pill--${item.modeKind}`}>
+                                    {item.mode}
+                                  </span>
+                                </div>
+                                <p class="wizard-deepdive__card-text">{item.detail}</p>
+                              </div>
+                            ))}
+                          </div>
+                        )}
+
+                        {lens.toolGroups && lens.hooks && (
+                          <div class="wizard-deepdive__split">
+                            <div class="wizard-deepdive__col">
+                              <h5 class="wizard-deepdive__col-title">17 Bundled MCP Tools (Read-Only)</h5>
+                              <div class="wizard-deepdive__stack">
+                                {lens.toolGroups.map((group) => (
+                                  <div class="wizard-deepdive__row">
+                                    <span class="wizard-deepdive__count">{group.count}</span>
+                                    <div class="wizard-deepdive__row-body">
+                                      <span class="wizard-deepdive__row-title">{group.name}</span>
+                                      <p class="wizard-deepdive__row-text">{group.detail}</p>
+                                    </div>
+                                  </div>
+                                ))}
+                              </div>
+                            </div>
+
+                            <div class="wizard-deepdive__col">
+                              <h5 class="wizard-deepdive__col-title">3 Fail-Open Hooks (Editing Skills)</h5>
+                              <div class="wizard-deepdive__stack">
+                                {lens.hooks.map((hook) => (
+                                  <div class="wizard-deepdive__row">
+                                    <span class="wizard-deepdive__event">{hook.event}</span>
+                                    <div class="wizard-deepdive__row-body">
+                                      <span class="wizard-deepdive__row-title">{hook.name}</span>
+                                      <p class="wizard-deepdive__row-text">{hook.detail}</p>
+                                    </div>
+                                  </div>
+                                ))}
+                              </div>
+                            </div>
+                          </div>
+                        )}
+
+                        {lens.principles && lens.statuses && (
+                          <div class="wizard-deepdive__knowledge">
+                            <ul class="wizard-deepdive__bullets">
+                              {lens.principles.map((p) => (
+                                <li>{p}</li>
+                              ))}
+                            </ul>
+                            <div class="wizard-deepdive__grid wizard-deepdive__grid--4">
+                              {lens.statuses.map((st) => (
+                                <div class={`wizard-deepdive__status-card wizard-deepdive__status-card--${st.kind}`}>
+                                  <span class={`wizard-console__status wizard-console__status--${st.kind}`}>
+                                    {st.code}
+                                  </span>
+                                  <p class="wizard-deepdive__card-text">{st.detail}</p>
+                                </div>
+                              ))}
+                            </div>
+                          </div>
+                        )}
+
+                        {lens.layers && (
+                          <div class="wizard-deepdive__grid wizard-deepdive__grid--4">
+                            {lens.layers.map((layer) => (
+                              <div class="wizard-deepdive__card">
+                                <div class="wizard-deepdive__card-head">
+                                  <span class="wizard-deepdive__layer-num">{layer.num}</span>
+                                  <span class="wizard-deepdive__row-title">{layer.name}</span>
+                                </div>
+                                <p class="wizard-deepdive__card-text">{layer.detail}</p>
+                              </div>
+                            ))}
+                          </div>
+                        )}
+                      </div>
+                    );
+                  })}
+                </div>
+              </div>
+            )}
           </div>
         );
       })}
+    </div>
+
+    <div class="wizard-console__footer">
+      <span class="wizard-console__counter" data-wizard-counter aria-live="polite">
+        Era {defaultIndex + 1} of {wizardEras.length} · {defaultEra.period}
+      </span>
+      <div class="wizard-console__stepper">
+        <button
+          type="button"
+          class="wizard-console__step-btn"
+          data-wizard-prev
+          aria-label="Previous evolution era"
+        >
+          <span aria-hidden="true">←</span>
+          <span>Previous</span>
+        </button>
+        <button
+          type="button"
+          class="wizard-console__step-btn wizard-console__step-btn--next"
+          data-wizard-next
+          aria-label="Next evolution era"
+        >
+          <span>Next era</span>
+          <span aria-hidden="true">→</span>
+        </button>
+      </div>
     </div>
   </div>
 

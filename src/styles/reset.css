@@ -61,7 +61,7 @@ a {
   text-decoration: none;
 }
 
-/* Skip navigation — visually hidden until focused */
+/* Skip navigation: visually hidden until focused */
 .skip-nav {
   position: absolute;
   top: -100%;

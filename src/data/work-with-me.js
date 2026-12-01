@@ -5,7 +5,7 @@ export const RESUME_HREF = '/mohammad-noor-abu-khlaif-software-engineer-resume.p
 export function buildTopicLinks(topicTitle, noteSummary) {
   return {
     cal: `${CAL_BASE}?notes=${encodeURIComponent(noteSummary)}`,
-    mailto: `mailto:${EMAIL}?subject=${encodeURIComponent(`${topicTitle} — via bynoor.io`)}&body=${encodeURIComponent(`${noteSummary}\n\n`)}`,
+    mailto: `mailto:${EMAIL}?subject=${encodeURIComponent(`${topicTitle} (via bynoor.io)`)}&body=${encodeURIComponent(`${noteSummary}\n\n`)}`,
   };
 }
 
@@ -14,7 +14,7 @@ export const engagements = [
     num: '01',
     kicker: 'Build',
     title: 'Websites & personal portfolios',
-    summary: 'Positioning, copy, visual design, and a fast edge deploy in your own name — built to earn trust in one sitting.',
+    summary: 'Positioning, copy, visual design, and a fast edge deploy in your own name, built to earn trust in one sitting.',
     examples: [
       { label: 'areej.io', href: 'https://areej.io/' },
       { label: 'HireFound', href: 'https://mohnoor94.github.io/hire-found/' },
@@ -48,7 +48,7 @@ export const engagements = [
     num: '04',
     kicker: 'Workshop',
     title: 'Team AI workshops & upskilling',
-    summary: "Hands-on agentic and Copilot sessions run directly on your team's real codebase — never a recycled slide deck.",
+    summary: "Hands-on agentic and Copilot sessions run directly on your team's real codebase, never a recycled slide deck.",
     examples: [
       { label: '1st AI Champion', href: '#highlights' },
       { label: 'Code with Noor', href: '#teach' },

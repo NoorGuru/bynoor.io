@@ -1,4 +1,4 @@
-/* resources.css — the interview-kit companion to home.css.
+/* resources.css: the interview-kit companion to home.css.
    Loaded ONLY by technical-interview-preparation-kit/index.html, AFTER home.css,
    so the editorial tokens (:root paper/pine/ink/brass, Fraunces/DM Sans/mono)
    and the shared header/menu/footer are inherited. This file styles only the

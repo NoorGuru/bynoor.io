@@ -143,7 +143,7 @@ export function initNavigation() {
   }
 
   // Glassmorphism scroll toggle. Class flips are hysteresis-gated (80/40)
-  // so the pill never flaps near the threshold; no per-scroll animation —
+  // so the pill never flaps near the threshold; no per-scroll animation:
   // retriggering one on every upward scroll kept the header animating
   // (and compositing) for the whole gesture.
   if (header) {
