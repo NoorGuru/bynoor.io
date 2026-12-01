@@ -7,6 +7,7 @@ import { initRecommendations } from './recommendations.js';
 import { initTeachFacade } from './teach-facade.js';
 import { initDisclosurePaintFix } from './disclosure-paint.js';
 import { initClipboard } from './clipboard.js';
+import { initWizardConsole } from './wizard-console.js';
 
 // Initialize modules when DOM is ready
 document.addEventListener('DOMContentLoaded', () => {
@@ -20,6 +21,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initTeachFacade();
   initDisclosurePaintFix();
   initClipboard();
+  initWizardConsole();
 
   // Set current year in footer
   const yearEl = document.getElementById('year');

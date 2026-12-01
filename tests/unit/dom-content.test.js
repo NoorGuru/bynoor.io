@@ -72,6 +72,7 @@ describe('Hero Section', () => {
     expect(rail.textContent).toContain('100s upskilled');
     expect(rail.textContent).toContain('18.7K learners');
     expect(document.querySelector('#hero').textContent).not.toContain('EG Wizard');
+    expect(document.documentElement.innerHTML).not.toMatch(/eg\s*wizard/i);
   });
 
   it('has typography brass accent on other engineers build on', () => {
@@ -251,42 +252,66 @@ describe('Projects Section', () => {
     });
   });
 
-  it('has EG Wizard flagship card with authentic evolution arc and verified metrics', () => {
-    const egWizard = document.querySelector('.projects__featured--egwizard');
-    expect(egWizard).not.toBeNull();
+  it('has The Wizard flagship card with interactive 6-era evolution console and verified metrics', () => {
+    const wizard = document.querySelector('.projects__featured--wizard');
+    expect(wizard).not.toBeNull();
 
-    const title = egWizard.querySelector('.projects__featured-title');
-    expect(title.textContent).toBe('EG Wizard');
+    const title = wizard.querySelector('.projects__featured-title');
+    expect(title.textContent).toBe('The Wizard');
 
-    const arc = egWizard.querySelector('.projects__featured-arc');
-    expect(arc.textContent).toContain('v1');
-    expect(arc.textContent).toContain('Copilot Extension');
-    expect(arc.textContent).toContain('v4');
-    expect(arc.textContent).toContain('MCP + Skills');
+    const tabs = Array.from(wizard.querySelectorAll('[data-wizard-tab]'));
+    expect(tabs.length).toBe(6);
+    expect(tabs.map((t) => t.querySelector('.wizard-console__tab-ver').textContent)).toEqual([
+      'v1–v2',
+      'v3',
+      'v4',
+      'v5',
+      'v5.1',
+      'Next',
+    ]);
 
-    const stats = egWizard.querySelectorAll('.projects__stat');
+    const activeTabs = tabs.filter((t) => t.getAttribute('aria-selected') === 'true');
+    expect(activeTabs.length).toBe(1);
+    expect(activeTabs[0].id).toBe('wizard-tab-v5');
+
+    const panels = Array.from(wizard.querySelectorAll('[data-wizard-panel]'));
+    expect(panels.length).toBe(6);
+    const visiblePanels = panels.filter((p) => !p.hasAttribute('hidden'));
+    expect(visiblePanels.length).toBe(1);
+    expect(visiblePanels[0].id).toBe('wizard-panel-v5');
+
+    const v5Text = visiblePanels[0].textContent;
+    expect(v5Text).toContain('OK');
+    expect(v5Text).toContain('PARTIAL');
+    expect(v5Text).toContain('BLOCKED');
+    expect(v5Text).toContain('DEGRADED');
+
+    const cardText = wizard.textContent;
+    expect(cardText).not.toMatch(/eg\s*wizard/i);
+    expect(cardText).not.toContain('Expedia Group');
+    expect(cardText).not.toContain('SVP');
+    expect(cardText).not.toContain('Senior Directors');
+
+    const stats = wizard.querySelectorAll('.projects__stat');
     expect(stats.length).toBe(3);
-    const statsText = egWizard.querySelector('.projects__featured-stats').textContent;
+    const statsText = wizard.querySelector('.projects__featured-stats').textContent;
     expect(statsText).toContain('Weeks → Hours');
-    expect(statsText).toContain('Migration Velocity');
-    expect(statsText).toContain('4 Versions');
-    expect(statsText).toContain('in 6 Months');
-    expect(statsText).toContain('3-Year');
-    expect(statsText).toContain('Official Roadmap');
+    expect(statsText).toContain('5 Versions · 16 Mo');
+    expect(statsText).toContain('2 Frameworks');
   });
 
-  it('has featured case study cards in narrative order (EG Wizard, Aura, Nebula)', () => {
+  it('has featured case study cards in narrative order (The Wizard, Aura, Nebula)', () => {
     const aura = document.querySelector('.projects__featured--aura');
     const nebula = document.querySelector('.projects__featured--nebula');
-    const egWizard = document.querySelector('.projects__featured--egwizard');
+    const wizard = document.querySelector('.projects__featured--wizard');
 
     expect(aura).not.toBeNull();
     expect(nebula).not.toBeNull();
-    expect(egWizard).not.toBeNull();
+    expect(wizard).not.toBeNull();
 
-    // Check DOM order: EG Wizard -> Aura -> Nebula
+    // Check DOM order: The Wizard -> Aura -> Nebula
     const featuredArticles = document.querySelectorAll('#projects .projects__featured');
-    expect(featuredArticles[0]).toBe(egWizard);
+    expect(featuredArticles[0]).toBe(wizard);
     expect(featuredArticles[1]).toBe(aura);
     expect(featuredArticles[2]).toBe(nebula);
   });

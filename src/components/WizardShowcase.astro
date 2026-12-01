@@ -1,0 +1,149 @@
+---
+import { wizardMeta, wizardEras } from '../data/wizard-evolution.js';
+
+const defaultIndex = Math.max(
+  0,
+  wizardEras.findIndex((era) => era.defaultActive)
+);
+---
+
+<article class="projects__featured projects__featured--wizard" data-animate="fade-up">
+  <div class="projects__featured-content">
+    <div class="projects__featured-header">
+      <span class="projects__featured-eyebrow">{wizardMeta.eyebrow}</span>
+      <div class="projects__featured-title-wrapper">
+        <h3 class="projects__featured-title">{wizardMeta.title}</h3>
+        <div class="projects__featured-actions">
+          <span class="projects__action-tag">{wizardMeta.badge}</span>
+        </div>
+      </div>
+    </div>
+
+    <blockquote class="wizard__thesis">
+      <p>{wizardMeta.thesis}</p>
+    </blockquote>
+
+    <p class="projects__featured-desc">{wizardMeta.description}</p>
+
+    <div class="projects__featured-tags" aria-label="The Wizard technologies">
+      {wizardMeta.tags.map((tag) => (
+        <span class="projects__tag">{tag}</span>
+      ))}
+    </div>
+  </div>
+
+  <div class="wizard-console" data-wizard-console>
+    <div class="wizard-console__chrome" aria-hidden="true">
+      <div class="projects__browser-dots">
+        <span class="projects__browser-dot projects__browser-dot--close"></span>
+        <span class="projects__browser-dot projects__browser-dot--min"></span>
+        <span class="projects__browser-dot projects__browser-dot--expand"></span>
+      </div>
+      <div class="wizard-console__title">wizard // evolution.log</div>
+      <div class="wizard-console__chrome-badge">16 MO · 5 VERSIONS</div>
+    </div>
+
+    <div
+      class="wizard-console__tabs"
+      role="tablist"
+      aria-label="The Wizard evolution timeline"
+      style={`--wizard-step: ${defaultIndex}`}
+    >
+      {wizardEras.map((era, index) => {
+        const isActive = Boolean(era.defaultActive);
+        return (
+          <button
+            type="button"
+            class={`wizard-console__tab${isActive ? ' is-active' : ''}`}
+            role="tab"
+            id={`wizard-tab-${era.id}`}
+            aria-controls={`wizard-panel-${era.id}`}
+            aria-selected={isActive ? 'true' : 'false'}
+            tabindex={isActive ? '0' : '-1'}
+            data-wizard-tab
+            data-era-index={index}
+          >
+            <span class="wizard-console__tab-ver">{era.version}</span>
+            <span class="wizard-console__tab-name">{era.shortLabel}</span>
+          </button>
+        );
+      })}
+    </div>
+
+    <div class="wizard-console__panels">
+      {wizardEras.map((era) => {
+        const isActive = Boolean(era.defaultActive);
+        return (
+          <div
+            class="wizard-console__panel"
+            role="tabpanel"
+            id={`wizard-panel-${era.id}`}
+            aria-labelledby={`wizard-tab-${era.id}`}
+            tabindex="0"
+            hidden={!isActive}
+            data-wizard-panel
+          >
+            <div class="wizard-console__panel-meta">
+              <span class="wizard-console__period">{era.period}</span>
+              <span class="wizard-console__layer">{era.layerTag}</span>
+            </div>
+
+            <h4 class="wizard-console__headline">{era.headline}</h4>
+            <p class="wizard-console__summary">{era.summary}</p>
+
+            {era.trustSteps ? (
+              <div class="wizard-console__trust-wrap">
+                <ol class="wizard-console__trust" aria-label="Trust and guardrail architecture">
+                  {era.trustSteps.map((step) => (
+                    <li class="wizard-console__trust-item">
+                      <span class="wizard-console__trust-num">{step.num}</span>
+                      <span class="wizard-console__trust-label">{step.label}</span>
+                      <span class="wizard-console__trust-text">{step.text}</span>
+                    </li>
+                  ))}
+                </ol>
+                {era.reportStatuses && (
+                  <div class="wizard-console__statuses" aria-label="Machine-readable run statuses">
+                    {era.reportStatuses.map((status) => (
+                      <span class={`wizard-console__status wizard-console__status--${status.toLowerCase()}`}>
+                        {status}
+                      </span>
+                    ))}
+                  </div>
+                )}
+              </div>
+            ) : (
+              <ol class="wizard-console__flow" aria-label="Architecture flow">
+                {era.flow.map((node, nodeIndex) => (
+                  <li class="wizard-console__flow-step">
+                    <span class="wizard-console__flow-node">{node}</span>
+                    {nodeIndex < era.flow.length - 1 && (
+                      <span class="wizard-console__flow-arrow" aria-hidden="true">→</span>
+                    )}
+                  </li>
+                ))}
+              </ol>
+            )}
+
+            <div class="wizard-console__deltas" aria-label="Release architectural changes">
+              {era.deltas.map((delta) => (
+                <span class={`wizard-console__delta wizard-console__delta--${delta.kind}`}>
+                  {delta.text}
+                </span>
+              ))}
+            </div>
+          </div>
+        );
+      })}
+    </div>
+  </div>
+
+  <div class="projects__featured-stats">
+    {wizardMeta.stats.map((stat) => (
+      <div class="projects__stat">
+        <span class="projects__stat-value">{stat.value}</span>
+        <span class="projects__stat-label">{stat.label}</span>
+      </div>
+    ))}
+  </div>
+</article>

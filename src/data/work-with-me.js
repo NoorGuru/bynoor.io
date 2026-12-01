@@ -27,7 +27,7 @@ export const engagements = [
     title: 'Web apps & AI systems',
     summary: 'Full-stack products, autonomous agents, and MCP or chain-of-tools pipelines with clear human-in-the-loop guardrails.',
     examples: [
-      { label: 'EG Wizard', href: '#projects' },
+      { label: 'The Wizard', href: '#projects' },
       { label: 'Aura', href: 'https://aura.bynoor.io' },
       { label: 'Nebula', href: 'https://nebula.bynoor.io' },
     ],
