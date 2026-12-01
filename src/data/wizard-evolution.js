@@ -1,11 +1,11 @@
 export const wizardMeta = {
   eyebrow: 'Flagship · Internal AI developer platform · Creator & lead architect',
   title: 'The Wizard',
-  thesisLead: 'The prompt was never the lasting part.',
+  thesisLead: 'Built to outlast the model.',
   thesisBody:
-    'Models improved every few months. What kept its value was the data, the guardrails, the honest report, and knowing what to delete.',
+    'It started when few engineers trusted AI with real work, on a problem that took weeks. Models improved underneath it every few months. What lasted was never the prompt: the data, the guardrails, the honest report, and knowing what to delete.',
   description:
-    'Invented to automate major Java service upgrades across Dropwizard and Spring Boot, turning weeks-long migrations into deterministic hours. Over 16 months, five major versions, and ~2,000 commits, it moved down the stack from a chat participant to a single-host plugin with four server-routed skills, 17 read-only MCP tools, and three fail-open hooks.',
+    'Invented to automate major Java service upgrades across Dropwizard and Spring Boot, turning weeks-long migrations into deterministic hours. Over 16 months, five major versions, and ~2,000 commits, it grew from a VS Code chat participant into a unified plugin the whole team builds on, with server-routed skills, a built-in MCP server, and fail-open hooks.',
   tags: [
     'TypeScript / Node.js',
     'Java · Dropwizard & Spring Boot',
@@ -15,18 +15,18 @@ export const wizardMeta = {
   ],
   stats: [
     { value: 'Weeks → Hours', label: 'Migration Velocity · Dropwizard & Spring Boot' },
-    { value: '5 Versions · 16 Mo', label: '~2,000 Commits · 4 Skills · 17 MCP Tools' },
-    { value: '~360 Tests · 48 Evals', label: '3 Fail-Open Hooks · Zero Guessed Versions' },
+    { value: '5 Versions · 16 Mo', label: '~2,000 Commits · Chat box to team platform' },
+    { value: 'Zero Guessing', label: 'Live version data · Unattended or human-in-the-loop' },
   ],
 };
 
 export const wizardV5DeepDive = [
   {
     id: 'skills',
-    label: '4 Skills',
-    badge: 'Server-Routed',
+    label: 'Skills',
+    badge: 'Server-routed',
     intro:
-      'Every skill starts with the same project-analysis tool. Its output includes a routing block so the server decides the route, not the model.',
+      'Every skill starts with the same project-analysis tool, and its routing block lets the server decide the route, not the model. v5.0 shipped the upgrade skills below; the same framework now carries new skills beyond upgrades.',
     items: [
       {
         name: 'check',
@@ -40,7 +40,7 @@ export const wizardV5DeepDive = [
         mode: 'Edits files',
         modeKind: 'edits',
         detail:
-          'Runs one full major-version hop across Dropwizard or Spring Boot (20-step workflow: preflight, target versions, plan approval, baseline build, POMs, imports, auth, config, tests, bounded fix loop, report).',
+          'Runs one full major-version hop across Dropwizard or Spring Boot: preflight, target versions, plan approval, baseline build, POMs, imports, auth, config, tests, a bounded fix loop, and a report.',
       },
       {
         name: 'update-dependencies',
@@ -60,33 +60,30 @@ export const wizardV5DeepDive = [
   },
   {
     id: 'tools-hooks',
-    label: '17 Tools & 3 Hooks',
-    badge: 'Fail-Open Backstops',
+    label: 'Tools & hooks',
+    badge: 'Fail-open backstops',
     intro:
-      'A thin MCP server delegates to a testable core with injected file and process access. Zero tools edit project source directly. Three dependency-free Node hooks act as fail-open backstops (always exiting 0) while the contract remains the control.',
+      'The MCP server ships inside the plugin and delegates to a testable core with injected file and process access. No tool edits project source directly. Dependency-free Node hooks act as fail-open backstops (always exiting 0) while the contract remains the control.',
     toolGroups: [
       {
-        count: 5,
         name: 'Project analysis',
         detail:
           'Framework and routing fingerprint, POM target diff, import scan, transitive dependency tree, and build validation.',
       },
       {
-        count: 3,
         name: 'Knowledge lookup',
         detail:
-          'Sectioned migration guides, target dependency versions, and coordinate hop mappings.',
+          'Sectioned migration guides, live versions of dependencies and tools, and coordinate hop mappings.',
       },
       {
-        count: 2,
         name: 'Telemetry & report',
-        detail: 'Closed-vocabulary step logging and Markdown run report assembly.',
+        detail:
+          'Closed-vocabulary step logging that shows leadership how it is used, and Markdown run report assembly.',
       },
       {
-        count: 7,
         name: 'Enterprise research',
         detail:
-          'Sign-in/out, document, code, and web search, plus Q&A. Results are treated as leads to verify, never truth.',
+          'Internal document, code, and web search, plus Q&A. Results are treated as leads to verify, never truth.',
       },
     ],
     hooks: [
@@ -112,14 +109,14 @@ export const wizardV5DeepDive = [
   },
   {
     id: 'knowledge-guardrails',
-    label: 'Knowledge & Guardrails',
-    badge: 'Zero Guessing',
+    label: 'Knowledge & guardrails',
+    badge: 'Zero guessing',
     intro:
-      'Version data is generated by scripts from framework POM release reports, never edited by hand. Dropwizard guides hold template placeholders rendered at runtime; an evidence manifest quotes source anchors verified in tests. Missing data errors instead of falling back to model memory.',
+      'Version data comes live from release reports and internal sources, never edited by hand. Guides hold template placeholders rendered at runtime, and an evidence manifest quotes source anchors verified in tests. Missing data errors instead of falling back to model memory.',
     principles: [
       'Floors, not pins: guidance states a minimum version plus a dependency-tree check.',
       'Explicit overrides carry a recorded fact and are flagged stale when upstream moves.',
-      'Unattended CI mode runs a preflight (clean tree, non-default branch, JDK and registry check), never commits or pushes, and ends with one machine-readable status:',
+      'Unattended mode, new in v5, runs alongside human-in-the-loop. It starts with a preflight (clean tree, non-default branch, JDK and registry check), never commits or pushes, and ends with one machine-readable status:',
     ],
     statuses: [
       {
@@ -149,34 +146,34 @@ export const wizardV5DeepDive = [
   },
   {
     id: 'testing',
-    label: '4-Layer Testing',
-    badge: '~360 Files · 48 Evals',
+    label: 'Layered testing',
+    badge: 'Deterministic first',
     intro:
-      'One CI gate runs build, type check, lint, all suites, contract checks, and manifest validation across two Node versions. Every fix is broken once to prove the test fails, test counts are compared (never just 0 failed), and eval prompts never steer the model.',
+      'One CI gate runs build, type check, lint, every suite, contract checks, and manifest validation across Node versions. Every fix is broken once to prove the test fails, test counts are compared (never just 0 failed), and eval prompts never steer the model.',
     layers: [
       {
         num: 'L1',
-        name: '~360 Deterministic Tests',
+        name: 'Deterministic tests',
         detail:
           'Node built-in runner with mock filesystems, injected process runners, and real stdio JSON-RPC integration tests.',
       },
       {
         num: 'L2',
-        name: 'Authoring & Contract Gates',
+        name: 'Authoring & contract gates',
         detail:
           'Validates skill frontmatter, hook pins, telemetry contract sync, doc links, and release-skew compatibility.',
       },
       {
         num: 'L3',
-        name: 'Recorded Evals',
+        name: 'Recorded evals',
         detail:
           'Freezes exact tool outputs per case; any tool-output change fails tests until re-recorded with a reviewed diff.',
       },
       {
         num: 'L4',
-        name: '48 Live Evals & Real Runs',
+        name: 'Live evals & real runs',
         detail:
-          'Trigger and behavior evals on fixture repos against real models with hand-written graders, plus scratch-service unattended checks.',
+          'Trigger and behavior evals on fixture repos against real models with hand-written graders, plus unattended checks on scratch services.',
       },
     ],
   },
@@ -190,13 +187,13 @@ export const wizardEras = [
     period: 'Mid 2025',
     depth: '01',
     layer: 'Prompt',
-    headline: 'A chat box that knew the guides',
+    headline: 'AI on a real problem, early',
     summary:
-      'Started as a VS Code chat participant that scanned the workspace, picked the right Dropwizard guide, and injected it into the prompt. Reworked workspace version handling and deleted an early caching layer for correctness, the first time deleting code was the feature.',
-    caption: 'Context flows into one prompt. The cache that served stale state is deleted in v2.',
+      'Built when few engineers were using AI on real work: a VS Code chat participant on GitHub Copilot that scanned the workspace, picked the right Dropwizard guide, and put it in the prompt. Upgrades that took engineers weeks became a guided conversation. It was one of the first real problems at the company solved with AI, and it was challenged hard until the results proved it right.',
+    caption: 'Inside VS Code: the workspace and the right guide go into one Copilot prompt.',
     deltas: [
+      { kind: 'add', text: 'VS Code chat participant on GitHub Copilot' },
       { kind: 'add', text: 'Workspace version analysis' },
-      { kind: 'del', text: 'Early caching layer' },
       { kind: 'meta', text: '45 commits' },
     ],
   },
@@ -219,17 +216,18 @@ export const wizardEras = [
   {
     id: 'v4',
     version: 'v4',
-    shortLabel: 'Monorepo',
+    shortLabel: 'Every AI',
     period: 'Feb 2026',
     depth: '03',
     layer: 'MCP',
-    headline: 'Everywhere at once',
+    headline: 'Every assistant, one engine',
     summary:
-      'Expanded outside VS Code into a monorepo: a shared core library, an MCP server for live project analysis, and a generator outputting instructions across four AI host formats. Broad reach, and a heavy surface area to keep in sync.',
-    caption: 'One core fans out to an MCP server and a generator. Four host formats to keep in sync.',
+      'The biggest transformation yet. A monorepo with a shared core let the Wizard work with every AI assistant engineers were using: Claude, Codex, and Cursor, with the VS Code extension kept for GitHub Copilot users. It added MCP for the first time, and could search internal company knowledge at run time to unblock itself when stuck.',
+    caption: 'One shared core serves every assistant, and asks company knowledge for help when stuck.',
     deltas: [
-      { kind: 'add', text: 'Monorepo + MCP server' },
-      { kind: 'add', text: 'Generator for 4 AI host formats' },
+      { kind: 'add', text: 'Claude, Codex & Cursor support' },
+      { kind: 'add', text: 'First MCP server' },
+      { kind: 'add', text: 'Internal knowledge search at run time' },
       { kind: 'meta', text: '313 commits (v3 → v4)' },
     ],
   },
@@ -242,15 +240,17 @@ export const wizardEras = [
     layer: 'Skills & hooks',
     layerDetail: 'Skills, hooks & multi-stack',
     defaultActive: true,
-    headline: 'One plugin, proven across two stacks',
+    headline: 'From my tool to the team’s product',
     summary:
-      'The biggest release started by deleting: stripping the VS Code extension, duplicated guides, and 4-host generator down to one single-host plugin, four skills, 17 read-only MCP tools, and three fail-open hooks. A month later (v5.1), Spring Boot shipped through the exact same upgrade skill and server with zero duplicated skills, proving it was a real architecture and not a rewrite.',
+      'An even bigger transformation, and it started by deleting. The VS Code extension, duplicated guides, and per-host generator gave way to one unified plugin with its MCP server built in, live versions of dependencies and tools, telemetry that shows leadership how it is used, and, for the first time, unattended runs alongside human-in-the-loop. The framework got simpler so it could carry more than Dropwizard: Spring Boot shipped through the same skill and server in v5.1, and the Wizard became the team’s product instead of one engineer’s upgrade tool.',
     caption: 'Three surfaces pruned. Every upgrade runs preflight, baseline, edit, validate and report, and ends on one status.',
     deltas: [
       { kind: 'del', text: 'VS Code extension' },
-      { kind: 'del', text: '4-host generator & duplicated guides' },
-      { kind: 'add', text: '4 skills · 17 tools · 3 hooks' },
-      { kind: 'add', text: 'Spring Boot in v5.1 (0 duplicated skills)' },
+      { kind: 'del', text: 'Per-host generator & duplicated guides' },
+      { kind: 'add', text: 'Unified plugin with built-in MCP server' },
+      { kind: 'add', text: 'Unattended mode alongside human-in-the-loop' },
+      { kind: 'add', text: 'Live versions, telemetry & company tool integrations' },
+      { kind: 'add', text: 'Spring Boot in v5.1 (no duplicated skills)' },
       { kind: 'meta', text: '1,436 commits (v4 → v5)' },
     ],
   },
@@ -264,34 +264,35 @@ export const wizardEras = [
     layerDetail: 'Shared developer platform',
     headline: 'Beyond migrations, across the service lifecycle',
     summary:
-      'The installable plugin, knowledge pipeline, and default-deny telemetry from v5 (closed values and counts only, never free text) are the foundation for work past upgrades: choosing and creating services, onboarding them, tuning how they start, and what they cost, wired into internal developer tools.',
+      'The plugin, knowledge pipeline, and default-deny telemetry from v5 (closed values and counts only, never free text) are the foundation for work past upgrades: choosing and creating services, onboarding them, making them faster, and keeping their costs in check, wired into internal developer tools.',
     caption: 'The same plugin and knowledge pipeline, at the centre of the service lifecycle.',
     tracks: [
       {
-        name: 'Advise & Scaffold',
+        name: 'Advise & scaffold',
         detail:
-          'Framework and archetype selection (REST, GraphQL, gRPC, MCP, daemon) plus new service creation registered directly in the internal service catalog.',
+          'Choosing the right framework and service shape, then creating new services already registered with internal tooling.',
       },
       {
-        name: 'Onboard & Gateway',
+        name: 'Onboard',
         detail:
-          'Guides new services from CI pipeline onboarding PR to lab cluster deployment and GraphQL gateway registration, gating every PR and merge on explicit approval.',
+          'Taking a new service from first pipeline to a running environment, with explicit human approval at every step.',
       },
       {
-        name: 'Startup Perf (Project Leyden)',
+        name: 'Performance',
         detail:
-          'JDK ahead-of-time cache optimization in three phases: Assess (offline container check), Apply, and Measure on pinned hardware.',
+          'Faster, leaner services, starting with JDK ahead-of-time caching for startup, measured before and after.',
       },
       {
-        name: 'App & Infra Cost Optimization',
+        name: 'Cost',
         detail:
           'Evidence-driven application and infrastructure cost tuning that keeps recommendations separate from measured results.',
       },
     ],
     deltas: [
-      { kind: 'add', text: 'Service catalog, CI & gateway integrations' },
-      { kind: 'add', text: 'JDK AOT startup tuning (Assess → Apply → Measure)' },
-      { kind: 'add', text: 'App & infra cost optimization' },
+      { kind: 'add', text: 'Advise & scaffold new services' },
+      { kind: 'add', text: 'Onboarding with human approval' },
+      { kind: 'add', text: 'Performance, starting with AOT caching' },
+      { kind: 'add', text: 'Application & infrastructure cost' },
     ],
   },
 ];

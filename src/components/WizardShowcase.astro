@@ -42,9 +42,9 @@ const diffSign = { add: '+', del: '−', meta: '~' };
   >
     <div class="wizard-console__head">
       <div class="wizard-console__intro">
-        <h4 class="wizard-console__heading" id="wizard-console-heading">Sixteen months down the stack</h4>
+        <h4 class="wizard-console__heading" id="wizard-console-heading">Sixteen months, one layer at a time</h4>
         <p class="wizard-console__lede">
-          Each version moved the hard part one layer lower. Pick one to see what changed.
+          Each version built on the last. Pick one to see what changed.
         </p>
       </div>
 
@@ -122,42 +122,42 @@ const diffSign = { add: '+', del: '−', meta: '~' };
             <div class="wizard-stage">
               <figure class="wizard-blueprint">
                 {era.id === 'v1-v2' && (
-                  <svg class="wizard-blueprint__svg" viewBox="0 36 520 222" aria-hidden="true">
+                  <svg class="wizard-blueprint__svg" viewBox="0 30 520 186" aria-hidden="true">
+                    <rect x="10" y="40" width="500" height="100" rx="12" class="wb-frame" />
+                    <text x="24" y="60" class="wb-caption">VS Code · GitHub Copilot chat</text>
 
-                    <g style="--i:0">
-                      <rect x="20" y="48" width="96" height="54" rx="8" class="wb-node" />
-                      <text x="68" y="72" class="wb-label">Workspace</text>
-                      <text x="68" y="89" class="wb-sub">POM + versions</text>
-                    </g>
-                    <line x1="116" y1="75" x2="144" y2="75" class="wb-wire wb-wire--animated" marker-end="url(#wb-arrow)" />
                     <g style="--i:1">
-                      <rect x="148" y="48" width="108" height="54" rx="8" class="wb-node" />
-                      <text x="202" y="72" class="wb-label">Guide lookup</text>
-                      <text x="202" y="89" class="wb-sub">Dropwizard docs</text>
+                      <rect x="20" y="74" width="96" height="54" rx="8" class="wb-node" />
+                      <text x="68" y="98" class="wb-label">Workspace</text>
+                      <text x="68" y="115" class="wb-sub">POM + versions</text>
                     </g>
-                    <line x1="256" y1="75" x2="284" y2="75" class="wb-wire wb-wire--animated" marker-end="url(#wb-arrow)" />
+                    <line x1="116" y1="101" x2="144" y2="101" class="wb-wire wb-wire--animated" marker-end="url(#wb-arrow)" />
                     <g style="--i:2">
-                      <rect x="288" y="48" width="104" height="54" rx="8" class="wb-node wb-node--brass" />
-                      <text x="340" y="72" class="wb-label wb-label--brass">Prompt box</text>
-                      <text x="340" y="89" class="wb-sub">Merged context</text>
+                      <rect x="148" y="74" width="108" height="54" rx="8" class="wb-node" />
+                      <text x="202" y="98" class="wb-label">Guide lookup</text>
+                      <text x="202" y="115" class="wb-sub">Dropwizard docs</text>
                     </g>
-                    <line x1="392" y1="75" x2="420" y2="75" class="wb-wire wb-wire--animated" marker-end="url(#wb-arrow)" />
+                    <line x1="256" y1="101" x2="284" y2="101" class="wb-wire wb-wire--animated" marker-end="url(#wb-arrow)" />
                     <g style="--i:3">
-                      <rect x="424" y="48" width="76" height="54" rx="8" class="wb-node" />
-                      <text x="462" y="72" class="wb-label">Chat LLM</text>
-                      <text x="462" y="89" class="wb-sub">Advice</text>
+                      <rect x="288" y="74" width="104" height="54" rx="8" class="wb-node wb-node--brass" />
+                      <text x="340" y="98" class="wb-label wb-label--brass">Prompt box</text>
+                      <text x="340" y="115" class="wb-sub">Merged context</text>
+                    </g>
+                    <line x1="392" y1="101" x2="420" y2="101" class="wb-wire wb-wire--animated" marker-end="url(#wb-arrow)" />
+                    <g style="--i:4">
+                      <rect x="424" y="74" width="76" height="54" rx="8" class="wb-node" />
+                      <text x="462" y="98" class="wb-label">Copilot chat</text>
+                      <text x="462" y="115" class="wb-sub">Advice</text>
                     </g>
 
-                    <path d="M 68 102 L 68 179 L 144 179" fill="none" class="wb-wire wb-wire--muted" />
-                    <g style="--i:5">
-                      <rect x="148" y="148" width="244" height="62" rx="9" class="wb-node wb-node--pruned" />
-                      <text x="270" y="175" class="wb-label wb-label--del">Early caching layer</text>
-                      <text x="270" y="193" class="wb-sub">Stale state source</text>
-                      <line x1="158" y1="202" x2="382" y2="156" class="wb-strike" pathLength="1" />
+                    <g style="--i:6">
+                      <rect x="56" y="166" width="184" height="40" rx="9" class="wb-node wb-node--pruned" />
+                      <text x="148" y="191" class="wb-label wb-label--del">Weeks of manual work</text>
                     </g>
-                    <g style="--i:7">
-                      <rect x="200" y="222" width="140" height="24" rx="12" class="wb-pill wb-pill--del" />
-                      <text x="270" y="238" class="wb-pill-text wb-pill-text--del">Deleted in v2</text>
+                    <line x1="244" y1="186" x2="272" y2="186" class="wb-wire wb-wire--animated" marker-end="url(#wb-arrow)" />
+                    <g style="--i:8">
+                      <rect x="280" y="166" width="184" height="40" rx="9" class="wb-node wb-node--brass" />
+                      <text x="372" y="191" class="wb-label wb-label--brass">One guided chat</text>
                     </g>
                   </svg>
                 )}
@@ -193,7 +193,7 @@ const diffSign = { add: '+', del: '−', meta: '~' };
                 )}
 
                 {era.id === 'v4' && (
-                  <svg class="wizard-blueprint__svg" viewBox="0 18 520 222" aria-hidden="true">
+                  <svg class="wizard-blueprint__svg" viewBox="0 18 520 226" aria-hidden="true">
 
                     <g style="--i:0">
                       <rect x="20" y="96" width="110" height="72" rx="10" class="wb-node wb-node--brass" />
@@ -212,7 +212,7 @@ const diffSign = { add: '+', del: '−', meta: '~' };
                     <g style="--i:3">
                       <rect x="170" y="162" width="122" height="54" rx="9" class="wb-node" />
                       <text x="231" y="186" class="wb-label">Generator</text>
-                      <text x="231" y="203" class="wb-sub">4 output formats</text>
+                      <text x="231" y="203" class="wb-sub">Host instructions</text>
                     </g>
 
                     <path d="M 292 174 C 322 174, 326 48, 356 48" fill="none" class="wb-wire wb-wire--draw" pathLength="1" />
@@ -222,19 +222,26 @@ const diffSign = { add: '+', del: '−', meta: '~' };
 
                     <g style="--i:5">
                       <rect x="360" y="30" width="140" height="36" rx="7" class="wb-node" />
-                      <text x="430" y="53" class="wb-label">Host format 1</text>
+                      <text x="430" y="53" class="wb-label">Claude</text>
                     </g>
                     <g style="--i:6">
                       <rect x="360" y="84" width="140" height="36" rx="7" class="wb-node" />
-                      <text x="430" y="107" class="wb-label">Host format 2</text>
+                      <text x="430" y="107" class="wb-label">Codex</text>
                     </g>
                     <g style="--i:7">
                       <rect x="360" y="138" width="140" height="36" rx="7" class="wb-node" />
-                      <text x="430" y="161" class="wb-label">Host format 3</text>
+                      <text x="430" y="161" class="wb-label">Cursor</text>
                     </g>
                     <g style="--i:8">
                       <rect x="360" y="192" width="140" height="36" rx="7" class="wb-node" />
-                      <text x="430" y="215" class="wb-label">Plain Markdown</text>
+                      <text x="430" y="215" class="wb-label">VS Code · Copilot</text>
+                    </g>
+
+                    <line x1="75" y1="172" x2="75" y2="192" class="wb-wire wb-wire--animated" marker-start="url(#wb-arrow)" marker-end="url(#wb-arrow)" />
+                    <g style="--i:9">
+                      <rect x="10" y="196" width="130" height="42" rx="9" class="wb-node wb-node--add" />
+                      <text x="75" y="214" class="wb-label wb-label--add">Internal search</text>
+                      <text x="75" y="230" class="wb-sub">Company knowledge</text>
                     </g>
                   </svg>
                 )}
@@ -249,7 +256,7 @@ const diffSign = { add: '+', del: '−', meta: '~' };
                     </g>
                     <g style="--i:1">
                       <rect x="132" y="12" width="106" height="28" rx="6" class="wb-node wb-node--pruned" />
-                      <text x="185" y="30" class="wb-sub wb-sub--del">4-host gen</text>
+                      <text x="185" y="30" class="wb-sub wb-sub--del">Per-host gen</text>
                       <line x1="138" y1="35" x2="232" y2="17" class="wb-strike" pathLength="1" />
                     </g>
                     <g style="--i:2">
@@ -263,7 +270,7 @@ const diffSign = { add: '+', del: '−', meta: '~' };
                     </g>
 
                     <rect x="16" y="50" width="488" height="206" rx="12" class="wb-frame" />
-                    <text x="30" y="72" class="wb-caption">1 plugin · 4 skills · 17 read-only tools · 3 hooks</text>
+                    <text x="30" y="72" class="wb-caption">One plugin · MCP built in · skills · hooks</text>
 
                     <g style="--i:4">
                       <rect x="30" y="84" width="104" height="24" rx="6" class="wb-node" />
@@ -275,7 +282,7 @@ const diffSign = { add: '+', del: '−', meta: '~' };
                     </g>
                     <g style="--i:6">
                       <rect x="288" y="84" width="128" height="24" rx="12" class="wb-pill wb-pill--add" />
-                      <text x="352" y="100" class="wb-pill-text wb-pill-text--add">0 dup skills</text>
+                      <text x="352" y="100" class="wb-pill-text wb-pill-text--add">No dup skills</text>
                     </g>
 
                     <g style="--i:7">
@@ -351,22 +358,22 @@ const diffSign = { add: '+', del: '−', meta: '~' };
                     <g style="--i:2">
                       <rect x="18" y="46" width="134" height="50" rx="9" class="wb-node" />
                       <text x="85" y="67" class="wb-label">Advise</text>
-                      <text x="85" y="84" class="wb-sub">JVM archetype pick</text>
+                      <text x="85" y="84" class="wb-sub">Framework choice</text>
                     </g>
                     <g style="--i:3">
                       <rect x="368" y="46" width="134" height="50" rx="9" class="wb-node" />
                       <text x="435" y="67" class="wb-label">Scaffold</text>
-                      <text x="435" y="84" class="wb-sub">Service catalog sync</text>
+                      <text x="435" y="84" class="wb-sub">New services</text>
                     </g>
                     <g style="--i:4">
                       <rect x="18" y="200" width="134" height="50" rx="9" class="wb-node" />
                       <text x="85" y="221" class="wb-label">Onboard</text>
-                      <text x="85" y="238" class="wb-sub">CI + GraphQL gateway</text>
+                      <text x="85" y="238" class="wb-sub">Pipeline to running</text>
                     </g>
                     <g style="--i:5">
                       <rect x="368" y="200" width="134" height="50" rx="9" class="wb-node" />
-                      <text x="435" y="221" class="wb-label">Startup perf</text>
-                      <text x="435" y="238" class="wb-sub">Project Leyden AOT</text>
+                      <text x="435" y="221" class="wb-label">Performance</text>
+                      <text x="435" y="238" class="wb-sub">AOT caching first</text>
                     </g>
                     <g style="--i:6">
                       <rect x="190" y="30" width="140" height="44" rx="9" class="wb-node" />
@@ -418,7 +425,7 @@ const diffSign = { add: '+', del: '−', meta: '~' };
                 <div class="wizard-deepdive__head">
                   <h5 class="wizard-deepdive__heading" id="wizard-deepdive-heading">Inside v5</h5>
                   <p class="wizard-deepdive__lede">
-                    Four skills, 17 read-only tools, three fail-open hooks, and four layers of testing.
+                    Skills, read-only tools, fail-open hooks, and layered testing, in one plugin.
                   </p>
                 </div>
 
@@ -473,27 +480,19 @@ const diffSign = { add: '+', del: '−', meta: '~' };
                         {lens.toolGroups && lens.hooks && (
                           <div class="wizard-tools">
                             <div class="wizard-tools__col">
-                              <h6 class="wizard-tools__title">17 bundled MCP tools, all read-only</h6>
-                              <div class="wizard-tools__strip" aria-hidden="true">
-                                {lens.toolGroups.map((group, g) =>
-                                  Array.from({ length: group.count }, () => <i data-group={g}></i>)
-                                )}
-                              </div>
+                              <h6 class="wizard-tools__title">Bundled MCP tools, all read-only</h6>
                               <ul class="wizard-tools__groups">
-                                {lens.toolGroups.map((group, g) => (
-                                  <li class="wizard-tools__group" data-group={g}>
-                                    <span class="wizard-tools__count">{group.count}</span>
-                                    <span class="wizard-tools__body">
-                                      <span class="wizard-tools__name">{group.name}</span>
-                                      <span class="wizard-tools__detail">{group.detail}</span>
-                                    </span>
+                                {lens.toolGroups.map((group) => (
+                                  <li class="wizard-tools__group">
+                                    <span class="wizard-tools__name">{group.name}</span>
+                                    <span class="wizard-tools__detail">{group.detail}</span>
                                   </li>
                                 ))}
                               </ul>
                             </div>
 
                             <div class="wizard-tools__col">
-                              <h6 class="wizard-tools__title">3 fail-open hooks, in session order</h6>
+                              <h6 class="wizard-tools__title">Fail-open hooks, in session order</h6>
                               <ol class="wizard-hooks">
                                 {lens.hooks.map((hook) => (
                                   <li class="wizard-hooks__item">
