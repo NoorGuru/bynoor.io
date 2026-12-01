@@ -87,7 +87,7 @@ export function initClipboard(root = document) {
       await copyToClipboard(text, msg);
 
       // Temporary button state change if it's a button
-      const label = el.querySelector('.hero__btn-copy-label, .hero__copy-inline-hint');
+      const label = el.querySelector('.hero__btn-copy-label, .hero__copy-inline-hint, .workwith__copy-label');
       if (label) {
         const originalText = label.dataset.originalLabel || label.textContent;
         label.dataset.originalLabel = originalText;

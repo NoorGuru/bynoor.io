@@ -49,7 +49,11 @@ test('desktop navigation fits without overflow at 1024px', async ({ page }) => {
 
   const workLink = page.locator('.nav__links a[href="#projects"]');
   await expect(workLink).toBeVisible();
-  await expect(workLink).toHaveText('Work');
+  await expect(workLink).toHaveText('Shipped');
+
+  const workWithMeLink = page.locator('.nav__links a[href="#work-with-me"]');
+  await expect(workWithMeLink).toBeVisible();
+  await expect(workWithMeLink).toHaveText('Work with me');
 
   const teachLink = page.locator('.nav__links a[href="#teach"]');
   await expect(teachLink).toBeVisible();

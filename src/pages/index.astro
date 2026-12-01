@@ -1,5 +1,6 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+import WorkWithMe from "../components/WorkWithMe.astro";
 ---
 <BaseLayout prefix="" active={null} logoHref="#hero">
   <Fragment slot="head">
@@ -1425,6 +1426,8 @@ import BaseLayout from "../layouts/BaseLayout.astro";
         <p class="teach__channel" data-animate="fade-up">Both live on <a href="https://www.youtube.com/c/CodeWithNoor" target="_blank" rel="noopener">Code with Noor</a>, with 18.7K subscribers, teaching since 2013.</p>
       </div>
     </section>
+    <hr class="section-divider" aria-hidden="true">
+    <WorkWithMe />
     <hr class="section-divider" aria-hidden="true">
     <section id="links" class="links" aria-labelledby="connect-heading" data-section-accent="quaternary">
       <div class="links__container">

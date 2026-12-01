@@ -1,0 +1,160 @@
+---
+import {
+  CAL_BASE,
+  EMAIL,
+  buildTopicLinks,
+  engagements,
+  fullTimeRole,
+  directChannels,
+} from "../data/work-with-me.js";
+
+function isExternal(href) {
+  return href.startsWith("http") || href.endsWith(".pdf");
+}
+---
+
+<section id="work-with-me" class="workwith" aria-labelledby="workwith-heading" data-section-accent="primary">
+  <div class="workwith__container">
+    <div class="workwith__grid">
+      <div class="workwith__aside" data-animate="fade-up">
+        <div class="workwith__eyebrow-row">
+          <span class="workwith__eyebrow">Collaborate · Advisory · Roles</span>
+          <span class="workwith__arabic" lang="ar" dir="rtl">لنعمل معاً</span>
+        </div>
+        <h2 id="workwith-heading" class="workwith__heading">Work with me</h2>
+        <p class="workwith__lede">Direct, proof-led work with no agency layers. Pick a topic to start a thread, or reach out however you prefer.</p>
+        <p class="workwith__meta">
+          <span class="workwith__meta-dot" aria-hidden="true"></span>
+          <span>Amman (GMT+3) &amp; remote worldwide · <span class="workwith__meta-lang">English &amp; <span lang="ar" dir="rtl">العربية</span></span></span>
+        </p>
+
+        <div class="workwith__connect" data-animate="fade-up">
+          <a
+            href={CAL_BASE}
+            target="_blank"
+            rel="noopener"
+            class="workwith__cta"
+          >
+            <span>Book a 30-min call</span>
+            <span class="workwith__cta-arrow" aria-hidden="true">↗</span>
+          </a>
+
+          <ul class="workwith__channels" aria-label="Direct contact channels">
+            <li class="workwith__channel-row workwith__channel-row--email">
+              <a
+                href={`mailto:${EMAIL}`}
+                class="workwith__channel-link"
+              >
+                <span class="workwith__channel-label">Email</span>
+                <span class="workwith__channel-handle">{EMAIL}</span>
+              </a>
+              <button
+                type="button"
+                class="workwith__copy-btn"
+                data-copy-email={EMAIL}
+                aria-label={`Copy ${EMAIL} to clipboard`}
+              >
+                <span class="workwith__copy-label">Copy</span>
+              </button>
+            </li>
+            {directChannels.map((ch) => (
+              <li class="workwith__channel-row">
+                <a
+                  href={ch.href}
+                  class="workwith__channel-link"
+                  {...(ch.external ? { target: "_blank", rel: "noopener" } : {})}
+                >
+                  <span class="workwith__channel-label">{ch.label}</span>
+                  <span class="workwith__channel-meta">
+                    <span class="workwith__channel-handle">{ch.handle}</span>
+                    <span class="workwith__channel-arrow" aria-hidden="true">{ch.arrow}</span>
+                  </span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+
+      <div class="workwith__menu">
+        <ol class="workwith__list">
+          {engagements.map((item) => {
+            const links = buildTopicLinks(item.title, item.note);
+            return (
+              <li class="workwith__item" data-animate="fade-up">
+                <div class="workwith__item-meta">
+                  <span class="workwith__num" aria-hidden="true">{item.num}</span>
+                  <span class="workwith__kicker">{item.kicker}</span>
+                </div>
+                <h3 class="workwith__item-title">{item.title}</h3>
+                <p class="workwith__item-desc">{item.summary}</p>
+                <div class="workwith__item-foot">
+                  <p class="workwith__proof">
+                    <span class="workwith__proof-label">Proof:</span>{" "}
+                    {item.proof.map((p, idx) => (
+                      <>
+                        {idx > 0 && <span class="workwith__proof-sep" aria-hidden="true"> · </span>}
+                        <a
+                          href={p.href}
+                          class="workwith__proof-link"
+                          {...(isExternal(p.href) ? { target: "_blank", rel: "noopener" } : {})}
+                        >{p.label}</a>
+                      </>
+                    ))}
+                  </p>
+                  <div class="workwith__item-actions">
+                    <a
+                      href={links.cal}
+                      target="_blank"
+                      rel="noopener"
+                      class="workwith__action workwith__action--book"
+                      aria-label={`Book a call about ${item.title}`}
+                    >
+                      <span>Book</span>
+                      <span class="workwith__action-arrow" aria-hidden="true">↗</span>
+                    </a>
+                    <a
+                      href={links.mailto}
+                      class="workwith__action workwith__action--email"
+                      aria-label={`Email Noor about ${item.title}`}
+                    >Email</a>
+                  </div>
+                </div>
+              </li>
+            );
+          })}
+        </ol>
+
+        <article class="workwith__hiring" data-animate="fade-up" aria-labelledby="workwith-hiring-heading">
+          <span class="workwith__hiring-eyebrow">{fullTimeRole.eyebrow}</span>
+          <h3 id="workwith-hiring-heading" class="workwith__hiring-title">{fullTimeRole.title}</h3>
+          <p class="workwith__hiring-desc">{fullTimeRole.summary}</p>
+          <div class="workwith__hiring-actions">
+            <a
+              href={fullTimeRole.links.cal}
+              target="_blank"
+              rel="noopener"
+              class="workwith__hiring-btn workwith__hiring-btn--primary"
+            >
+              <span>Book role chat</span>
+              <span class="workwith__hiring-arrow" aria-hidden="true">↗</span>
+            </a>
+            <a
+              href={fullTimeRole.resumeHref}
+              target="_blank"
+              rel="noopener"
+              class="workwith__hiring-btn workwith__hiring-btn--secondary"
+            >
+              <span>View Resume</span>
+              <span class="workwith__hiring-arrow" aria-hidden="true">↗</span>
+            </a>
+            <a
+              href={fullTimeRole.links.mailto}
+              class="workwith__hiring-link"
+            >Email</a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </div>
+</section>
