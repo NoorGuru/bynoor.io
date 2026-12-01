@@ -722,7 +722,7 @@ describe('Work With Me Section', () => {
     expect(linksIdx).toBe(workIdx + 1);
   });
 
-  it('renders 5 numbered engagement rows (01-05) with pre-filled Cal and email actions plus proof links', () => {
+  it('renders 5 numbered engagement rows (01-05) with pre-filled Cal and email actions plus example links', () => {
     const items = document.querySelectorAll('#work-with-me .workwith__item');
     expect(items.length).toBe(5);
 
@@ -732,19 +732,20 @@ describe('Work With Me Section', () => {
     items.forEach((item) => {
       const calLink = item.querySelector('a.workwith__action--book[href^="https://cal.com/mohammad-noor?notes="]');
       const mailLink = item.querySelector('a.workwith__action--email[href^="mailto:moh.noor94@gmail.com?subject="]');
-      const proofLinks = item.querySelectorAll('.workwith__proof a');
+      const exampleLinks = item.querySelectorAll('.workwith__examples a');
 
       expect(calLink).not.toBeNull();
       expect(mailLink).not.toBeNull();
-      expect(proofLinks.length).toBeGreaterThan(0);
+      expect(exampleLinks.length).toBeGreaterThan(0);
     });
   });
 
-  it('renders sticky connect card with Cal, Email + copy button, LinkedIn, Instagram, and #links anchor', () => {
+  it('renders sticky connect card with Cal, direct mailto Email, LinkedIn, Instagram, and #links anchor (no copy button or Arabic)', () => {
     const section = document.querySelector('#work-with-me');
     expect(section.querySelector('a.workwith__cta[href="https://cal.com/mohammad-noor"]')).not.toBeNull();
     expect(section.querySelector('a.workwith__channel-link[href="mailto:moh.noor94@gmail.com"]')).not.toBeNull();
-    expect(section.querySelector('button.workwith__copy-btn[data-copy-email="moh.noor94@gmail.com"]')).not.toBeNull();
+    expect(section.querySelector('[data-copy-email]')).toBeNull();
+    expect(section.querySelector('[lang="ar"]')).toBeNull();
     expect(section.querySelector('a.workwith__channel-link[href="https://www.linkedin.com/in/mohnoor94"]')).not.toBeNull();
     expect(section.querySelector('a.workwith__channel-link[href="https://www.instagram.com/bynoor.io"]')).not.toBeNull();
     expect(section.querySelector('a.workwith__channel-link[href="#links"]')).not.toBeNull();
