@@ -266,7 +266,7 @@ describe('Projects Section', () => {
       'v3',
       'v4',
       'v5',
-      'Next',
+      'v5+',
     ]);
 
     const activeTabs = tabs.filter((t) => t.getAttribute('aria-selected') === 'true');
@@ -279,24 +279,33 @@ describe('Projects Section', () => {
       expect(panel.querySelector('.wizard-blueprint__svg')).not.toBeNull();
     });
 
-    const footer = wizard.querySelector('.wizard-console__footer');
-    expect(footer).not.toBeNull();
-    expect(footer.querySelector('[data-wizard-prev]')).not.toBeNull();
-    expect(footer.querySelector('[data-wizard-next]')).not.toBeNull();
+    const stepper = wizard.querySelector('.wizard-console__stepper');
+    expect(stepper).not.toBeNull();
+    expect(stepper.querySelector('[data-wizard-prev]')).not.toBeNull();
+    expect(stepper.querySelector('[data-wizard-next]')).not.toBeNull();
+
+    const tabSteps = tabs.map((t) => t.style.getPropertyValue('--step').trim());
+    expect(tabSteps).toEqual(['0', '1', '2', '3', '4']);
+    expect(tabs.slice(0, 3).every((t) => t.classList.contains('is-passed'))).toBe(true);
 
     const visiblePanels = panels.filter((p) => !p.hasAttribute('hidden'));
     expect(visiblePanels.length).toBe(1);
     expect(visiblePanels[0].id).toBe('wizard-panel-v5');
 
     const v5Panel = visiblePanels[0];
-    const subtabs = Array.from(v5Panel.querySelectorAll('[data-wizard-subtab]'));
-    const subpanels = Array.from(v5Panel.querySelectorAll('[data-wizard-subpanel]'));
+    const deepDive = wizard.querySelector('.wizard-deepdive[data-wizard-subtabs]');
+    expect(deepDive).not.toBeNull();
+    expect(deepDive.closest('[data-wizard-panel]')).toBe(v5Panel);
+    const subtabs = Array.from(deepDive.querySelectorAll('[data-wizard-subtab]'));
+    const subpanels = Array.from(deepDive.querySelectorAll('[data-wizard-subpanel]'));
     expect(subtabs.length).toBe(4);
     expect(subpanels.length).toBe(4);
     expect(subtabs[0].getAttribute('aria-selected')).toBe('true');
     expect(subpanels[0].hasAttribute('hidden')).toBe(false);
 
-    const v5Text = v5Panel.textContent;
+    expect(deepDive.querySelectorAll('.wizard-tools__strip > i').length).toBe(17);
+
+    const v5Text = deepDive.textContent;
     ['check', 'upgrade', 'update-dependencies', 'migrate-imports'].forEach((skill) => {
       expect(v5Text).toContain(skill);
     });
@@ -309,9 +318,11 @@ describe('Projects Section', () => {
     expect(v5Text).toContain('~360');
     expect(v5Text).toContain('48');
 
-    const nextPanel = wizard.querySelector('#wizard-panel-next');
+    const nextPanel = wizard.querySelector('#wizard-panel-beyond');
     expect(nextPanel).not.toBeNull();
     const nextText = nextPanel.textContent;
+    expect(nextText).toContain('Beyond upgrades');
+    expect(wizard.textContent).not.toMatch(/in progress|planned/i);
     expect(nextText).toContain('Project Leyden');
     expect(nextText).toContain('cost optimization');
     expect(nextText).toContain('service catalog');

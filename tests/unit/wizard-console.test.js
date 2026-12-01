@@ -3,21 +3,22 @@ import { initWizardConsole } from '../../src/scripts/wizard-console.js';
 
 const CONSOLE_HTML = `
   <div class="wizard-console" data-wizard-console>
-    <div class="wizard-console__rail-track">
-      <div class="wizard-console__rail-fill" data-wizard-rail-fill style="transform: scaleX(0.8)"></div>
-    </div>
+    <span data-wizard-counter>Era 4 of 5 · Oct–Nov 2026</span>
+    <button type="button" data-wizard-prev>Previous</button>
+    <button type="button" data-wizard-next>Next</button>
     <div class="wizard-console__tabs" role="tablist" aria-label="Evolution">
-      <button type="button" class="wizard-console__tab" role="tab" id="t-0" aria-controls="p-0" aria-selected="false" tabindex="-1" data-wizard-tab data-period="Mid 2025">v1–v2</button>
-      <button type="button" class="wizard-console__tab" role="tab" id="t-1" aria-controls="p-1" aria-selected="false" tabindex="-1" data-wizard-tab data-period="Dec 2025">v3</button>
-      <button type="button" class="wizard-console__tab" role="tab" id="t-2" aria-controls="p-2" aria-selected="false" tabindex="-1" data-wizard-tab data-period="Feb 2026">v4</button>
+      <button type="button" class="wizard-console__tab is-passed" role="tab" id="t-0" aria-controls="p-0" aria-selected="false" tabindex="-1" data-wizard-tab data-period="Mid 2025">v1–v2</button>
+      <button type="button" class="wizard-console__tab is-passed" role="tab" id="t-1" aria-controls="p-1" aria-selected="false" tabindex="-1" data-wizard-tab data-period="Dec 2025">v3</button>
+      <button type="button" class="wizard-console__tab is-passed" role="tab" id="t-2" aria-controls="p-2" aria-selected="false" tabindex="-1" data-wizard-tab data-period="Feb 2026">v4</button>
       <button type="button" class="wizard-console__tab is-active" role="tab" id="t-3" aria-controls="p-3" aria-selected="true" tabindex="0" data-wizard-tab data-period="Oct–Nov 2026">v5</button>
-      <button type="button" class="wizard-console__tab" role="tab" id="t-4" aria-controls="p-4" aria-selected="false" tabindex="-1" data-wizard-tab data-period="In Progress & Planned">Next</button>
+      <button type="button" class="wizard-console__tab" role="tab" id="t-4" aria-controls="p-4" aria-selected="false" tabindex="-1" data-wizard-tab data-period="Beyond upgrades">Next</button>
     </div>
-    <div class="wizard-console__panels">
+    <div class="wizard-console__panels" data-wizard-swipe>
       <div class="wizard-console__panel" role="tabpanel" id="p-0" aria-labelledby="t-0" hidden data-wizard-panel>Panel 0</div>
       <div class="wizard-console__panel" role="tabpanel" id="p-1" aria-labelledby="t-1" hidden data-wizard-panel>Panel 1</div>
       <div class="wizard-console__panel" role="tabpanel" id="p-2" aria-labelledby="t-2" hidden data-wizard-panel>Panel 2</div>
       <div class="wizard-console__panel" role="tabpanel" id="p-3" aria-labelledby="t-3" data-wizard-panel>
+        Panel 3
         <div class="wizard-deepdive" data-wizard-subtabs>
           <div class="wizard-deepdive__tabs" role="tablist" aria-label="v5 architecture deep dive">
             <button type="button" class="wizard-deepdive__tab is-active" role="tab" id="st-0" aria-controls="sp-0" aria-selected="true" tabindex="0" data-wizard-subtab>4 Skills</button>
@@ -34,11 +35,6 @@ const CONSOLE_HTML = `
         </div>
       </div>
       <div class="wizard-console__panel" role="tabpanel" id="p-4" aria-labelledby="t-4" hidden data-wizard-panel>Panel 4</div>
-    </div>
-    <div class="wizard-console__footer">
-      <span class="wizard-console__counter" data-wizard-counter>Era 4 of 5 · Oct–Nov 2026</span>
-      <button type="button" data-wizard-prev>Previous</button>
-      <button type="button" data-wizard-next>Next era</button>
     </div>
   </div>
 `;
@@ -64,10 +60,10 @@ describe('wizard console', () => {
     });
   });
 
-  it('switches tabs, panels, progress rail, and counter on click', () => {
+  it('switches tabs, panels, stepped rail, direction, and counter on click', () => {
     const tabs = document.querySelectorAll('[data-wizard-tab]');
     const panels = document.querySelectorAll('[data-wizard-panel]');
-    const railFill = document.querySelector('[data-wizard-rail-fill]');
+    const consoleEl = document.querySelector('[data-wizard-console]');
     const counter = document.querySelector('[data-wizard-counter]');
 
     tabs[0].click();
@@ -82,8 +78,15 @@ describe('wizard console', () => {
     expect(tabs[3].classList.contains('is-active')).toBe(false);
     expect(panels[3].hidden).toBe(true);
 
-    expect(railFill.style.transform).toBe(`scaleX(${1 / 5})`);
+    tabs.forEach((tab) => expect(tab.classList.contains('is-passed')).toBe(false));
+    expect(consoleEl.dataset.direction).toBe('back');
     expect(counter.textContent).toBe('Era 1 of 5 · Mid 2025');
+
+    tabs[2].click();
+    expect(tabs[0].classList.contains('is-passed')).toBe(true);
+    expect(tabs[1].classList.contains('is-passed')).toBe(true);
+    expect(tabs[2].classList.contains('is-passed')).toBe(false);
+    expect(consoleEl.dataset.direction).toBe('forward');
   });
 
   it('steps through eras with previous and next buttons and wraps around', () => {
@@ -91,24 +94,51 @@ describe('wizard console', () => {
     const panels = document.querySelectorAll('[data-wizard-panel]');
     const prevBtn = document.querySelector('[data-wizard-prev]');
     const nextBtn = document.querySelector('[data-wizard-next]');
-    const railFill = document.querySelector('[data-wizard-rail-fill]');
+    const consoleEl = document.querySelector('[data-wizard-console]');
     const counter = document.querySelector('[data-wizard-counter]');
 
     nextBtn.click();
     expect(tabs[4].getAttribute('aria-selected')).toBe('true');
     expect(panels[4].hidden).toBe(false);
-    expect(railFill.style.transform).toBe('scaleX(1)');
-    expect(counter.textContent).toBe('Era 5 of 5 · In Progress & Planned');
+    expect(counter.textContent).toBe('Era 5 of 5 · Beyond upgrades');
 
-    // Wrap forward from last to first
+    // Wrap forward from last to first still reads as moving forward
     nextBtn.click();
     expect(tabs[0].getAttribute('aria-selected')).toBe('true');
+    expect(consoleEl.dataset.direction).toBe('forward');
     expect(counter.textContent).toBe('Era 1 of 5 · Mid 2025');
 
     // Wrap backward from first to last
     prevBtn.click();
     expect(tabs[4].getAttribute('aria-selected')).toBe('true');
-    expect(counter.textContent).toBe('Era 5 of 5 · In Progress & Planned');
+    expect(consoleEl.dataset.direction).toBe('back');
+    expect(counter.textContent).toBe('Era 5 of 5 · Beyond upgrades');
+  });
+
+  it('steps eras on a horizontal touch swipe and ignores vertical scrolls and mouse drags', () => {
+    const tabs = document.querySelectorAll('[data-wizard-tab]');
+    const swipeEl = document.querySelector('[data-wizard-swipe]');
+    const pointer = (type, x, y, pointerType = 'touch') => {
+      const event = new Event(type, { bubbles: true });
+      Object.assign(event, { clientX: x, clientY: y, pointerType });
+      swipeEl.dispatchEvent(event);
+    };
+
+    pointer('pointerdown', 200, 100);
+    pointer('pointerup', 100, 110);
+    expect(tabs[4].getAttribute('aria-selected')).toBe('true');
+
+    pointer('pointerdown', 100, 100);
+    pointer('pointerup', 200, 95);
+    expect(tabs[3].getAttribute('aria-selected')).toBe('true');
+
+    pointer('pointerdown', 200, 100);
+    pointer('pointerup', 150, 260);
+    expect(tabs[3].getAttribute('aria-selected')).toBe('true');
+
+    pointer('pointerdown', 200, 100, 'mouse');
+    pointer('pointerup', 50, 100, 'mouse');
+    expect(tabs[3].getAttribute('aria-selected')).toBe('true');
   });
 
   it('supports ArrowRight, ArrowLeft, Home, and End keyboard navigation on outer tabs', () => {

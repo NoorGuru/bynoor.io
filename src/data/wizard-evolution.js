@@ -1,8 +1,7 @@
 export const wizardMeta = {
-  eyebrow: 'Flagship · AI Developer Platform · Creator & Lead Architect',
+  eyebrow: 'Flagship · Internal AI developer platform · Creator & lead architect',
   title: 'The Wizard',
-  badge: 'Internal Platform',
-  thesisLead: '“The prompt was never the lasting part.”',
+  thesisLead: 'The prompt was never the lasting part.',
   thesisBody:
     'Models improved every few months. What kept its value was the data, the guardrails, the honest report, and knowing what to delete.',
   description:
@@ -67,24 +66,24 @@ export const wizardV5DeepDive = [
       'A thin MCP server delegates to a testable core with injected file and process access. Zero tools edit project source directly. Three dependency-free Node hooks act as fail-open backstops (always exiting 0) while the contract remains the control.',
     toolGroups: [
       {
-        count: '5',
+        count: 5,
         name: 'Project analysis',
         detail:
           'Framework and routing fingerprint, POM target diff, import scan, transitive dependency tree, and build validation.',
       },
       {
-        count: '3',
+        count: 3,
         name: 'Knowledge lookup',
         detail:
           'Sectioned migration guides, target dependency versions, and coordinate hop mappings.',
       },
       {
-        count: '2',
+        count: 2,
         name: 'Telemetry & report',
         detail: 'Closed-vocabulary step logging and Markdown run report assembly.',
       },
       {
-        count: '7',
+        count: 7,
         name: 'Enterprise research',
         detail:
           'Sign-in/out, document, code, and web search, plus Q&A. Results are treated as leads to verify, never truth.',
@@ -189,16 +188,16 @@ export const wizardEras = [
     version: 'v1–v2',
     shortLabel: 'Chat Box',
     period: 'Mid 2025',
-    stackDepth: 'Layer 01 · Prompt',
-    commitScale: 18,
-    commitLabel: '45 commits',
-    barKind: 'grow',
+    depth: '01',
+    layer: 'Prompt',
     headline: 'A chat box that knew the guides',
     summary:
       'Started as a VS Code chat participant that scanned the workspace, picked the right Dropwizard guide, and injected it into the prompt. Reworked workspace version handling and deleted an early caching layer for correctness, the first time deleting code was the feature.',
+    caption: 'Context flows into one prompt. The cache that served stale state is deleted in v2.',
     deltas: [
-      { kind: 'add', text: '+ Workspace version analysis' },
-      { kind: 'del', text: '- Caching layer (deleted)' },
+      { kind: 'add', text: 'Workspace version analysis' },
+      { kind: 'del', text: 'Early caching layer' },
+      { kind: 'meta', text: '45 commits' },
     ],
   },
   {
@@ -206,16 +205,15 @@ export const wizardEras = [
     version: 'v3',
     shortLabel: 'Agent',
     period: 'Dec 2025',
-    stackDepth: 'Layer 02 · Tools',
-    commitScale: 32,
-    commitLabel: 'Agent shift',
-    barKind: 'grow',
+    depth: '02',
+    layer: 'Tools',
     headline: 'From advice to action',
     summary:
       'Introduced agent mode with tools to inspect repositories and edit files directly. That single shift moved the hard problem: writing good advice was no longer enough, the tool had to be right about live repository state.',
+    caption: 'A closed loop: the agent reads live repository state, then edits the files itself.',
     deltas: [
-      { kind: 'add', text: '+ Analysis & file-edit tools' },
-      { kind: 'meta', text: 'Δ Shift: advice → execution' },
+      { kind: 'add', text: 'Analysis & file-edit tools' },
+      { kind: 'meta', text: 'Shift: advice → execution' },
     ],
   },
   {
@@ -223,15 +221,15 @@ export const wizardEras = [
     version: 'v4',
     shortLabel: 'Monorepo',
     period: 'Feb 2026',
-    stackDepth: 'Layer 03 · MCP',
-    commitScale: 52,
-    commitLabel: '313 commits',
-    barKind: 'grow',
+    depth: '03',
+    layer: 'MCP',
     headline: 'Everywhere at once',
     summary:
       'Expanded outside VS Code into a monorepo: a shared core library, an MCP server for live project analysis, and a generator outputting instructions across four AI host formats. Broad reach, and a heavy surface area to keep in sync.',
+    caption: 'One core fans out to an MCP server and a generator. Four host formats to keep in sync.',
     deltas: [
-      { kind: 'add', text: '+ Monorepo + MCP server' },
+      { kind: 'add', text: 'Monorepo + MCP server' },
+      { kind: 'add', text: 'Generator for 4 AI host formats' },
       { kind: 'meta', text: '313 commits (v3 → v4)' },
     ],
   },
@@ -240,67 +238,60 @@ export const wizardEras = [
     version: 'v5',
     shortLabel: 'The Core',
     period: 'Oct–Nov 2026',
-    stackDepth: 'Layer 04 · Skills, Hooks & Multi-Stack',
-    commitScale: 100,
-    commitLabel: '1,436 commits',
-    barKind: 'prune',
+    depth: '04',
+    layer: 'Skills & hooks',
+    layerDetail: 'Skills, hooks & multi-stack',
     defaultActive: true,
     headline: 'One plugin, proven across two stacks',
     summary:
       'The biggest release started by deleting: stripping the VS Code extension, duplicated guides, and 4-host generator down to one single-host plugin, four skills, 17 read-only MCP tools, and three fail-open hooks. A month later (v5.1), Spring Boot shipped through the exact same upgrade skill and server with zero duplicated skills, proving it was a real architecture and not a rewrite.',
+    caption: 'Three surfaces pruned. Every upgrade runs preflight, baseline, edit, validate and report, and ends on one status.',
     deltas: [
-      { kind: 'del', text: '- VS Code ext & 4-host generator' },
-      { kind: 'add', text: '+ 4 skills · 17 tools · 3 hooks' },
-      { kind: 'add', text: '+ Spring Boot in v5.1 (0 dup skills)' },
+      { kind: 'del', text: 'VS Code extension' },
+      { kind: 'del', text: '4-host generator & duplicated guides' },
+      { kind: 'add', text: '4 skills · 17 tools · 3 hooks' },
+      { kind: 'add', text: 'Spring Boot in v5.1 (0 duplicated skills)' },
       { kind: 'meta', text: '1,436 commits (v4 → v5)' },
     ],
   },
   {
-    id: 'next',
-    version: 'Next',
-    shortLabel: 'Platform',
-    period: 'In Progress & Planned',
-    stackDepth: 'Layer 05 · Shared Developer Platform',
-    commitScale: 74,
-    commitLabel: 'Platform',
-    barKind: 'horizon',
-    headline: 'From migration engine to shared developer platform',
+    id: 'beyond',
+    version: 'v5+',
+    shortLabel: 'Beyond',
+    period: 'Beyond upgrades',
+    depth: '05',
+    layer: 'Service lifecycle',
+    layerDetail: 'Shared developer platform',
+    headline: 'Beyond migrations, across the service lifecycle',
     summary:
-      'Because v5 established an installable plugin, knowledge pipeline, and default-deny telemetry (closed values and counts only, never free text), the platform is expanding across the full service lifecycle and integrating with internal developer tools and platforms.',
-    nextTracks: [
+      'The installable plugin, knowledge pipeline, and default-deny telemetry from v5 (closed values and counts only, never free text) are the foundation for work past upgrades: choosing and creating services, onboarding them, tuning how they start, and what they cost, wired into internal developer tools.',
+    caption: 'The same plugin and knowledge pipeline, at the centre of the service lifecycle.',
+    tracks: [
       {
-        tag: 'In Progress',
-        tagKind: 'active',
         name: 'Advise & Scaffold',
         detail:
           'Framework and archetype selection (REST, GraphQL, gRPC, MCP, daemon) plus new service creation registered directly in the internal service catalog.',
       },
       {
-        tag: 'In Progress',
-        tagKind: 'active',
         name: 'Onboard & Gateway',
         detail:
           'Guides new services from CI pipeline onboarding PR to lab cluster deployment and GraphQL gateway registration, gating every PR and merge on explicit approval.',
       },
       {
-        tag: 'In Progress',
-        tagKind: 'active',
         name: 'Startup Perf (Project Leyden)',
         detail:
-          'JDK ahead-of-time cache optimization split into three phases: Assess (offline container check), Apply, and Measure on pinned hardware.',
+          'JDK ahead-of-time cache optimization in three phases: Assess (offline container check), Apply, and Measure on pinned hardware.',
       },
       {
-        tag: 'Planned',
-        tagKind: 'planned',
         name: 'App & Infra Cost Optimization',
         detail:
-          'Evidence-driven application and infrastructure cost tuning, keeping recommendations separate from measured results, plus deeper integrations across internal company tools.',
+          'Evidence-driven application and infrastructure cost tuning that keeps recommendations separate from measured results.',
       },
     ],
     deltas: [
-      { kind: 'add', text: '+ Service catalog, CI & gateway integrations' },
-      { kind: 'add', text: '+ JDK AOT startup tuning (Assess → Apply → Measure)' },
-      { kind: 'meta', text: 'Planned: app & infra cost optimization' },
+      { kind: 'add', text: 'Service catalog, CI & gateway integrations' },
+      { kind: 'add', text: 'JDK AOT startup tuning (Assess → Apply → Measure)' },
+      { kind: 'add', text: 'App & infra cost optimization' },
     ],
   },
 ];
