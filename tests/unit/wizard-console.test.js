@@ -220,38 +220,55 @@ describe('wizard console', () => {
     expect(outerTabs[3].getAttribute('aria-selected')).toBe('true');
   });
 
-  it('uses document.startViewTransition() on era switch when reduced motion is not active', async () => {
-    let resolveFinished;
-    const finished = new Promise((res) => {
-      resolveFinished = res;
-    });
-    const startViewTransition = vi.fn((cb) => {
-      cb();
-      return { finished };
-    });
+  it('crossfades era panels in place and does not snapshot the document', async () => {
+    const startViewTransition = vi.fn();
     document.startViewTransition = startViewTransition;
 
-    const tabs = document.querySelectorAll('[data-wizard-tab]');
-    const panels = document.querySelectorAll('[data-wizard-panel]');
+    const pending = [];
+    HTMLElement.prototype.animate = function animate() {
+      let resolve;
+      const finished = new Promise((res) => {
+        resolve = res;
+      });
+      const animation = { finished, cancel: vi.fn() };
+      pending.push({ el: this, resolve, animation });
+      return animation;
+    };
 
-    tabs[0].click();
+    try {
+      const tabs = document.querySelectorAll('[data-wizard-tab]');
+      const panels = document.querySelectorAll('[data-wizard-panel]');
+      const consoleEl = document.querySelector('[data-wizard-console]');
 
-    expect(startViewTransition).toHaveBeenCalledTimes(1);
-    expect(document.documentElement.classList.contains('wizard-vt-active')).toBe(true);
-    expect(tabs[0].getAttribute('aria-selected')).toBe('true');
-    expect(panels[0].hidden).toBe(false);
+      tabs[0].click();
 
-    // Clicking an already active tab is a no-op and does not start a View Transition
-    tabs[0].click();
-    expect(startViewTransition).toHaveBeenCalledTimes(1);
+      expect(startViewTransition).not.toHaveBeenCalled();
+      expect(document.documentElement.classList.contains('wizard-vt-active')).toBe(false);
+      expect(consoleEl.dataset.switched).toBe('true');
+      expect(tabs[0].getAttribute('aria-selected')).toBe('true');
+      expect(panels[0].hidden).toBe(false);
+      expect(panels[3].hidden).toBe(false);
+      expect(panels[3].getAttribute('aria-hidden')).toBe('true');
+      expect(panels[3].inert).toBe(true);
 
-    resolveFinished();
-    await finished;
-    await Promise.resolve();
-    expect(document.documentElement.classList.contains('wizard-vt-active')).toBe(false);
+      const started = pending.length;
+      expect(started).toBeGreaterThanOrEqual(2);
+      tabs[0].click();
+      expect(pending).toHaveLength(started);
+
+      pending.forEach(({ resolve }) => resolve());
+      await Promise.resolve();
+      await Promise.resolve();
+
+      expect(panels[3].hidden).toBe(true);
+      expect(panels[0].hidden).toBe(false);
+      expect(panels[0].getAttribute('aria-hidden')).toBeNull();
+    } finally {
+      delete HTMLElement.prototype.animate;
+    }
   });
 
-  it('skips document.startViewTransition() when prefers-reduced-motion: reduce is active', () => {
+  it('swaps eras immediately when prefers-reduced-motion: reduce is active', () => {
     vi.stubGlobal(
       'matchMedia',
       vi.fn(() => ({
@@ -261,15 +278,22 @@ describe('wizard console', () => {
     );
     const startViewTransition = vi.fn();
     document.startViewTransition = startViewTransition;
+    HTMLElement.prototype.animate = vi.fn();
 
-    const tabs = document.querySelectorAll('[data-wizard-tab]');
-    const panels = document.querySelectorAll('[data-wizard-panel]');
+    try {
+      const tabs = document.querySelectorAll('[data-wizard-tab]');
+      const panels = document.querySelectorAll('[data-wizard-panel]');
 
-    tabs[1].click();
+      tabs[1].click();
 
-    expect(startViewTransition).not.toHaveBeenCalled();
-    expect(document.documentElement.classList.contains('wizard-vt-active')).toBe(false);
-    expect(tabs[1].getAttribute('aria-selected')).toBe('true');
-    expect(panels[1].hidden).toBe(false);
+      expect(startViewTransition).not.toHaveBeenCalled();
+      expect(HTMLElement.prototype.animate).not.toHaveBeenCalled();
+      expect(document.documentElement.classList.contains('wizard-vt-active')).toBe(false);
+      expect(tabs[1].getAttribute('aria-selected')).toBe('true');
+      expect(panels[1].hidden).toBe(false);
+      expect(panels[3].hidden).toBe(true);
+    } finally {
+      delete HTMLElement.prototype.animate;
+    }
   });
 });

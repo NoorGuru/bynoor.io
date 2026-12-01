@@ -1,0 +1,384 @@
+@layer components {
+  /* === Hero: Editorial Publication Masthead & Hairline Proof Rail (preserved as-is) === */
+  .hero {
+    padding-top: calc(var(--header-h) + 0.85rem);
+    padding-bottom: 2.5rem;
+    position: relative;
+  }
+
+  @media (min-width: 960px) {
+    .hero {
+      padding-top: calc(var(--header-h) + 2.75rem);
+      padding-bottom: 3.5rem;
+    }
+  }
+
+  .hero__container {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2.25rem;
+    align-items: center;
+    max-width: var(--measure);
+    margin-inline: auto;
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  @media (min-width: 960px) {
+    .hero__container {
+      grid-template-columns: minmax(0, 1.32fr) minmax(300px, 0.68fr);
+      gap: 3.75rem;
+    }
+  }
+
+  /* --- Left Lead Narrative --- */
+  .hero__lead {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1.2rem;
+    min-width: 0;
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  .hero__byline {
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+    min-width: 0;
+  }
+
+  .hero__portrait-frame {
+    position: relative;
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background: var(--parchment);
+    border: 1px solid rgba(38, 81, 56, 0.28); /* taste-skill-ignore */
+    outline: 1px solid rgba(185, 138, 31, 0.28);
+    outline-offset: 3px;
+    flex-shrink: 0;
+    overflow: hidden;
+    margin: 3px;
+  }
+
+  @media (min-width: 768px) {
+    .hero__portrait-frame {
+      width: 68px;
+      height: 68px;
+    }
+  }
+
+  .hero__picture {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    overflow: hidden;
+  }
+
+  .hero__photo {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    object-fit: cover;
+    object-position: 50% 28%;
+    transform: scale(1.08);
+    filter: sepia(0.14) saturate(0.92) contrast(1.03);
+  }
+
+  .hero__byline-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+    min-width: 0;
+  }
+
+  .hero__byline-name {
+    font-family: var(--body);
+    font-weight: 700;
+    font-size: 1rem;
+    letter-spacing: -0.015em;
+    color: var(--ink);
+    line-height: 1.2;
+  }
+
+  .hero__byline-role {
+    font-family: var(--body);
+    font-size: 0.86rem;
+    color: var(--ink-soft);
+    line-height: 1.35;
+  }
+
+  .hero__byline-loc {
+    white-space: nowrap;
+  }
+
+  .hero__title {
+    margin: 0.15rem 0 0;
+    color: var(--ink);
+    font-family: var(--display);
+    font-weight: 600;
+    font-size: clamp(2.35rem, 4.3vw, 3.85rem);
+    letter-spacing: -0.028em;
+    line-height: 1.06;
+    overflow-wrap: break-word;
+    max-width: none;
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  .hero__title .u-brass {
+    font-family: var(--display);
+    font-style: italic;
+    font-weight: 700;
+    color: var(--brass-deep);
+    text-decoration: none;
+  }
+
+  .hero__proof {
+    font-size: clamp(1.02rem, 1.35vw, 1.14rem);
+    line-height: 1.62;
+    color: var(--ink-soft);
+    max-width: 54ch;
+    margin: 0;
+    overflow-wrap: break-word;
+  }
+
+  .hero__proof strong {
+    color: var(--ink);
+    font-weight: 600;
+  }
+
+  .hero__roles {
+    font-family: var(--mono); /* taste-skill-ignore */
+    font-size: 0.8rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--pine);
+    margin: -0.2rem 0 0;
+  }
+
+  .hero__actions {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+    flex-wrap: wrap;
+    margin-top: 0.35rem;
+  }
+
+  .hero__btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 6px;
+    font-family: var(--body);
+    font-weight: 600;
+    font-size: 0.95rem;
+    text-decoration: none;
+    min-height: 48px;
+    transition: transform 200ms var(--ease), background-color 160ms ease-out, color 160ms ease-out;
+  }
+
+  .hero__btn:active {
+    transform: scale(0.98);
+  }
+
+  .hero__btn--primary {
+    background: var(--pine);
+    color: var(--paper);
+    padding: 0.72rem 1.55rem;
+  }
+
+  @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+    .hero__btn--primary:hover {
+      background: var(--pine-deep);
+      color: var(--paper);
+      transform: translateY(-1px);
+    }
+  }
+
+  .hero__btn--secondary {
+    background: var(--parchment);
+    color: var(--ink);
+    padding: 0.72rem 1.4rem;
+  }
+
+  @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+    .hero__btn--secondary:hover {
+      background: var(--paper-warm);
+      color: var(--ink);
+      transform: translateY(-1px);
+    }
+  }
+
+  .hero__resume-link {
+    text-decoration: none;
+  }
+
+  .hero__reassurance {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.15rem 0.55rem;
+    margin: -0.35rem 0 0;
+    font-size: 0.84rem;
+    color: var(--muted);
+    line-height: 1.4;
+  }
+
+  .hero__reassurance-sep {
+    color: var(--line-strong);
+    opacity: 0.45;
+    user-select: none;
+  }
+
+  @media (max-width: 520px) {
+    .hero__reassurance {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 0.1rem;
+    }
+
+    .hero__reassurance-sep {
+      display: none;
+    }
+
+    .hero__copy-inline {
+      padding-left: 0;
+    }
+  }
+
+  .hero__copy-inline {
+    appearance: none;
+    background: transparent;
+    border: 0;
+    padding: 0 0.25rem;
+    min-height: 44px;
+    min-width: 44px;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    cursor: pointer;
+    font-family: var(--mono); /* taste-skill-ignore */
+    font-size: 0.8rem;
+    color: var(--ink-soft);
+    border-radius: 4px;
+    transition: color 160ms ease;
+  }
+
+  .hero__copy-inline-email {
+    border-bottom: 1px solid var(--line); /* taste-skill-ignore */
+    padding-bottom: 1px;
+    transition: border-color 160ms ease;
+  }
+
+  .hero__copy-inline-hint {
+    font-family: var(--body);
+    font-size: 0.76rem;
+    font-weight: 600;
+    color: var(--pine);
+    background: rgba(38, 81, 56, 0.08);
+    padding: 0.14rem 0.48rem;
+    border-radius: 4px;
+    transition: background-color 160ms ease, color 160ms ease;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .hero__copy-inline:hover {
+      color: var(--pine-deep);
+    }
+
+    .hero__copy-inline:hover .hero__copy-inline-email {
+      border-bottom-color: var(--pine);
+    }
+
+    .hero__copy-inline:hover .hero__copy-inline-hint {
+      background: var(--pine);
+      color: var(--paper);
+    }
+  }
+
+  /* --- Right Column: Hairline Editorial Proof Rail --- */
+  .hero__rail {
+    border-top: 1px solid var(--line); /* taste-skill-ignore */
+    padding-top: 1.5rem;
+    min-width: 0;
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  @media (min-width: 960px) {
+    .hero__rail {
+      border-top: 0;
+      border-left: 1px solid var(--line); /* taste-skill-ignore */
+      padding-top: 0.25rem;
+      padding-bottom: 0.25rem;
+      padding-left: 2.25rem;
+    }
+  }
+
+  .hero__rail-list {
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .hero__rail-item {
+    padding-block: 1.1rem;
+    border-bottom: 1px solid var(--line); /* taste-skill-ignore */
+  }
+
+  .hero__rail-item:first-child {
+    padding-top: 0;
+  }
+
+  .hero__rail-item:last-child {
+    padding-bottom: 0;
+    border-bottom: 0;
+  }
+
+  .hero__rail-meta {
+    font-family: var(--mono); /* taste-skill-ignore */
+    font-size: 0.76rem;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--pine);
+    margin: 0 0 0.28rem;
+  }
+
+  .hero__rail-body {
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.22rem;
+  }
+
+  .hero__rail-value {
+    font-family: var(--display);
+    font-weight: 700;
+    font-size: 1.42rem;
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+    color: var(--ink);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .hero__rail-detail {
+    font-size: 0.9rem;
+    line-height: 1.5;
+    color: var(--ink-soft);
+  }
+
+  .hero__btn:focus-visible,
+  .hero__copy-inline:focus-visible,
+  .hero__resume-link:focus-visible {
+    outline: 2px solid var(--brass);
+    outline-offset: 3px;
+  }
+}

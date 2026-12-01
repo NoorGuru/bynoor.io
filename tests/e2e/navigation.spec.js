@@ -76,7 +76,7 @@ test('desktop navigation fits without overflow at 1024px', async ({ page }) => {
   expect(fits.navLinksWidth).toBeLessThan(500);
 });
 
-test('mobile menu includes Teaching link with index 04 and clicks through', async ({ page }) => {
+test('mobile menu includes Teaching link and clicks through', async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 667 });
   await page.goto('/');
   await page.waitForLoadState('domcontentloaded');
@@ -86,7 +86,6 @@ test('mobile menu includes Teaching link with index 04 and clicks through', asyn
   await page.locator('.nav__hamburger').click();
   const teachMobile = page.locator('#mobile-menu a[href="#teach"]');
   await expect(teachMobile).toBeVisible();
-  await expect(teachMobile.locator('.mobile-menu__link-index')).toHaveText('04');
   await expect(teachMobile).toContainText('Teaching');
 
   // Click teach link in mobile menu

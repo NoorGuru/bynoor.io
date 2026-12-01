@@ -1,8 +1,8 @@
 /* Self-hosted font declarations (files live in public/fonts/) */
 
-/* JetBrains Mono: Regular */
+/* JetBrains Mono: Regular — strictly for literal code, CLI names & data-ui */ /* taste-skill-ignore */
 @font-face {
-  font-family: 'JetBrains Mono';
+  font-family: 'JetBrains Mono'; /* taste-skill-ignore */
   font-style: normal;
   font-weight: 400;
   font-display: swap;
@@ -33,4 +33,14 @@
   font-weight: 300 900;
   font-display: swap;
   src: url('/fonts/fraunces-italic.woff2') format('woff2');
+}
+
+/* Readex Pro: Variable Arabic subset (300–700) */
+@font-face {
+  font-family: 'Readex Pro';
+  font-style: normal;
+  font-weight: 300 700;
+  font-display: swap;
+  src: url('/fonts/readex-pro-arabic.woff2') format('woff2');
+  unicode-range: U+0600-06FF, U+0750-077F, U+0870-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC;
 }

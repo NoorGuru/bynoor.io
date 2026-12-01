@@ -7,50 +7,124 @@ function isReducedMotion() {
   return prefersReducedMotion();
 }
 
-let activeTransitions = 0;
+/* Same curve as --ease. A document view transition snapshots the whole page,
+   flashes the root, and stretches the blueprint. The era stays in its own box. */
+const EASE_OUT = 'cubic-bezier(0.16, 1, 0.3, 1)';
 
-/**
- * Runs a DOM state switch inside document.startViewTransition() when supported
- * and reduced motion is not requested, falling back to a synchronous update.
- */
-function runWithViewTransition(updateDom) {
-  if (
-    typeof document === 'undefined' ||
-    typeof document.startViewTransition !== 'function' ||
-    isReducedMotion()
-  ) {
-    updateDom();
-    return null;
-  }
+let eraGeneration = 0;
+let subGeneration = 0;
 
-  const rootEl = document.documentElement;
-  activeTransitions += 1;
-  rootEl.classList.add('wizard-vt-active');
+function canAnimatePanels() {
+  return (
+    !isReducedMotion() &&
+    typeof HTMLElement !== 'undefined' &&
+    typeof HTMLElement.prototype.animate === 'function'
+  );
+}
 
-  let transition;
-  try {
-    transition = document.startViewTransition(() => {
-      updateDom();
-    });
-  } catch {
-    activeTransitions = Math.max(0, activeTransitions - 1);
-    if (activeTransitions === 0) {
-      rootEl.classList.remove('wizard-vt-active');
-    }
-    updateDom();
-    return null;
-  }
+function clearPanelMotion(panel) {
+  panel.getAnimations?.().forEach((animation) => animation.cancel());
+  panel.style.zIndex = '';
+  panel.inert = false;
+  panel.removeAttribute('aria-hidden');
+}
 
-  Promise.resolve(transition?.finished)
-    .catch(() => {})
-    .finally(() => {
-      activeTransitions = Math.max(0, activeTransitions - 1);
-      if (activeTransitions === 0) {
-        rootEl.classList.remove('wizard-vt-active');
+function contentFrameHeight(panel, frame) {
+  panel.style.alignSelf = 'start';
+  const height = panel.offsetHeight;
+  panel.style.alignSelf = '';
+  const style = getComputedStyle(frame);
+  return height + parseFloat(style.paddingTop) + parseFloat(style.paddingBottom);
+}
+
+function unlockFrame(frame) {
+  frame.getAnimations?.().forEach((animation) => animation.cancel());
+  frame.style.height = '';
+  frame.style.overflow = '';
+}
+
+/** Crossfade two stacked panels. Negative distance travels the other way. */
+function crossfadePanels(panels, fromIndex, toIndex, { distance = 0, duration = 220, generation, getGeneration } = {}) {
+  const outgoing = panels[fromIndex];
+  const incoming = panels[toIndex];
+
+  const showOnlyIncoming = () => {
+    panels.forEach((panel, index) => {
+      if (panel !== incoming) {
+        clearPanelMotion(panel);
+        panel.hidden = true;
       }
     });
+    if (incoming) {
+      incoming.hidden = false;
+      if (incoming.parentElement) unlockFrame(incoming.parentElement);
+    }
+  };
 
-  return transition;
+  if (!outgoing || !incoming || outgoing === incoming || !canAnimatePanels()) {
+    showOnlyIncoming();
+    return;
+  }
+
+  const token = generation;
+  const sign = distance < 0 ? -1 : 1;
+  const travel = Math.abs(distance);
+  const frame = incoming.parentElement;
+
+  panels.forEach((panel, index) => {
+    if (index !== fromIndex && index !== toIndex) {
+      clearPanelMotion(panel);
+      panel.hidden = true;
+    }
+  });
+
+  clearPanelMotion(outgoing);
+  clearPanelMotion(incoming);
+
+  const fromHeight = frame?.getBoundingClientRect().height ?? 0;
+  if (frame) {
+    frame.getAnimations?.().forEach((animation) => animation.cancel());
+    frame.style.height = `${fromHeight}px`;
+    frame.style.overflow = 'hidden';
+  }
+
+  incoming.hidden = false;
+  outgoing.hidden = false;
+  incoming.style.zIndex = '1';
+  outgoing.style.zIndex = '0';
+  outgoing.inert = true;
+  outgoing.setAttribute('aria-hidden', 'true');
+
+  const toHeight = frame ? contentFrameHeight(incoming, frame) : fromHeight;
+  const heightDone = !frame || Math.abs(toHeight - fromHeight) < 1
+    ? Promise.resolve()
+    : frame.animate(
+        [{ height: `${fromHeight}px` }, { height: `${toHeight}px` }],
+        { duration, easing: EASE_OUT, fill: 'forwards' }
+      ).finished;
+
+  const out = outgoing.animate(
+    [
+      { opacity: 1, transform: 'translate3d(0, 0, 0)' },
+      { opacity: 0, transform: `translate3d(${sign * -travel}px, 0, 0)` },
+    ],
+    { duration, easing: EASE_OUT, fill: 'forwards' }
+  );
+  const inn = incoming.animate(
+    [
+      { opacity: 0, transform: `translate3d(${sign * travel}px, 0, 0)` },
+      { opacity: 1, transform: 'translate3d(0, 0, 0)' },
+    ],
+    { duration, easing: EASE_OUT, fill: 'forwards' }
+  );
+
+  Promise.allSettled([out.finished, inn.finished, heightDone]).then(() => {
+    if (token !== getGeneration()) return;
+    outgoing.hidden = true;
+    clearPanelMotion(outgoing);
+    clearPanelMotion(incoming);
+    if (frame) unlockFrame(frame);
+  });
 }
 
 /**
@@ -61,7 +135,8 @@ function bindTabGroup({
   tabs,
   panels,
   stopKeyPropagation = false,
-  useViewTransition = false,
+  motion = false,
+  host = null,
   onActivate,
 }) {
   if (!tablist || tabs.length === 0 || tabs.length !== panels.length) {
@@ -72,14 +147,14 @@ function bindTabGroup({
     const targetIndex = ((index % tabs.length) + tabs.length) % tabs.length;
     const currentSelected = tabs.findIndex((tab) => tab.getAttribute('aria-selected') === 'true');
 
-    if (useViewTransition && targetIndex === currentSelected) {
+    if (targetIndex === currentSelected) {
       if (focus) {
         tabs[targetIndex].focus();
       }
       return;
     }
 
-    const applyDom = () => {
+    const applyChrome = () => {
       tabs.forEach((tab, i) => {
         const selected = i === targetIndex;
         tab.setAttribute('aria-selected', selected ? 'true' : 'false');
@@ -87,19 +162,32 @@ function bindTabGroup({
         tab.classList.toggle('is-active', selected);
       });
 
-      panels.forEach((panel, i) => {
-        panel.hidden = i !== targetIndex;
-      });
-
       if (onActivate) {
         onActivate(targetIndex, tabs[targetIndex]);
       }
     };
 
-    if (useViewTransition) {
-      runWithViewTransition(applyDom);
+    const useMotion = motion && canAnimatePanels() && currentSelected !== -1;
+
+    if (motion === 'slide' && host) {
+      host.dataset.switched = 'true';
+    }
+
+    if (useMotion) {
+      applyChrome();
+      const direction = host?.dataset.direction === 'back' ? 'back' : 'forward';
+      const generation = motion === 'slide' ? ++eraGeneration : ++subGeneration;
+      crossfadePanels(panels, currentSelected, targetIndex, {
+        distance: motion === 'slide' ? (direction === 'back' ? -12 : 12) : 0,
+        duration: motion === 'slide' ? 220 : 160,
+        generation,
+        getGeneration: () => (motion === 'slide' ? eraGeneration : subGeneration),
+      });
     } else {
-      applyDom();
+      panels.forEach((panel, i) => {
+        panel.hidden = i !== targetIndex;
+      });
+      applyChrome();
     }
 
     if (focus) {
@@ -201,7 +289,8 @@ export function initWizardConsole(root = document) {
       tablist,
       tabs,
       panels,
-      useViewTransition: true,
+      motion: 'slide',
+      host: consoleEl,
       onActivate(targetIndex, activeTab) {
         const direction = forcedDirection || (targetIndex >= activeIndex ? 'forward' : 'back');
         forcedDirection = null;
@@ -239,6 +328,7 @@ export function initWizardConsole(root = document) {
       tabs: Array.from(groupEl.querySelectorAll('[data-wizard-subtab]')),
       panels: Array.from(groupEl.querySelectorAll('[data-wizard-subpanel]')),
       stopKeyPropagation: true,
+      motion: 'fade',
     });
   });
 }

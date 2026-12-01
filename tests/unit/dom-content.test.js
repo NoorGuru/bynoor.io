@@ -415,25 +415,20 @@ describe('Navigation', () => {
     ]);
   });
 
-  it('renders mobile menu links with 01..06 indices in order', () => {
+  it('renders mobile menu links in order', () => {
     const mobileLinks = Array.from(document.querySelectorAll('.mobile-menu__link'));
-    const items = mobileLinks.map((l) => {
-      const index = l.querySelector('.mobile-menu__link-index')?.textContent.trim();
-      const text = l.textContent.replace(index || '', '').trim().toLowerCase();
-      return {
-        index,
-        text,
-        href: l.getAttribute('href'),
-      };
-    });
+    const items = mobileLinks.map((l) => ({
+      text: l.textContent.trim().toLowerCase(),
+      href: l.getAttribute('href'),
+    }));
 
     expect(items).toEqual([
-      { index: '01', text: 'proof', href: '#highlights' },
-      { index: '02', text: 'shipped', href: '#projects' },
-      { index: '03', text: 'journey', href: '#journey' },
-      { index: '04', text: 'teaching', href: '#teach' },
-      { index: '05', text: 'work with me', href: '#work-with-me' },
-      { index: '06', text: 'connect', href: '#links' },
+      { text: 'proof', href: '#highlights' },
+      { text: 'shipped', href: '#projects' },
+      { text: 'journey', href: '#journey' },
+      { text: 'teaching', href: '#teach' },
+      { text: 'work with me', href: '#work-with-me' },
+      { text: 'connect', href: '#links' },
     ]);
   });
 
@@ -462,10 +457,9 @@ describe('Navigation', () => {
     expect(dropdown.querySelector('a[href="https://void.bynoor.io"]')).not.toBeNull();
   });
 
-  it('renders mobile More accordion with 07 index and Technical Interview Preparation Kit link', () => {
+  it('renders mobile More accordion with Technical Interview Preparation Kit link', () => {
     const moreTrigger = document.querySelector('.mobile-menu__accordion-trigger');
     expect(moreTrigger).not.toBeNull();
-    expect(moreTrigger.textContent).toContain('07');
     expect(moreTrigger.textContent).toContain('More');
 
     const kitLink = document.querySelector('.mobile-menu__drawer a[href="/technical-interview-preparation-kit/"]');
@@ -620,9 +614,9 @@ describe('Journey Section', () => {
     expect(title).not.toBeNull();
     expect(title.textContent.trim()).toBe('SDE III, Edge & API Platform');
 
-    const eyebrow = featured[0].querySelector('.journey__role-eyebrow');
-    expect(eyebrow).not.toBeNull();
-    expect(eyebrow.textContent.trim()).toBe('Current Role');
+    const status = featured[0].querySelector('.journey__role-status');
+    expect(status).not.toBeNull();
+    expect(status.textContent.trim()).toBe('Current Role');
   });
 
   it('preserves all role titles and periods verbatim', () => {
@@ -679,7 +673,7 @@ describe('Journey Section', () => {
     expect(expediaDescs).toEqual([
       "Architecting AI-powered infrastructure and core platforms. Invented an internal AI migration platform that became the team's 3-year strategic roadmap. Co-shaping platform vision with senior leadership.",
       'Owned the SDK platform powering partner integrations, serving millions of daily requests. Transformed the architecture from centralized bottleneck to self-service model across business lines.',
-      'Built next-gen insurance products across the full stack. Took on engineering leadership early: mentoring engineers, participating in hiring, and raising team standards.',
+      'Built modern insurance products across the full stack. Took on engineering leadership early: mentoring engineers, participating in hiring, and raising team standards.',
     ]);
 
     const amazonHighlights = Array.from(
@@ -763,17 +757,11 @@ describe('Journey Section', () => {
     expect(interactive.length).toBe(0);
   });
 
-  it('decorative nodes and numerals are aria-hidden', () => {
+  it('decorative nodes and highlight icons are aria-hidden', () => {
     const nodes = document.querySelectorAll('#journey .journey__node');
     expect(nodes.length).toBeGreaterThan(0);
     nodes.forEach((node) => {
       expect(node.getAttribute('aria-hidden')).toBe('true');
-    });
-
-    const numerals = document.querySelectorAll('#journey .journey__act-numeral');
-    expect(numerals.length).toBe(3);
-    numerals.forEach((numeral) => {
-      expect(numeral.getAttribute('aria-hidden')).toBe('true');
     });
 
     const highlightIcons = document.querySelectorAll(
@@ -814,12 +802,9 @@ describe('Work With Me Section', () => {
     expect(linksIdx).toBe(workIdx + 1);
   });
 
-  it('renders 5 numbered engagement rows (01-05) with pre-filled Cal and email actions plus example links', () => {
+  it('renders 5 engagement rows with pre-filled Cal and email actions plus example links', () => {
     const items = document.querySelectorAll('#work-with-me .workwith__item');
     expect(items.length).toBe(5);
-
-    const nums = Array.from(items).map((el) => el.querySelector('.workwith__num')?.textContent.trim());
-    expect(nums).toEqual(['01', '02', '03', '04', '05']);
 
     items.forEach((item) => {
       const calLink = item.querySelector('a.workwith__action--book[href^="https://cal.com/mohammad-noor?notes="]');

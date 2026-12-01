@@ -14,11 +14,10 @@ const diffSign = { add: '+', del: '−', meta: '~' };
 
 <article class="projects__featured projects__featured--wizard" data-animate="fade-up">
   <header class="wizard-masthead">
-    <span class="projects__featured-eyebrow">{wizardMeta.eyebrow}</span>
-
     <div class="wizard-masthead__grid">
       <div class="wizard-masthead__lead">
         <h3 class="projects__featured-title wizard-masthead__title">{wizardMeta.title}</h3>
+        <p class="projects__featured-meta">{wizardMeta.subtitle}</p>
         <p class="projects__featured-desc wizard-masthead__desc">{wizardMeta.description}</p>
         <div class="projects__featured-tags" aria-label="The Wizard technologies">
           {wizardMeta.tags.map((tag) => (

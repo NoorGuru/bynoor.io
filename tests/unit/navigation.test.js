@@ -56,7 +56,7 @@ beforeEach(() => {
         <li class="mobile-menu__item"><a href="#highlights" class="mobile-menu__link">Proof</a></li>
         <li class="mobile-menu__item mobile-menu__item--accordion">
           <button class="mobile-menu__accordion-trigger" aria-expanded="false">
-            <span class="mobile-menu__link-index">06</span>More
+            More
           </button>
           <div class="mobile-menu__drawer">
             <div class="mobile-menu__drawer-inner">

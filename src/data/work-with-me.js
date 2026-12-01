@@ -11,7 +11,6 @@ export function buildTopicLinks(topicTitle, noteSummary) {
 
 export const engagements = [
   {
-    num: '01',
     kicker: 'Build',
     title: 'Websites & personal portfolios',
     summary: 'Positioning, copy, visual design, and a fast edge deploy in your own name, built to earn trust in one sitting.',
@@ -22,7 +21,6 @@ export const engagements = [
     note: 'Interested in building a website or personal portfolio.',
   },
   {
-    num: '02',
     kicker: 'Build',
     title: 'Web apps & AI systems',
     summary: 'Full-stack products, autonomous agents, and MCP or chain-of-tools pipelines with clear human-in-the-loop guardrails.',
@@ -34,7 +32,6 @@ export const engagements = [
     note: 'Interested in building a web app or AI system.',
   },
   {
-    num: '03',
     kicker: 'Advise',
     title: 'Technical & AI advisory',
     summary: 'An honest second opinion on AI strategy, SDK and API platforms, migrations, or what to cut before your team burns quarters.',
@@ -45,7 +42,6 @@ export const engagements = [
     note: 'Interested in technical or AI architecture advisory.',
   },
   {
-    num: '04',
     kicker: 'Workshop',
     title: 'Team AI workshops & upskilling',
     summary: "Hands-on agentic and Copilot sessions run directly on your team's real codebase, never a recycled slide deck.",
@@ -56,7 +52,6 @@ export const engagements = [
     note: 'Interested in a hands-on team AI workshop.',
   },
   {
-    num: '05',
     kicker: 'Mentor',
     title: 'Career & interview coaching',
     summary: 'Mock loops, system design drills, and resume or portfolio teardowns calibrated to Amazon and Expedia Group hiring bars.',
@@ -69,7 +64,7 @@ export const engagements = [
 ];
 
 export const fullTimeRole = {
-  eyebrow: 'Full-time · Fast-lane',
+  label: 'Full-time · Direct role path',
   title: 'Hiring for a Senior or Staff engineering role?',
   summary: 'Open to select Senior, Staff, and AI Platform leadership roles across Amman, GCC, Europe, Canada, Australia, or remote.',
   links: buildTopicLinks(

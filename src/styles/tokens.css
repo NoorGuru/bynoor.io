@@ -1,0 +1,73 @@
+@layer tokens {
+  :root {
+    /* Perceptual OKLCH Surface Chapters (low-chroma warm stone, zero yellow-cream) */
+    --surface-stone: oklch(0.968 0.003 82);
+    --surface-parchment: oklch(0.938 0.005 82);
+    --surface-card: oklch(0.988 0.002 105);
+    --surface-pine: oklch(0.305 0.055 152);
+    --surface-pine-deep: oklch(0.205 0.042 152);
+    --surface-pine-abyss: oklch(0.155 0.032 152);
+
+    /* Ink & Contrast Roles */
+    --ink: oklch(0.195 0.014 68);
+    --ink-soft: color-mix(in oklch, var(--ink) 84%, var(--surface-stone));
+    --muted: color-mix(in oklch, var(--ink) 72%, var(--surface-stone));
+    --ink-on-pine: var(--surface-stone);
+    --ink-on-pine-soft: color-mix(in oklch, var(--surface-stone) 84%, var(--surface-pine));
+    --ink-on-pine-muted: color-mix(in oklch, var(--surface-stone) 68%, var(--surface-pine));
+
+    /* Accents (pine sRGB preserved for E2E journey-rail assertions) */
+    --accent-pine: oklch(0.38 0.068 152);
+    --accent-brass: oklch(0.68 0.125 84);
+    --accent-brass-deep: oklch(0.55 0.115 80);
+
+    --pine: #265138;
+    --pine-deep: var(--surface-pine);
+    --brass: #b98a1f;
+    --brass-deep: #8a6414;
+
+    /* Structural Lines (for tables, form fields & journey rail only) */
+    --line: color-mix(in oklch, var(--ink) 14%, var(--surface-stone));
+    --line-strong: var(--ink);
+
+    /* Legacy Surface Aliases */
+    --paper: var(--surface-stone);
+    --paper-warm: var(--surface-parchment);
+    --parchment: var(--surface-parchment);
+    --card: var(--surface-card);
+
+    /* Typography Families */
+    --font-display: 'Fraunces', Georgia, 'Times New Roman', serif;
+    --font-body: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-arabic: 'Readex Pro', var(--font-body);
+    --font-mono: 'JetBrains Mono', monospace; /* taste-skill-ignore */
+
+    --display: var(--font-display);
+    --body: var(--font-body);
+    --sans: var(--font-body);
+    --mono: var(--font-mono); /* taste-skill-ignore */
+    --font-primary: var(--font-body);
+    --font-heading: var(--font-display);
+
+    /* Strict 5-Step Fluid Type Scale (>=13px floor everywhere) */
+    --step-display: clamp(3.1rem, 6.8vw, 6.4rem);
+    --step-h2: clamp(2.1rem, 4.4vw, 3.25rem);
+    --step-statement: clamp(1.2rem, 1.8vw, 1.48rem);
+    --step-body: 1rem;
+    --step-small: 0.875rem;
+
+    /* Layout & Motion Tokens */
+    --measure: 1152px;
+    --gutter: clamp(1.25rem, 3vw, 2rem);
+    --header-h: 64px;
+    --header-height: var(--header-h);
+    --ease: cubic-bezier(0.16, 1, 0.3, 1);
+
+    /* Shared Partials Compatibility */
+    --color-text: var(--ink);
+    --color-bg: var(--surface-stone);
+    --color-primary: var(--pine);
+    --space-sm: 0.5rem;
+    --space-md: 1rem;
+  }
+}

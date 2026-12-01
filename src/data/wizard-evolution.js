@@ -1,5 +1,5 @@
 export const wizardMeta = {
-  eyebrow: 'Flagship · Internal AI developer platform · Creator & lead architect',
+  subtitle: 'Internal AI developer platform · Creator & lead architect',
   title: 'The Wizard',
   thesisLead: 'Built to outlast the model.',
   thesisBody:
@@ -185,7 +185,7 @@ export const wizardEras = [
     version: 'v1–v2',
     shortLabel: 'Chat Box',
     period: 'Mid 2025',
-    depth: '01',
+    depth: 1,
     layer: 'Prompt',
     headline: 'AI on a real problem, early',
     summary:
@@ -202,7 +202,7 @@ export const wizardEras = [
     version: 'v3',
     shortLabel: 'Agent',
     period: 'Dec 2025',
-    depth: '02',
+    depth: 2,
     layer: 'Tools',
     headline: 'From advice to action',
     summary:
@@ -218,7 +218,7 @@ export const wizardEras = [
     version: 'v4',
     shortLabel: 'Every AI',
     period: 'Feb 2026',
-    depth: '03',
+    depth: 3,
     layer: 'MCP',
     headline: 'Every assistant, one engine',
     summary:
@@ -236,7 +236,7 @@ export const wizardEras = [
     version: 'v5',
     shortLabel: 'The Core',
     period: 'Oct–Nov 2026',
-    depth: '04',
+    depth: 4,
     layer: 'Skills & hooks',
     layerDetail: 'Skills, hooks & multi-stack',
     defaultActive: true,
@@ -259,7 +259,7 @@ export const wizardEras = [
     version: 'v5+',
     shortLabel: 'Beyond',
     period: 'Beyond upgrades',
-    depth: '05',
+    depth: 5,
     layer: 'Service lifecycle',
     layerDetail: 'Shared developer platform',
     headline: 'Beyond migrations, across the service lifecycle',

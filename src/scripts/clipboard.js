@@ -6,7 +6,7 @@
 
 let activeToastTimeout = null;
 
-function showToast(message = 'Copied to clipboard ✓') {
+function showToast(message = 'Copied to clipboard') {
   let toast = document.getElementById('clipboard-toast');
   if (!toast) {
     toast = document.createElement('div');
@@ -37,7 +37,7 @@ export async function copyToClipboard(text, customMessage) {
   try {
     if (navigator.clipboard && window.isSecureContext) {
       await navigator.clipboard.writeText(text);
-      showToast(customMessage || 'Email copied to clipboard ✓');
+      showToast(customMessage || 'Email copied to clipboard');
       return true;
     }
   } catch (err) {
@@ -57,7 +57,7 @@ export async function copyToClipboard(text, customMessage) {
     const successful = document.execCommand('copy');
     document.body.removeChild(textarea);
     if (successful) {
-      showToast(customMessage || 'Email copied to clipboard ✓');
+      showToast(customMessage || 'Email copied to clipboard');
       return true;
     }
   } catch (fallbackErr) {
@@ -74,7 +74,7 @@ export function initClipboard(root = document) {
     el.addEventListener('click', async (e) => {
       const email = el.getAttribute('data-copy-email');
       const text = email || el.getAttribute('data-copy-text');
-      const msg = el.getAttribute('data-copy-msg') || (email ? 'Email copied: ' + email + ' ✓' : 'Copied to clipboard ✓');
+      const msg = el.getAttribute('data-copy-msg') || (email ? 'Email copied: ' + email : 'Copied to clipboard');
 
       // Prevent navigating if it was a mailto link
       if (email && el.tagName.toLowerCase() === 'a') {
@@ -91,7 +91,7 @@ export function initClipboard(root = document) {
       if (label) {
         const originalText = label.dataset.originalLabel || label.textContent;
         label.dataset.originalLabel = originalText;
-        label.textContent = 'Copied ✓';
+        label.textContent = 'Copied';
         setTimeout(() => {
           label.textContent = originalText;
         }, 2000);

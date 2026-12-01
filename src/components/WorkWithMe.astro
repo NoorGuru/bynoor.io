@@ -16,13 +16,7 @@ function isExternal(href) {
   <div class="workwith__container">
     <div class="workwith__grid">
       <div class="workwith__aside" data-animate="fade-up">
-        <span class="workwith__eyebrow-pill">
-          <span class="workwith__meta-dot" aria-hidden="true"></span>
-          <span>Collaborate · Advisory · Roles</span>
-        </span>
-        <h2 id="workwith-heading" class="workwith__heading">
-          Work <em class="workwith__heading-accent">with me</em>
-        </h2>
+        <h2 id="workwith-heading" class="workwith__heading">Work with me</h2>
         <p class="workwith__lede">Direct, hands-on engineering and advisory with no agency layers. Pick a topic to start a thread, or reach out directly.</p>
         <p class="workwith__meta">Amman (GMT+3) · Remote worldwide</p>
 
@@ -96,7 +90,6 @@ function isExternal(href) {
             const links = buildTopicLinks(item.title, item.note);
             return (
               <li class="workwith__item" data-animate="fade-up">
-                <span class="workwith__num" aria-hidden="true">{item.num}</span>
                 <div class="workwith__item-body">
                   <div class="workwith__item-head">
                     <h3 class="workwith__item-title">{item.title}</h3>
@@ -142,8 +135,8 @@ function isExternal(href) {
         </ol>
 
         <article class="workwith__hiring" data-animate="fade-up" aria-labelledby="workwith-hiring-heading">
-          <span class="workwith__hiring-eyebrow">{fullTimeRole.eyebrow}</span>
           <h3 id="workwith-hiring-heading" class="workwith__hiring-title">{fullTimeRole.title}</h3>
+          <span class="workwith__hiring-note">{fullTimeRole.label}</span>
           <p class="workwith__hiring-desc">{fullTimeRole.summary}</p>
           <div class="workwith__hiring-actions">
             <a

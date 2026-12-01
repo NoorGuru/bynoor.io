@@ -1,0 +1,195 @@
+@layer chapters {
+  html {
+    background: var(--surface-stone);
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+  }
+
+  main section[id] {
+    scroll-margin-top: 5rem;
+  }
+
+  body {
+    margin: 0;
+    background: var(--surface-stone);
+    color: var(--ink);
+    font-family: var(--font-body);
+    font-size: var(--step-body);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    overflow-x: clip;
+  }
+
+  ::selection {
+    background: color-mix(in oklch, var(--accent-pine) 18%, transparent);
+    color: var(--ink);
+  }
+
+  a {
+    color: var(--pine);
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-optical-sizing: auto;
+  }
+
+  img {
+    max-width: 100%;
+  }
+
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border-width: 0;
+  }
+
+  .skip-nav {
+    position: absolute;
+    left: 1rem;
+    top: -100px;
+    z-index: 100;
+    background: var(--ink);
+    color: var(--surface-stone);
+    padding: 0.75rem 1.25rem;
+    border-radius: 0 0 10px 10px;
+    font-weight: 600;
+  }
+
+  .skip-nav:focus {
+    top: 0;
+  }
+
+  .scroll-progress {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 3px;
+    width: 100%;
+    transform: scaleX(var(--scroll-progress, 0));
+    transform-origin: left center;
+    background: var(--accent-pine);
+    z-index: 90;
+    pointer-events: none;
+    transition: transform 0.05s linear;
+  }
+
+  /* Default section framing */
+  main > section {
+    max-width: var(--measure);
+    margin-inline: auto;
+    padding: 3.5rem 2rem;
+  }
+
+  @media (min-width: 768px) {
+    main > section {
+      padding: 5.5rem 2rem;
+    }
+  }
+
+  /* Full-bleed color chapters (separated by surface shifts, zero hairlines) */
+  #highlights,
+  #projects,
+  #skills,
+  #recommendations,
+  #teach,
+  #work-with-me,
+  #links,
+  #prep-kit {
+    max-width: 100%;
+    width: 100%;
+    padding-inline: 0;
+  }
+
+  #highlights,
+  #skills,
+  #teach,
+  #links {
+    background: var(--surface-parchment);
+  }
+
+  #recommendations,
+  #work-with-me,
+  #prep-kit {
+    background: var(--surface-stone);
+  }
+
+  #projects.projects {
+    background: var(--surface-pine);
+    color: var(--ink-on-pine);
+    position: relative;
+  }
+
+  .highlights__container,
+  .projects__container,
+  .skills__container,
+  .recommendations__container,
+  .teach__container,
+  .workwith__container,
+  .links__container,
+  .prep-kit__container {
+    max-width: var(--measure);
+    margin-inline: auto;
+    padding-inline: var(--gutter);
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  /* Shared chapter headings: one upright Fraunces voice */
+  .highlights__heading,
+  .journey__heading,
+  .skills__heading,
+  .recommendations__heading,
+  .workwith__heading,
+  .links__heading,
+  .projects__heading,
+  .prep-kit__heading,
+  .teach__heading {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: var(--step-h2);
+    letter-spacing: -0.025em;
+    line-height: 1.05;
+    text-wrap: balance;
+    margin: 0 0 0.75rem;
+    color: var(--ink);
+  }
+
+  @media (max-width: 420px) {
+    main > section {
+      padding-inline: 1.25rem;
+    }
+
+    #highlights,
+    #projects,
+    #skills,
+    #recommendations,
+    #teach,
+    #work-with-me,
+    #links,
+    #prep-kit {
+      padding-inline: 0;
+    }
+
+    .highlights__heading,
+    .journey__heading,
+    .skills__heading,
+    .recommendations__heading,
+    .workwith__heading,
+    .links__heading,
+    .projects__heading,
+    .prep-kit__heading,
+    .teach__heading {
+      overflow-wrap: break-word;
+    }
+  }
+}

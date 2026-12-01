@@ -1,0 +1,144 @@
+@layer motion {
+  @keyframes hero-fade-up {
+    from {
+      opacity: 0;
+      transform: translateY(14px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  /* Every hidden starting state lives strictly inside no-preference */
+  @media (prefers-reduced-motion: no-preference) {
+    .hero__byline,
+    #noor-name,
+    .hero__proof,
+    .hero__roles,
+    .hero__actions,
+    .hero__reassurance,
+    .hero__rail {
+      animation: hero-fade-up 0.55s var(--ease) both;
+    }
+
+    .hero__byline {
+      animation-delay: 0ms;
+    }
+
+    #noor-name {
+      animation-delay: 50ms;
+    }
+
+    .hero__proof {
+      animation-delay: 100ms;
+    }
+
+    .hero__roles {
+      animation-delay: 130ms;
+    }
+
+    .hero__actions {
+      animation-delay: 160ms;
+    }
+
+    .hero__reassurance {
+      animation-delay: 190ms;
+    }
+
+    .hero__rail {
+      animation-delay: 180ms;
+    }
+
+    html.js-loaded [data-animate="fade-up"] {
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity 0.6s var(--ease), transform 0.6s var(--ease);
+    }
+
+    html.js-loaded [data-animate="fade-up"].animate-visible,
+    [data-animate="fade-up"].animate-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+      transition: none !important;
+      animation: none !important;
+    }
+
+    .hero__byline,
+    #noor-name,
+    .hero__proof,
+    .hero__roles,
+    .hero__actions,
+    .hero__reassurance,
+    .hero__rail {
+      animation: none !important;
+      opacity: 1 !important;
+      transform: none !important;
+    }
+
+    html.js-loaded [data-animate],
+    html.js-loaded [data-animate="fade-up"],
+    [data-animate],
+    [data-animate="fade-up"] {
+      opacity: 1 !important;
+      transform: none !important;
+      transition: none !important;
+    }
+
+    .hero__btn--primary,
+    .hero__btn--primary:hover,
+    .hero__btn--secondary,
+    .hero__btn--secondary:hover,
+    .workwith__item,
+    .workwith__item:hover,
+    .workwith__item::before,
+    .workwith__cta,
+    .workwith__cta:hover,
+    .workwith__action,
+    .workwith__action:hover,
+    .workwith__hiring-btn,
+    .workwith__hiring-btn:hover,
+    .links__world,
+    .links__world:hover,
+    .footer__cta,
+    .footer__cta:hover,
+    .footer__cta-arrow,
+    .footer__status-dot,
+    .footer__site-card,
+    .footer__site-card:hover,
+    .footer__site-arrow,
+    .footer__guide-card,
+    .footer__guide-card:hover,
+    .footer__guide-arrow {
+      transform: none !important;
+      animation: none !important;
+      transition: none !important;
+    }
+
+    .journey__entries::after {
+      transform: scaleY(1);
+      background: var(--pine);
+    }
+
+    .journey__node {
+      background: var(--pine);
+      border-color: var(--pine-deep);
+    }
+
+    .journey__entry--featured .journey__node {
+      background: var(--brass-deep);
+      border-color: var(--brass-deep);
+    }
+  }
+}
