@@ -70,20 +70,51 @@ function bindTabGroup({
   return activate;
 }
 
+const SWIPE_MIN_PX = 48;
+
 /**
- * Interactive Evolution Console for The Wizard flagship card.
- * Manages accessible ARIA tabs, panels, progress rail, stepper buttons,
- * nested v5 architecture subtabs, and keyboard navigation.
+ * Calls onSwipe(+1 | -1) for a deliberate horizontal touch swipe; vertical scrolling is untouched.
+ */
+function bindSwipe(el, onSwipe) {
+  if (!el) return;
+  let startX = 0;
+  let startY = 0;
+  let tracking = false;
+
+  el.addEventListener('pointerdown', (event) => {
+    if (event.pointerType !== 'touch') return;
+    tracking = true;
+    startX = event.clientX;
+    startY = event.clientY;
+  });
+
+  el.addEventListener('pointerup', (event) => {
+    if (!tracking) return;
+    tracking = false;
+    const dx = event.clientX - startX;
+    const dy = event.clientY - startY;
+    if (Math.abs(dx) >= SWIPE_MIN_PX && Math.abs(dx) > Math.abs(dy) * 1.5) {
+      onSwipe(dx < 0 ? 1 : -1);
+    }
+  });
+
+  el.addEventListener('pointercancel', () => {
+    tracking = false;
+  });
+}
+
+/**
+ * Interactive evolution console for The Wizard flagship card.
+ * Manages accessible ARIA tabs, panels, the stepped rail, stepper buttons, swipe,
+ * and the v5 deep-dive subtabs.
  */
 export function initWizardConsole(root = document) {
   const consoles = root.querySelectorAll('[data-wizard-console]');
 
   consoles.forEach((consoleEl) => {
-    const tablist = consoleEl.querySelector('.wizard-console__tabs[role="tablist"]') ||
-      consoleEl.querySelector('[role="tablist"]');
+    const tablist = consoleEl.querySelector('[role="tablist"]');
     const tabs = Array.from(consoleEl.querySelectorAll('[data-wizard-tab]'));
     const panels = Array.from(consoleEl.querySelectorAll('[data-wizard-panel]'));
-    const railFill = consoleEl.querySelector('[data-wizard-rail-fill]');
     const counter = consoleEl.querySelector('[data-wizard-counter]');
     const prevBtn = consoleEl.querySelector('[data-wizard-prev]');
     const nextBtn = consoleEl.querySelector('[data-wizard-next]');
@@ -92,17 +123,21 @@ export function initWizardConsole(root = document) {
       0,
       tabs.findIndex((tab) => tab.getAttribute('aria-selected') === 'true')
     );
+    let forcedDirection = null;
 
     const activateEra = bindTabGroup({
       tablist,
       tabs,
       panels,
       onActivate(targetIndex, activeTab) {
+        const direction = forcedDirection || (targetIndex >= activeIndex ? 'forward' : 'back');
+        forcedDirection = null;
+        consoleEl.dataset.direction = direction;
         activeIndex = targetIndex;
 
-        if (railFill) {
-          railFill.style.transform = `scaleX(${(targetIndex + 1) / tabs.length})`;
-        }
+        tabs.forEach((tab, i) => {
+          tab.classList.toggle('is-passed', i < targetIndex);
+        });
 
         if (counter) {
           const period = activeTab.dataset.period || '';
@@ -113,28 +148,24 @@ export function initWizardConsole(root = document) {
       },
     });
 
-    if (activateEra) {
-      if (prevBtn) {
-        prevBtn.addEventListener('click', () => {
-          activateEra(activeIndex - 1);
-        });
-      }
+    if (!activateEra) return;
 
-      if (nextBtn) {
-        nextBtn.addEventListener('click', () => {
-          activateEra(activeIndex + 1);
-        });
-      }
-    }
+    const step = (delta) => {
+      forcedDirection = delta > 0 ? 'forward' : 'back';
+      activateEra(activeIndex + delta);
+    };
 
-    const subtabGroups = consoleEl.querySelectorAll('[data-wizard-subtabs]');
-    subtabGroups.forEach((groupEl) => {
-      bindTabGroup({
-        tablist: groupEl.querySelector('[role="tablist"]'),
-        tabs: Array.from(groupEl.querySelectorAll('[data-wizard-subtab]')),
-        panels: Array.from(groupEl.querySelectorAll('[data-wizard-subpanel]')),
-        stopKeyPropagation: true,
-      });
+    prevBtn?.addEventListener('click', () => step(-1));
+    nextBtn?.addEventListener('click', () => step(1));
+    bindSwipe(consoleEl.querySelector('[data-wizard-swipe]'), step);
+  });
+
+  root.querySelectorAll('[data-wizard-subtabs]').forEach((groupEl) => {
+    bindTabGroup({
+      tablist: groupEl.querySelector('[role="tablist"]'),
+      tabs: Array.from(groupEl.querySelectorAll('[data-wizard-subtab]')),
+      panels: Array.from(groupEl.querySelectorAll('[data-wizard-subpanel]')),
+      stopKeyPropagation: true,
     });
   });
 }
