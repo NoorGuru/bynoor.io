@@ -34,6 +34,8 @@ test('animations not applied when prefers-reduced-motion is set', async ({ brows
     '.hero__btn--primary',
     '.hero__social-link',
     '.ledger__row',
+    '.workwith__item',
+    '.workwith__cta',
     '.links__world',
     '.project-card',
   ];
