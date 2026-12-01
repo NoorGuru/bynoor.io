@@ -93,6 +93,32 @@
     flex-shrink: 0;
   }
 
+  @media (max-width: 640px) {
+    .footer__capsule {
+      display: flex;
+      width: calc(100% + (var(--gutter) * 2));
+      max-width: none;
+      margin-inline: calc(var(--gutter) * -1);
+      padding-inline: 0.75rem;
+      border-radius: 0;
+      box-sizing: border-box;
+    }
+
+    .footer__status {
+      display: flex;
+      width: 100%;
+    }
+
+    .footer__status-text {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .footer__cta {
+      width: 100%;
+    }
+  }
+
   .footer__cta {
     display: inline-flex;
     align-items: center;
