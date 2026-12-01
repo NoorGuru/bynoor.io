@@ -15,7 +15,7 @@ export const engagements = [
     kicker: 'Build',
     title: 'Websites & personal portfolios',
     summary: 'Positioning, copy, visual design, and a fast edge deploy in your own name — built to earn trust in one sitting.',
-    proof: [
+    examples: [
       { label: 'areej.io', href: 'https://areej.io/' },
       { label: 'HireFound', href: 'https://mohnoor94.github.io/hire-found/' },
     ],
@@ -26,7 +26,7 @@ export const engagements = [
     kicker: 'Build',
     title: 'Web apps & AI systems',
     summary: 'Full-stack products, autonomous agents, and MCP or chain-of-tools pipelines with clear human-in-the-loop guardrails.',
-    proof: [
+    examples: [
       { label: 'EG Wizard', href: '#projects' },
       { label: 'Aura', href: 'https://aura.bynoor.io' },
       { label: 'Nebula', href: 'https://nebula.bynoor.io' },
@@ -38,8 +38,8 @@ export const engagements = [
     kicker: 'Advise',
     title: 'Technical & AI advisory',
     summary: 'An honest second opinion on AI strategy, SDK and API platforms, migrations, or what to cut before your team burns quarters.',
-    proof: [
-      { label: 'Proof ledger', href: '#highlights' },
+    examples: [
+      { label: 'Selected impact', href: '#highlights' },
       { label: 'The Journey', href: '#journey' },
     ],
     note: 'Interested in technical or AI architecture advisory.',
@@ -49,7 +49,7 @@ export const engagements = [
     kicker: 'Workshop',
     title: 'Team AI workshops & upskilling',
     summary: "Hands-on agentic and Copilot sessions run directly on your team's real codebase — never a recycled slide deck.",
-    proof: [
+    examples: [
       { label: '1st AI Champion', href: '#highlights' },
       { label: 'Code with Noor', href: '#teach' },
     ],
@@ -60,7 +60,7 @@ export const engagements = [
     kicker: 'Mentor',
     title: 'Career & interview coaching',
     summary: 'Mock loops, system design drills, and resume or portfolio teardowns calibrated to Amazon and Expedia Group hiring bars.',
-    proof: [
+    examples: [
       { label: 'Interview Prep Kit', href: '/technical-interview-preparation-kit/' },
       { label: 'Free courses', href: '#teach' },
     ],
@@ -80,6 +80,14 @@ export const fullTimeRole = {
 };
 
 export const directChannels = [
+  {
+    id: 'email',
+    label: 'Email',
+    handle: EMAIL,
+    href: `mailto:${EMAIL}`,
+    external: false,
+    arrow: '↗',
+  },
   {
     id: 'linkedin',
     label: 'LinkedIn',

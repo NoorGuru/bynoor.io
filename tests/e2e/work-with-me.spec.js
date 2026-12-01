@@ -33,20 +33,17 @@ test('work with me section renders cleanly and passes WCAG AA with color-contras
   }
 });
 
-test('copy email button updates label and triggers toast notification', async ({ page }) => {
+test('email channel opens mailto directly without copy interception', async ({ page }) => {
   await page.setViewportSize({ width: 1200, height: 900 });
   await page.goto('/');
   await page.waitForLoadState('domcontentloaded');
   await page.waitForTimeout(1500);
 
-  const copyBtn = page.locator('#work-with-me .workwith__copy-btn');
-  await copyBtn.scrollIntoViewIfNeeded();
-  await copyBtn.click();
-
-  await expect(copyBtn.locator('.workwith__copy-label')).toHaveText('Copied ✓');
-  const toast = page.locator('#clipboard-toast');
-  await expect(toast).toBeVisible();
-  await expect(toast).toContainText('moh.noor94@gmail.com');
+  const emailLink = page.locator('#work-with-me a.workwith__channel-link[href="mailto:moh.noor94@gmail.com"]');
+  await emailLink.scrollIntoViewIfNeeded();
+  await expect(emailLink).toBeVisible();
+  await expect(emailLink).not.toHaveAttribute('data-copy-email');
+  await expect(page.locator('#work-with-me [data-copy-email]')).toHaveCount(0);
 });
 
 test('all connect ways link navigates smoothly to #links', async ({ page }) => {
