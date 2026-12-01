@@ -303,7 +303,7 @@ describe('Projects Section', () => {
     expect(subtabs[0].getAttribute('aria-selected')).toBe('true');
     expect(subpanels[0].hasAttribute('hidden')).toBe(false);
 
-    expect(deepDive.querySelectorAll('.wizard-tools__strip > i').length).toBe(17);
+    expect(deepDive.querySelectorAll('.wizard-tools__group').length).toBe(4);
 
     const v5Text = deepDive.textContent;
     ['check', 'upgrade', 'update-dependencies', 'migrate-imports'].forEach((skill) => {
@@ -315,18 +315,24 @@ describe('Projects Section', () => {
     ['OK', 'PARTIAL', 'BLOCKED', 'DEGRADED'].forEach((status) => {
       expect(v5Text).toContain(status);
     });
-    expect(v5Text).toContain('~360');
-    expect(v5Text).toContain('48');
+    expect(v5Text).toContain('Unattended mode');
+    expect(v5Panel.textContent).toContain('human-in-the-loop');
 
     const nextPanel = wizard.querySelector('#wizard-panel-beyond');
     expect(nextPanel).not.toBeNull();
     const nextText = nextPanel.textContent;
     expect(nextText).toContain('Beyond upgrades');
     expect(wizard.textContent).not.toMatch(/in progress|planned/i);
-    expect(nextText).toContain('Project Leyden');
-    expect(nextText).toContain('cost optimization');
-    expect(nextText).toContain('service catalog');
-    expect(nextText).toContain('GraphQL gateway');
+    expect(nextText).toContain('ahead-of-time caching');
+    expect(nextText).toContain('Advise & scaffold');
+    expect(nextText).not.toMatch(/GraphQL gateway|Project Leyden|service catalog/);
+
+    const v4Text = wizard.querySelector('#wizard-panel-v4').textContent;
+    ['Claude', 'Codex', 'Cursor', 'GitHub Copilot', 'Internal knowledge search'].forEach((name) => {
+      expect(v4Text).toContain(name);
+    });
+    expect(v4Text).not.toMatch(/glean/i);
+    expect(wizard.querySelector('#wizard-panel-v1-v2').textContent).not.toMatch(/cach/i);
 
     const cardText = wizard.textContent;
     expect(cardText).not.toMatch(/eg\s*wizard/i);
@@ -339,7 +345,8 @@ describe('Projects Section', () => {
     const statsText = wizard.querySelector('.projects__featured-stats').textContent;
     expect(statsText).toContain('Weeks → Hours');
     expect(statsText).toContain('5 Versions · 16 Mo');
-    expect(statsText).toContain('~360 Tests · 48 Evals');
+    expect(statsText).toContain('Zero Guessing');
+    expect(wizard.textContent).not.toMatch(/~360|48 (live )?evals|17 (read-only|MCP|bundled)|single-host/i);
   });
 
   it('has featured case study cards in narrative order (The Wizard, Aura, Nebula)', () => {

@@ -54,7 +54,7 @@ Noor is actively open to senior software engineering and AI roles. Target positi
 
 ## Key Achievements
 
-- Created The Wizard: AI migration toolkit for Java (Dropwizard & Spring Boot) across 5 major versions and ~2,000 commits in 16 months, evolving from a chat box to a single-host plugin with four skills, a bundled MCP server, and deterministic build validation
+- Created The Wizard: AI migration toolkit for Java (Dropwizard & Spring Boot) across 5 major versions and ~2,000 commits in 16 months, evolving from a chat box to a unified team plugin with agent skills, a built-in MCP server, and deterministic build validation
 - Prevented $2.87M in gross booking losses with 15-minute production hotfix
 - SDK platform serving 500M+ requests with zero downtime
 - Named Expedia Group's first GitHub Copilot Champion (2024) and AI Champion (2026)
