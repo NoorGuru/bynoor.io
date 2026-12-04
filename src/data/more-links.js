@@ -35,6 +35,14 @@ export const moreSites = [
     external: true,
     icon: 'cosmos',
   },
+  {
+    name: 'Resheh',
+    badge: 'Archive',
+    desc: 'Arabic literary community archive, 2012–2018',
+    href: 'https://resheh.com',
+    external: true,
+    icon: 'feather',
+  },
 ];
 
 export const moreGuides = [
