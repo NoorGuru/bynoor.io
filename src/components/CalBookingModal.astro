@@ -1,0 +1,238 @@
+---
+import { CAL_BASE, EMAIL } from "../data/work-with-me.js";
+---
+
+<dialog
+  class="cal-modal"
+  id="cal-booking-modal"
+  aria-labelledby="cal-modal-title"
+  aria-describedby="cal-modal-subtitle"
+  data-cal-state="idle"
+>
+  <div class="cal-modal__shell">
+    <div class="cal-modal__handle" aria-hidden="true"></div>
+
+    <aside class="cal-modal__rail">
+      <div class="cal-modal__eyebrow">
+        <span class="cal-modal__status-dot" aria-hidden="true"></span>
+        <span>Direct · bynoor.io</span>
+        <span class="cal-modal__status-pill" data-cal-status-pill>Live</span>
+      </div>
+
+      <div class="cal-modal__host">
+        <img
+          src="/profile-pic.png"
+          alt=""
+          aria-hidden="true"
+          width="48"
+          height="48"
+          loading="lazy"
+          decoding="async"
+          class="cal-modal__avatar"
+        />
+        <div class="cal-modal__host-text">
+          <h2 id="cal-modal-title" class="cal-modal__title">Book a conversation</h2>
+          <p id="cal-modal-subtitle" class="cal-modal__subtitle">Mohammad Noor Abu Khlaif</p>
+        </div>
+      </div>
+
+      <div class="cal-modal__clock">
+        <span class="cal-modal__clock-label">Noor's local time</span>
+        <div class="cal-modal__clock-value">
+          <span class="cal-modal__clock-time" data-cal-amman-time>Amman · GMT+3</span>
+          <span class="cal-modal__clock-period" data-cal-amman-period></span>
+        </div>
+      </div>
+
+      <dl class="cal-modal__meta">
+        <div class="cal-modal__meta-row">
+          <dt>Format</dt>
+          <dd>Video call, direct with Noor</dd>
+        </div>
+        <div class="cal-modal__meta-row">
+          <dt>Prep</dt>
+          <dd>No slides or deck needed</dd>
+        </div>
+        <div class="cal-modal__meta-row">
+          <dt>Topics</dt>
+          <dd>AI systems, advisory, roles, talks</dd>
+        </div>
+      </dl>
+
+      <div class="cal-modal__sdk-card" data-cal-sdk-card>
+        <span class="cal-modal__sdk-title" data-cal-sdk-title>Powered by Cal.com</span>
+        <span class="cal-modal__sdk-note" data-cal-sdk-note>Choose a time in your timezone</span>
+      </div>
+
+      <div class="cal-modal__rail-footer">
+        <span class="cal-modal__rail-footer-label">Prefer email?</span>
+        <button
+          type="button"
+          class="cal-modal__copy-email"
+          data-cal-copy-email={EMAIL}
+          aria-label={`Copy ${EMAIL} to clipboard`}
+        >
+          <span class="cal-modal__copy-address">{EMAIL}</span>
+          <span class="cal-modal__copy-hint" data-cal-copy-hint>Copy</span>
+        </button>
+      </div>
+    </aside>
+
+    <header class="cal-modal__topbar">
+      <div class="cal-modal__url-pill">
+        <svg
+          class="cal-modal__url-icon"
+          width="15"
+          height="15"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <rect x="3" y="4" width="18" height="18" rx="2" />
+          <path d="M16 2v4M8 2v4M3 10h18" />
+        </svg>
+        <span class="cal-modal__url-text" data-cal-url-label>cal.com/mohammad-noor</span>
+      </div>
+
+      <div class="cal-modal__actions">
+        <a
+          href={CAL_BASE}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="cal-modal__external"
+          data-cal-external
+          aria-label="Open booking page on Cal.com in a new tab"
+        >
+          <span>Open in new tab</span>
+          <svg
+            width="14"
+            height="14"
+            viewBox="0 0 16 16"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.75"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M4.5 11.5L11.5 4.5" />
+            <path d="M5.5 4.5H11.5V10.5" />
+          </svg>
+        </a>
+
+        <button
+          type="button"
+          class="cal-modal__close"
+          data-cal-close
+          aria-label="Close booking dialog"
+        >
+          <svg
+            width="18"
+            height="18"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M18 6 6 18" />
+            <path d="m6 6 12 12" />
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <div class="cal-modal__stage">
+      <p class="sr-only" role="status" aria-live="polite" data-cal-live></p>
+
+      <div class="cal-modal__skeleton" data-cal-skeleton aria-hidden="true">
+        <div class="cal-modal__skeleton-head">
+          <span class="cal-modal__skel-bar cal-modal__skel-bar--title"></span>
+          <span class="cal-modal__skel-bar cal-modal__skel-bar--sub"></span>
+        </div>
+        <div class="cal-modal__skeleton-body">
+          <div class="cal-modal__skeleton-grid">
+            <span class="cal-modal__skel-tile"></span>
+            <span class="cal-modal__skel-tile"></span>
+            <span class="cal-modal__skel-tile"></span>
+            <span class="cal-modal__skel-tile"></span>
+            <span class="cal-modal__skel-tile"></span>
+            <span class="cal-modal__skel-tile"></span>
+            <span class="cal-modal__skel-tile"></span>
+            <span class="cal-modal__skel-tile"></span>
+            <span class="cal-modal__skel-tile"></span>
+            <span class="cal-modal__skel-tile"></span>
+            <span class="cal-modal__skel-tile"></span>
+            <span class="cal-modal__skel-tile"></span>
+            <span class="cal-modal__skel-tile"></span>
+            <span class="cal-modal__skel-tile"></span>
+            <span class="cal-modal__skel-tile"></span>
+            <span class="cal-modal__skel-tile"></span>
+            <span class="cal-modal__skel-tile"></span>
+            <span class="cal-modal__skel-tile"></span>
+            <span class="cal-modal__skel-tile"></span>
+            <span class="cal-modal__skel-tile"></span>
+            <span class="cal-modal__skel-tile"></span>
+          </div>
+          <div class="cal-modal__skeleton-slots">
+            <span class="cal-modal__skel-slot"></span>
+            <span class="cal-modal__skel-slot"></span>
+            <span class="cal-modal__skel-slot"></span>
+            <span class="cal-modal__skel-slot"></span>
+            <span class="cal-modal__skel-slot"></span>
+          </div>
+        </div>
+        <p class="cal-modal__skeleton-note">Loading live availability from Cal.com...</p>
+        <div class="cal-modal__slow-hint" data-cal-slow-hint hidden>
+          <span>Taking longer than usual?</span>
+          <a
+            href={CAL_BASE}
+            target="_blank"
+            rel="noopener noreferrer"
+            data-cal-external
+            class="cal-modal__slow-link"
+          >
+            Open in new tab ↗
+          </a>
+        </div>
+      </div>
+
+      <div class="cal-modal__embed-scroll">
+        <div id="cal-modal-embed" class="cal-modal__embed" data-cal-embed></div>
+      </div>
+
+      <div class="cal-modal__fallback" data-cal-fallback hidden>
+        <div class="cal-modal__fallback-card">
+          <span class="cal-modal__fallback-eyebrow">Direct scheduling</span>
+          <h3 class="cal-modal__fallback-title">Open Noor's schedule directly</h3>
+          <p class="cal-modal__fallback-desc">
+            The inline calendar could not load in this browser context. Open Cal.com directly in a new tab or write by email.
+          </p>
+          <div class="cal-modal__fallback-actions">
+            <a
+              href={CAL_BASE}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="cal-modal__fallback-primary"
+              data-cal-external
+            >
+              Open cal.com/mohammad-noor ↗
+            </a>
+            <button type="button" class="cal-modal__fallback-retry" data-cal-retry>
+              Try inline again
+            </button>
+          </div>
+          <a href={`mailto:${EMAIL}`} class="cal-modal__fallback-email">
+            Email {EMAIL}
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</dialog>

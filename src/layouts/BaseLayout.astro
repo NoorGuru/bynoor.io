@@ -2,6 +2,7 @@
 import SiteHeader from "../components/SiteHeader.astro";
 import MobileMenu from "../components/MobileMenu.astro";
 import SiteFooter from "../components/SiteFooter.astro";
+import CalBookingModal from "../components/CalBookingModal.astro";
 import "../styles/home.css";
 
 const { prefix = "", active = null, logoHref = "#hero" } = Astro.props;
@@ -36,6 +37,7 @@ const { prefix = "", active = null, logoHref = "#hero" } = Astro.props;
     <slot />
     <slot name="post" />
     <SiteFooter active={active} logoHref={logoHref} />
+    <CalBookingModal />
     <script>
       import "../scripts/main.js";
     </script>
