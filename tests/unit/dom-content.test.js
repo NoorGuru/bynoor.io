@@ -490,6 +490,13 @@ describe('Footer', () => {
     const footer = document.querySelector('footer.footer');
     expect(footer).not.toBeNull();
     expect(footer.textContent).toContain('noor');
+    expect(footer.querySelector('.footer__arc')).toBeNull();
+    expect(footer.textContent).not.toContain('14 years');
+    expect(footer.textContent).not.toContain('13 years');
+    expect(footer.querySelector('.footer__copy')?.textContent).not.toContain('2012');
+    expect(footer.querySelector('.footer__philosophy')).not.toBeNull();
+    expect(footer.querySelector('.footer__capsule')).not.toBeNull();
+    expect(footer.querySelector('.footer__socials')).not.toBeNull();
     // The year is filled by JS at runtime; check the span exists
     const yearSpan = footer.querySelector('#year');
     expect(yearSpan).not.toBeNull();
