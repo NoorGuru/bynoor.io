@@ -818,19 +818,24 @@ describe('Work With Me Section', () => {
     expect(linksIdx).toBe(workIdx + 1);
   });
 
-  it('renders 5 engagement rows with pre-filled Cal and email actions plus example links', () => {
+  it('renders 5 unboxed engagement rows without per-card CTAs or kickers, and includes speaking + Present', () => {
     const items = document.querySelectorAll('#work-with-me .workwith__item');
     expect(items.length).toBe(5);
+    expect(document.querySelectorAll('#work-with-me .workwith__action').length).toBe(0);
+    expect(document.querySelectorAll('#work-with-me .workwith__kicker').length).toBe(0);
 
     items.forEach((item) => {
-      const calLink = item.querySelector('a.workwith__action--book[href^="https://cal.com/mohammad-noor?notes="]');
-      const mailLink = item.querySelector('a.workwith__action--email[href^="mailto:moh.noor94@gmail.com?subject="]');
+      const title = item.querySelector('.workwith__item-title');
+      const desc = item.querySelector('.workwith__item-desc');
       const exampleLinks = item.querySelectorAll('.workwith__examples a');
 
-      expect(calLink).not.toBeNull();
-      expect(mailLink).not.toBeNull();
+      expect(title).not.toBeNull();
+      expect(desc).not.toBeNull();
       expect(exampleLinks.length).toBeGreaterThan(0);
     });
+
+    const presentLink = document.querySelector('#work-with-me a[href="https://present.bynoor.io"]');
+    expect(presentLink).not.toBeNull();
   });
 
   it('renders sticky connect card with Cal, direct mailto Email, LinkedIn, Instagram, and #links anchor (no copy button or Arabic)', () => {
@@ -844,12 +849,12 @@ describe('Work With Me Section', () => {
     expect(section.querySelector('a.workwith__channel-link[href="#links"]')).not.toBeNull();
   });
 
-  it('renders full-time roles fast-lane with Cal, resume PDF, and email links', () => {
+  it('renders full-time roles card with resume PDF link and no duplicate Cal or mailto links', () => {
     const hiring = document.querySelector('#work-with-me .workwith__hiring');
     expect(hiring).not.toBeNull();
-    expect(hiring.querySelector('a[href^="https://cal.com/mohammad-noor?notes="]')).not.toBeNull();
     expect(hiring.querySelector('a[href="/mohammad-noor-abu-khlaif-software-engineer-resume.pdf"]')).not.toBeNull();
-    expect(hiring.querySelector('a[href^="mailto:moh.noor94@gmail.com"]')).not.toBeNull();
+    expect(hiring.querySelector('a[href^="https://cal.com"]')).toBeNull();
+    expect(hiring.querySelector('a[href^="mailto:"]')).toBeNull();
   });
 
   it('opens all external https links in a new tab with rel="noopener"', () => {
@@ -859,6 +864,38 @@ describe('Work With Me Section', () => {
       expect(link.getAttribute('target')).toBe('_blank');
       expect(link.getAttribute('rel')).toContain('noopener');
     });
+  });
+});
+
+describe('Standalone Connect Page & Shortlinks', () => {
+  it('builds /connect/ with single h1, canonical URL, back link, prefixed anchors, and 5 offerings', () => {
+    const connectHtml = readFileSync(resolve(__dirname, '../../dist/connect/index.html'), 'utf-8');
+    const connectDoc = new JSDOM(connectHtml).window.document;
+
+    const h1s = connectDoc.querySelectorAll('h1');
+    expect(h1s.length).toBe(1);
+    expect(h1s[0].textContent.trim()).toBe('Work with me');
+
+    const canonical = connectDoc.querySelector('link[rel="canonical"]');
+    expect(canonical?.getAttribute('href')).toBe('https://bynoor.io/connect/');
+
+    expect(connectDoc.querySelector('#work-with-me.workwith--standalone')).not.toBeNull();
+    expect(connectDoc.querySelector('a.workwith__back[href="/"]')).not.toBeNull();
+    expect(connectDoc.querySelector('a.workwith__channel-link[href="/#links"]')).not.toBeNull();
+    expect(connectDoc.querySelectorAll('#work-with-me .workwith__item').length).toBe(5);
+    expect(connectDoc.querySelectorAll('#work-with-me .workwith__action').length).toBe(0);
+  });
+
+  it('copies _redirects shortlinks into dist/', () => {
+    const redirects = readFileSync(resolve(__dirname, '../../dist/_redirects'), 'utf-8');
+    expect(redirects).toContain('/work');
+    expect(redirects).toContain('/connect');
+    expect(redirects).toContain('/cal');
+    expect(redirects).toContain('https://cal.com/mohammad-noor');
+    expect(redirects).toContain('/meet');
+    expect(redirects).toContain('/cv');
+    expect(redirects).toContain('/resume');
+    expect(redirects).toContain('/mohammad-noor-abu-khlaif-software-engineer-resume.pdf');
   });
 });
 

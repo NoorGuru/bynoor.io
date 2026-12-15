@@ -17,6 +17,12 @@
     </image:image>
   </url>
   <url>
+    <loc>https://bynoor.io/connect/</loc>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
     <loc>https://bynoor.io/technical-interview-preparation-kit/</loc>
     <lastmod>2026-10-04</lastmod>
     <changefreq>monthly</changefreq>
