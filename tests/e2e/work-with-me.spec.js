@@ -39,7 +39,7 @@ test('email channel opens mailto directly without copy interception', async ({ p
   await page.waitForLoadState('domcontentloaded');
   await page.waitForTimeout(1500);
 
-  const emailLink = page.locator('#work-with-me a.workwith__channel-link[href="mailto:moh.noor94@gmail.com"]');
+  const emailLink = page.locator('#work-with-me a.workwith__channel-link[href="mailto:hi@bynoor.io"]');
   await emailLink.scrollIntoViewIfNeeded();
   await expect(emailLink).toBeVisible();
   await expect(emailLink).not.toHaveAttribute('data-copy-email');

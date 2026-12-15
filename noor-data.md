@@ -6,7 +6,7 @@
 - **Company:** Expedia Group (ex-Amazon)
 - **Location:** Amman, Jordan
 - **Phone:** 00962786201850
-- **Email:** moh.noor94@gmail.com
+- **Email:** hi@bynoor.io
 - **Website:** https://bynoor.io
 - **Tagline:** Building & Leading AI-Powered Developer Platforms | AI Agent Engineer | SDE III at Expedia Group (ex-Amazon) | Tech & AI Advocate
 
@@ -170,7 +170,7 @@ Always open to conversations about AI in developer tooling, platform engineering
 - Instagram: https://www.instagram.com/bynoor.io
 - Twitter/X: https://x.com/mohnoor94
 - StackOverflow: https://stackoverflow.com/users/2847543/mohammad-noor
-- Email: mailto:moh.noor94@gmail.com
+- Email: mailto:hi@bynoor.io
 - Website: https://bynoor.io
 - Personal Projects: https://areej.io/, https://mohnoor94.github.io/hire-found/, https://aura.bynoor.io, https://nebula.bynoor.io
 

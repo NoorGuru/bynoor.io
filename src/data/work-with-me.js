@@ -1,5 +1,5 @@
 export const CAL_BASE = 'https://cal.com/mohammad-noor';
-export const EMAIL = 'moh.noor94@gmail.com';
+export const EMAIL = 'hi@bynoor.io';
 export const RESUME_HREF = '/mohammad-noor-abu-khlaif-software-engineer-resume.pdf';
 
 export const engagements = [
