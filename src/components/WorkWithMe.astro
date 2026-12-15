@@ -1,26 +1,42 @@
 ---
 import {
   CAL_BASE,
-  buildTopicLinks,
   engagements,
   fullTimeRole,
   directChannels,
 } from "../data/work-with-me.js";
 
+const { standalone = false, prefix = "" } = Astro.props;
+
 function isExternal(href) {
   return href.startsWith("http") || href.endsWith(".pdf");
 }
+
+function resolveHref(href) {
+  return href.startsWith("#") ? `${prefix}${href}` : href;
+}
 ---
 
-<section id="work-with-me" class="workwith" aria-labelledby="workwith-heading" data-section-accent="primary">
+<section
+  id="work-with-me"
+  class={`workwith${standalone ? " workwith--standalone" : ""}`}
+  aria-labelledby="workwith-heading"
+  data-section-accent="primary"
+>
   <div class="workwith__container">
+    {standalone && (
+      <a href="/" class="workwith__back">← Back to bynoor.io</a>
+    )}
     <div class="workwith__grid">
-      <div class="workwith__aside" data-animate="fade-up">
-        <h2 id="workwith-heading" class="workwith__heading">Work with me</h2>
-        <p class="workwith__lede">Direct, hands-on engineering and advisory with no agency layers. Pick a topic to start a thread, or reach out directly.</p>
-        <p class="workwith__meta">Amman (GMT+3) · Remote worldwide</p>
+      <div class="workwith__aside" {...(!standalone ? { "data-animate": "fade-up" } : {})}>
+        {standalone ? (
+          <h1 id="workwith-heading" class="workwith__heading">Work with me</h1>
+        ) : (
+          <h2 id="workwith-heading" class="workwith__heading">Work with me</h2>
+        )}
+        <p class="workwith__lede">Hands-on engineering, advisory, workshops, and talks, direct with Noor from Amman (GMT+3) or remote.</p>
 
-        <div class="workwith__connect" data-animate="fade-up">
+        <div class="workwith__connect" {...(!standalone ? { "data-animate": "fade-up" } : {})}>
           <a
             href={CAL_BASE}
             target="_blank"
@@ -34,13 +50,13 @@ function isExternal(href) {
             <span>Book a 30-min call</span>
             <span class="workwith__cta-arrow" aria-hidden="true">↗</span>
           </a>
-          <p class="workwith__cta-note">Free intro call · Direct with Noor</p>
+          <p class="workwith__cta-note">Free intro call, no prep needed</p>
 
           <ul class="workwith__channels" aria-label="Direct contact channels">
             {directChannels.map((ch) => (
               <li class="workwith__channel-row">
                 <a
-                  href={ch.href}
+                  href={resolveHref(ch.href)}
                   class="workwith__channel-link"
                   {...(ch.external ? { target: "_blank", rel: "noopener" } : {})}
                 >
@@ -85,82 +101,53 @@ function isExternal(href) {
       </div>
 
       <div class="workwith__menu">
-        <ol class="workwith__list">
-          {engagements.map((item) => {
-            const links = buildTopicLinks(item.title, item.note);
-            return (
-              <li class="workwith__item" data-animate="fade-up">
-                <div class="workwith__item-body">
-                  <div class="workwith__item-head">
-                    <h3 class="workwith__item-title">{item.title}</h3>
-                    <span class="workwith__kicker">{item.kicker}</span>
-                  </div>
-                  <p class="workwith__item-desc">{item.summary}</p>
-                  <div class="workwith__item-foot">
-                    <p class="workwith__examples">
-                      <span class="workwith__examples-label">In practice</span>{" "}
-                      {item.examples.map((ex, idx) => (
-                        <>
-                          {idx > 0 && <span class="workwith__examples-sep" aria-hidden="true"> · </span>}
-                          <a
-                            href={ex.href}
-                            class="workwith__example-link"
-                            {...(isExternal(ex.href) ? { target: "_blank", rel: "noopener" } : {})}
-                          >{ex.label}</a>
-                        </>
-                      ))}
-                    </p>
-                    <div class="workwith__item-actions">
-                      <a
-                        href={links.cal}
-                        target="_blank"
-                        rel="noopener"
-                        class="workwith__action workwith__action--book"
-                        aria-label={`Book a call about ${item.title}`}
-                      >
-                        <span>Book</span>
-                        <span class="workwith__action-arrow" aria-hidden="true">↗</span>
-                      </a>
-                      <a
-                        href={links.mailto}
-                        class="workwith__action workwith__action--email"
-                        aria-label={`Email Noor about ${item.title}`}
-                      >Email</a>
-                    </div>
-                  </div>
-                </div>
-              </li>
-            );
-          })}
-        </ol>
+        <ul class="workwith__list" {...(!standalone ? { "data-animate": "fade-up" } : {})}>
+          {engagements.map((item) => (
+            <li class="workwith__item">
+              {standalone ? (
+                <h2 class="workwith__item-title">{item.title}</h2>
+              ) : (
+                <h3 class="workwith__item-title">{item.title}</h3>
+              )}
+              <p class="workwith__item-desc">{item.summary}</p>
+              <p class="workwith__examples">
+                <span class="workwith__examples-label">See</span>{" "}
+                {item.examples.map((ex, idx) => (
+                  <>
+                    {idx > 0 && <span class="workwith__examples-sep" aria-hidden="true">, </span>}
+                    <a
+                      href={resolveHref(ex.href)}
+                      class="workwith__example-link"
+                      {...(isExternal(ex.href) ? { target: "_blank", rel: "noopener" } : {})}
+                    >{ex.label}</a>
+                  </>
+                ))}
+              </p>
+            </li>
+          ))}
+        </ul>
 
-        <article class="workwith__hiring" data-animate="fade-up" aria-labelledby="workwith-hiring-heading">
-          <h3 id="workwith-hiring-heading" class="workwith__hiring-title">{fullTimeRole.title}</h3>
-          <span class="workwith__hiring-note">{fullTimeRole.label}</span>
+        <article
+          class="workwith__hiring"
+          {...(!standalone ? { "data-animate": "fade-up" } : {})}
+          aria-labelledby="workwith-hiring-heading"
+        >
+          {standalone ? (
+            <h2 id="workwith-hiring-heading" class="workwith__hiring-title">{fullTimeRole.title}</h2>
+          ) : (
+            <h3 id="workwith-hiring-heading" class="workwith__hiring-title">{fullTimeRole.title}</h3>
+          )}
           <p class="workwith__hiring-desc">{fullTimeRole.summary}</p>
           <div class="workwith__hiring-actions">
-            <a
-              href={fullTimeRole.links.cal}
-              target="_blank"
-              rel="noopener"
-              class="workwith__hiring-btn workwith__hiring-btn--primary"
-            >
-              <span>Book role chat</span>
-              <span class="workwith__hiring-arrow" aria-hidden="true">↗</span>
-            </a>
             <a
               href={fullTimeRole.resumeHref}
               target="_blank"
               rel="noopener"
-              class="workwith__hiring-btn workwith__hiring-btn--secondary"
+              class="workwith__hiring-btn workwith__hiring-btn--primary"
             >
               <span>View Resume</span>
               <span class="workwith__hiring-arrow" aria-hidden="true">↗</span>
             </a>
-            <a
-              href={fullTimeRole.links.mailto}
-              class="workwith__hiring-link"
-            >Email</a>
           </div>
         </article>
       </div>

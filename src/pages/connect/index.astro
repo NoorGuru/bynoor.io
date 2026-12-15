@@ -1,0 +1,52 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import WorkWithMe from "../../components/WorkWithMe.astro";
+---
+<BaseLayout prefix="/" active="connect" logoHref="/">
+  <Fragment slot="head">
+    <title>Connect with Mohammad Noor | bynoor.io</title>
+    <meta name="description" content="Book a 30-min call, invite Noor to speak or run a team AI workshop, or reach out directly via email, LinkedIn, or Instagram." />
+    <meta name="author" content="Mohammad Noor Abu Khlaif" />
+    <meta name="robots" content="index, follow" />
+
+    <link rel="canonical" href="https://bynoor.io/connect/" />
+    <link rel="alternate" type="text/markdown" href="https://bynoor.io/llms.txt" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Mohammad Noor Abu Khlaif" />
+    <meta property="og:title" content="Connect with Mohammad Noor | bynoor.io" />
+    <meta property="og:description" content="Book a 30-min call, invite Noor to speak or run a team AI workshop, or reach out directly via email, LinkedIn, or Instagram." />
+    <meta property="og:image" content="https://bynoor.io/og-image.png" />
+    <meta property="og:url" content="https://bynoor.io/connect/" />
+    <meta property="og:locale" content="en_US" />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Connect with Mohammad Noor | bynoor.io" />
+    <meta name="twitter:description" content="Book a 30-min call, invite Noor to speak or run a team AI workshop, or reach out directly via email, LinkedIn, or Instagram." />
+    <meta name="twitter:image" content="https://bynoor.io/og-image.png" />
+
+    <!-- JSON-LD ContactPage Schema -->
+    <script type="application/ld+json" is:inline>
+    {
+      "@context": "https://schema.org",
+      "@type": "ContactPage",
+      "name": "Connect with Mohammad Noor",
+      "description": "Book a 30-min call, invite Noor to speak or run a team AI workshop, or reach out directly via email, LinkedIn, or Instagram.",
+      "url": "https://bynoor.io/connect/",
+      "mainEntity": {
+        "@id": "https://bynoor.io/#person"
+      }
+    }
+    </script>
+  </Fragment>
+
+  <Fragment slot="pre">
+    <a href="#main-content" class="skip-nav">Skip to main content</a>
+  </Fragment>
+
+  <main id="main-content">
+    <WorkWithMe standalone={true} prefix="/" />
+  </main>
+</BaseLayout>
