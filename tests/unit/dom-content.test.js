@@ -93,9 +93,21 @@ describe('Highlights Section', () => {
     });
 
     const figures = Array.from(rows).map((r) => r.querySelector('.ledger__figure').textContent);
-    ['weeks → hours', '1st', '13 years', '100s', 'MIT'].forEach((figure) => {
+    ['weeks → hours', '1st', '14 years', '100s', 'MIT'].forEach((figure) => {
       expect(figures).toContain(figure);
     });
+
+    const featuredFigures = Array.from(
+      document.querySelectorAll('#highlights .ledger__row--featured .ledger__figure')
+    ).map((el) => el.textContent);
+    expect(featuredFigures).toEqual(['weeks → hours', '1st', '14 years', '100s']);
+
+    const secondaryFigures = Array.from(
+      document.querySelectorAll('#highlights .ledger__secondary-list .ledger__figure')
+    ).map((el) => el.textContent);
+    expect(secondaryFigures.length).toBe(7);
+    expect(secondaryFigures).toContain('15 min');
+    expect(secondaryFigures).toContain('0');
   });
 });
 
