@@ -60,9 +60,9 @@ describe('Hero Section', () => {
   });
 
   it('has inline email copy reassurance in hero', () => {
-    const copyBtn = document.querySelector('#hero button[data-copy-email="moh.noor94@gmail.com"]');
+    const copyBtn = document.querySelector('#hero button[data-copy-email="hi@bynoor.io"]');
     expect(copyBtn).not.toBeNull();
-    expect(copyBtn.textContent).toContain('moh.noor94@gmail.com');
+    expect(copyBtn.textContent).toContain('hi@bynoor.io');
   });
 
   it('renders the hairline editorial proof rail', () => {
@@ -150,7 +150,7 @@ describe('Links Section', () => {
   ];
 
   const expectedAnchorLinkHrefs = [
-    'mailto:moh.noor94@gmail.com',
+    'mailto:hi@bynoor.io',
   ];
 
   it('has all world cards and anchor links with correct hrefs', () => {
@@ -841,7 +841,7 @@ describe('Work With Me Section', () => {
   it('renders sticky connect card with Cal, direct mailto Email, LinkedIn, Instagram, and #links anchor (no copy button or Arabic)', () => {
     const section = document.querySelector('#work-with-me');
     expect(section.querySelector('a.workwith__cta[href="https://cal.com/mohammad-noor"]')).not.toBeNull();
-    expect(section.querySelector('a.workwith__channel-link[href="mailto:moh.noor94@gmail.com"]')).not.toBeNull();
+    expect(section.querySelector('a.workwith__channel-link[href="mailto:hi@bynoor.io"]')).not.toBeNull();
     expect(section.querySelector('[data-copy-email]')).toBeNull();
     expect(section.querySelector('[lang="ar"]')).toBeNull();
     expect(section.querySelector('a.workwith__channel-link[href="https://www.linkedin.com/in/mohnoor94"]')).not.toBeNull();
