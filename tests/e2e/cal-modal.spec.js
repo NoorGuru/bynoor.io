@@ -16,7 +16,18 @@ const STUB_EMBED_JS = `
           ? document.querySelector(args[1].elementOrSelector)
           : args[1].elementOrSelector;
         if (el) {
-          el.innerHTML = '<div data-stub-cal-booker style="min-height:420px;padding:16px;background:#fbfbfa;color:#2a2621;border-radius:12px;"><h3>30 Min Intro Call</h3><p>Cal.com stub inline booker (' + args[1].calLink + ')</p></div>';
+          el.innerHTML = '<div data-stub-cal-booker style="min-height:420px;padding:16px;background:#fbfbfa;color:#2a2621;border-radius:12px;"><h3>Mohammad Noor</h3><button type="button" data-stub-select-event style="min-height:44px;min-width:44px;padding:10px 16px;background:#ffffff;color:#1a1714;border:1px solid #d0cbc2;border-radius:10px;cursor:pointer;font-weight:600;">30 min meeting</button><p>Cal.com stub inline booker (' + args[1].calLink + ')</p></div>';
+          var selectBtn = el.querySelector('[data-stub-select-event]');
+          if (selectBtn) {
+            selectBtn.addEventListener('click', function() {
+              (state.listeners.eventTypeSelected || []).forEach(function(cb) {
+                cb({ detail: { type: 'eventTypeSelected', namespace: state.ns, data: { eventType: { title: '30 min meeting', slug: '30min' } } } });
+              });
+              (state.listeners.navigatedToBooker || []).forEach(function(cb) {
+                cb({ detail: { type: 'navigatedToBooker', namespace: state.ns, data: {} } });
+              });
+            });
+          }
         }
         setTimeout(function() {
           var cbs = state.listeners.linkReady || [];
@@ -231,6 +242,48 @@ test('Cal.com booking modal passes WCAG 2.1 AA with color-contrast and 44px tap 
       violations,
       `Axe violations in #cal-booking-modal at ${vp.width}px: ${JSON.stringify(violations, null, 2)}`
     ).toHaveLength(0);
+
+    // Drill into an event type and verify contextual Back button + mobile/desktop checks
+    const backBtn = modal.locator('[data-cal-back]');
+    await expect(backBtn).toBeHidden();
+    await modal.locator('[data-stub-select-event]').click();
+    await expect(modal).toHaveAttribute('data-cal-view', 'event');
+    await expect(backBtn).toBeVisible();
+    await expect(modal.locator('.cal-modal__external')).toHaveAttribute(
+      'href',
+      'https://cal.com/mohammad-noor/30min'
+    );
+
+    if (vp.width <= 375) {
+      const eventOverflow = await page.evaluate(() => {
+        const shell = document.querySelector('#cal-booking-modal .cal-modal__shell');
+        return {
+          doc: document.documentElement.scrollWidth > document.documentElement.clientWidth,
+          shell: shell ? shell.scrollWidth > shell.clientWidth : false,
+        };
+      });
+      expect(eventOverflow).toEqual({ doc: false, shell: false });
+
+      const backBox = await backBtn.boundingBox();
+      expect(backBox.width).toBeGreaterThanOrEqual(44);
+      expect(backBox.height).toBeGreaterThanOrEqual(44);
+    }
+
+    const eventAxe = await new AxeBuilder({ page })
+      .include('#cal-booking-modal')
+      .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'])
+      .analyze();
+    expect(eventAxe.violations).toHaveLength(0);
+
+    await backBtn.click();
+    await expect(modal).toHaveAttribute('data-cal-view', 'profile');
+    await expect(backBtn).toBeHidden();
+    await expect(modal).toHaveAttribute('data-cal-state', 'ready');
+    await expect(modal.locator('[data-cal-url-label]')).toHaveText('cal.com/mohammad-noor');
+    await expect(modal.locator('.cal-modal__external')).toHaveAttribute(
+      'href',
+      'https://cal.com/mohammad-noor'
+    );
 
     await modal.locator('[data-cal-close]').click();
     await expect(modal).not.toBeVisible();

@@ -349,6 +349,56 @@
     min-width: 0;
   }
 
+  .cal-modal__topbar-left {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-width: 0;
+    flex: 1;
+  }
+
+  .cal-modal__back {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    min-height: 44px;
+    min-width: 44px;
+    padding: 0.45rem 0.85rem;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    background: var(--surface-card);
+    color: var(--ink);
+    font-family: var(--font-body);
+    font-size: var(--step-small);
+    font-weight: 600;
+    white-space: nowrap;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition:
+      background-color 160ms ease-out,
+      border-color 160ms ease-out,
+      color 160ms ease-out,
+      transform 140ms ease-out;
+  }
+
+  .cal-modal__back[hidden] {
+    display: none;
+  }
+
+  .cal-modal__back svg {
+    flex-shrink: 0;
+    transition: transform 160ms ease-out;
+  }
+
+  .cal-modal__back:active {
+    transform: scale(0.97);
+  }
+
+  .cal-modal__back:focus-visible {
+    outline: 2px solid var(--pine);
+    outline-offset: 2px;
+  }
+
   .cal-modal__url-pill {
     display: inline-flex;
     align-items: center;
@@ -455,6 +505,16 @@
     .cal-modal__close:hover {
       background: var(--surface-parchment);
       border-color: color-mix(in oklch, var(--ink) 28%, var(--surface-stone));
+    }
+
+    .cal-modal__back:hover {
+      background: var(--surface-parchment);
+      border-color: color-mix(in oklch, var(--pine) 35%, var(--surface-stone));
+      color: var(--pine);
+    }
+
+    .cal-modal__back:hover svg {
+      transform: translateX(-2px);
     }
   }
 
@@ -843,8 +903,64 @@
     }
   }
 
+  @media (max-width: 639px) {
+    .cal-modal[data-cal-view="event"] .cal-modal__url-pill {
+      display: none;
+    }
+  }
+
   @media (max-width: 459px) {
-    .cal-modal__url-pill {
+    .cal-modal__topbar-left {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-width: 0;
+    flex: 1;
+  }
+
+  .cal-modal__back {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    min-height: 44px;
+    min-width: 44px;
+    padding: 0.45rem 0.85rem;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    background: var(--surface-card);
+    color: var(--ink);
+    font-family: var(--font-body);
+    font-size: var(--step-small);
+    font-weight: 600;
+    white-space: nowrap;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition:
+      background-color 160ms ease-out,
+      border-color 160ms ease-out,
+      color 160ms ease-out,
+      transform 140ms ease-out;
+  }
+
+  .cal-modal__back[hidden] {
+    display: none;
+  }
+
+  .cal-modal__back svg {
+    flex-shrink: 0;
+    transition: transform 160ms ease-out;
+  }
+
+  .cal-modal__back:active {
+    transform: scale(0.97);
+  }
+
+  .cal-modal__back:focus-visible {
+    outline: 2px solid var(--pine);
+    outline-offset: 2px;
+  }
+
+  .cal-modal__url-pill {
       padding: 0.35rem 0.6rem;
       font-size: 0.75rem;
     }
@@ -859,6 +975,8 @@
     .cal-modal::backdrop,
     .cal-modal__shell,
     .cal-modal__skeleton,
+    .cal-modal__back,
+    .cal-modal__back svg,
     .cal-modal__external,
     .cal-modal__close,
     .cal-modal__copy-email,

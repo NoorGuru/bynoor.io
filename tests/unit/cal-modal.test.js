@@ -21,6 +21,7 @@ function createModalDom() {
       aria-labelledby="cal-modal-title"
       aria-describedby="cal-modal-subtitle"
       data-cal-state="idle"
+      data-cal-view="profile"
     >
       <div class="cal-modal__shell">
         <div class="cal-modal__handle" aria-hidden="true"></div>
@@ -48,6 +49,7 @@ function createModalDom() {
           </button>
         </aside>
         <header class="cal-modal__topbar">
+          <button type="button" data-cal-back hidden aria-label="Back to all meeting types">All meetings</button>
           <span data-cal-url-label>cal.com/mohammad-noor</span>
           <a href="https://cal.com/mohammad-noor" target="_blank" rel="noopener noreferrer" data-cal-external>
             Open in new tab
@@ -248,15 +250,40 @@ describe('initCalModal', () => {
     expect(slowHint.hidden).toBe(true);
     expect(dialog.querySelector('[data-cal-live]').textContent).toBe('Schedule loaded');
 
-    // eventTypeSelected updates external links, URL pill, and SDK card
+    // Back button starts hidden in profile view
+    const backBtn = dialog.querySelector('[data-cal-back]');
+    expect(backBtn.hidden).toBe(true);
+    expect(dialog.getAttribute('data-cal-view')).toBe('profile');
+
+    // eventTypeSelected updates external links, URL pill, SDK card, and reveals back button
     sdk.emit('eventTypeSelected', {
       eventType: { title: '30 Min Intro Call', slug: '30min' },
     });
+    expect(backBtn.hidden).toBe(false);
+    expect(dialog.getAttribute('data-cal-view')).toBe('event');
     expect(dialog.querySelector('[data-cal-sdk-title]').textContent).toBe('30 Min Intro Call');
     expect(dialog.querySelector('[data-cal-url-label]').textContent).toBe('cal.com/mohammad-noor/30min');
     dialog.querySelectorAll('[data-cal-external]').forEach((el) => {
       expect(el.getAttribute('href')).toBe('https://cal.com/mohammad-noor/30min');
     });
+
+    // Clicking back resets to profile list and hides back button
+    const inlineCallsBeforeBack = sdk.nsCalls.filter(([m]) => m === 'inline').length;
+    backBtn.click();
+    expect(backBtn.hidden).toBe(true);
+    expect(dialog.getAttribute('data-cal-view')).toBe('profile');
+    expect(dialog.querySelector('[data-cal-url-label]').textContent).toBe('cal.com/mohammad-noor');
+    dialog.querySelectorAll('[data-cal-external]').forEach((el) => {
+      expect(el.getAttribute('href')).toBe('https://cal.com/mohammad-noor');
+    });
+    const inlineCalls = sdk.nsCalls.filter(([m]) => m === 'inline');
+    expect(inlineCalls.length).toBe(inlineCallsBeforeBack + 1);
+    expect(inlineCalls.at(-1)[1].calLink).toBe('mohammad-noor');
+
+    // navigatedToBooker also reveals back button
+    sdk.emit('navigatedToBooker');
+    expect(backBtn.hidden).toBe(false);
+    expect(dialog.getAttribute('data-cal-view')).toBe('event');
 
     // bookingSuccessfulV2 updates status to confirmed and tracks analytics
     sdk.emit('bookingSuccessfulV2', { title: '30 Min Intro Call' });

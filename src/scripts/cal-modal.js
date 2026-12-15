@@ -127,10 +127,12 @@ export function initCalModal({ embedLoader = EmbedSnippet, slowTimeoutMs = 8000 
 
   const shell = dialog.querySelector('.cal-modal__shell');
   const embedEl = dialog.querySelector('[data-cal-embed]');
+  const embedScrollEl = dialog.querySelector('.cal-modal__embed-scroll');
   const fallbackEl = dialog.querySelector('[data-cal-fallback]');
   const slowHintEl = dialog.querySelector('[data-cal-slow-hint]');
   const urlLabelEl = dialog.querySelector('[data-cal-url-label]');
   const externalLinks = Array.from(dialog.querySelectorAll('[data-cal-external]'));
+  const backBtn = dialog.querySelector('[data-cal-back]');
   const closeBtn = dialog.querySelector('[data-cal-close]');
   const retryBtn = dialog.querySelector('[data-cal-retry]');
   const copyBtn = dialog.querySelector('[data-cal-copy-email]');
@@ -154,6 +156,13 @@ export function initCalModal({ embedLoader = EmbedSnippet, slowTimeoutMs = 8000 
   function setState(nextState) {
     currentState = nextState;
     dialog.setAttribute('data-cal-state', nextState);
+  }
+
+  function setView(view) {
+    dialog.setAttribute('data-cal-view', view);
+    if (backBtn) {
+      backBtn.hidden = view !== 'event';
+    }
   }
 
   function announce(text) {
@@ -221,6 +230,7 @@ export function initCalModal({ embedLoader = EmbedSnippet, slowTimeoutMs = 8000 
     ns('on', {
       action: 'eventTypeSelected',
       callback: (event) => {
+        setView('event');
         const eventType = event?.detail?.data?.eventType;
         if (eventType?.title && sdkTitleEl) {
           sdkTitleEl.textContent = eventType.title;
@@ -236,6 +246,13 @@ export function initCalModal({ embedLoader = EmbedSnippet, slowTimeoutMs = 8000 
             `cal.com/${CAL_USERNAME}/${safeSlug}`
           );
         }
+      },
+    });
+
+    ns('on', {
+      action: 'navigatedToBooker',
+      callback: () => {
+        setView('event');
       },
     });
 
@@ -342,7 +359,6 @@ export function initCalModal({ embedLoader = EmbedSnippet, slowTimeoutMs = 8000 
 
     lastTrigger = trigger || document.activeElement;
     const { calLink, externalUrl, displayLabel } = extractCalLink(href);
-    updateExternalTarget(externalUrl, displayLabel);
 
     updateClock();
     if (clockTimer) clearInterval(clockTimer);
@@ -368,6 +384,8 @@ export function initCalModal({ embedLoader = EmbedSnippet, slowTimeoutMs = 8000 
     }
 
     if (!mountedCalLink || mountedCalLink !== calLink || currentState === 'error') {
+      updateExternalTarget(externalUrl, displayLabel);
+      setView(calLink === CAL_USERNAME ? 'profile' : 'event');
       if (mountedCalLink && mountedCalLink !== calLink && embedEl) {
         embedEl.innerHTML = '';
       }
@@ -454,6 +472,24 @@ export function initCalModal({ embedLoader = EmbedSnippet, slowTimeoutMs = 8000 
   }
 
   document.addEventListener('click', handleDocumentClick);
+
+  if (backBtn) {
+    backBtn.addEventListener('click', () => {
+      setView('profile');
+      updateExternalTarget(CAL_BASE, `cal.com/${CAL_USERNAME}`);
+      if (embedEl) {
+        embedEl.innerHTML = '';
+      }
+      if (embedScrollEl) {
+        embedScrollEl.scrollTop = 0;
+      }
+      mountCalEmbed(CAL_USERNAME);
+      if (closeBtn && typeof closeBtn.focus === 'function') {
+        closeBtn.focus({ preventScroll: true });
+      }
+      announce('Showing all meeting types');
+    });
+  }
 
   if (closeBtn) {
     closeBtn.addEventListener('click', () => close());
