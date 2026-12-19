@@ -196,6 +196,16 @@ describe('Links Section', () => {
     expect(instagramLink.querySelector('.links__world-platform').textContent).toBe('Instagram');
     expect(instagramLink.textContent).toContain('@bynoor.io');
   });
+
+  it('GitHub world references bynoorio product lab', () => {
+    const linksSection = document.querySelector('#links');
+    const githubLink = linksSection.querySelector('a[href="https://github.com/mohnoor94"]');
+    expect(githubLink).not.toBeNull();
+    expect(githubLink.textContent).toContain('@bynoorio');
+    expect(githubLink.textContent).toContain('bynoorio product lab');
+    expect(githubLink.getAttribute('aria-label')).toContain('bynoorio product lab');
+    expect(githubLink.textContent).not.toContain('NoorGuru');
+  });
 });
 
 describe('Projects Section', () => {
@@ -224,7 +234,7 @@ describe('Projects Section', () => {
     expect(nebulaLive.getAttribute('target')).toBe('_blank');
     expect(nebulaLive.getAttribute('rel')).toContain('noopener');
 
-    const nebulaRepo = document.querySelector('#projects a[href="https://github.com/NoorGuru/nebula"]');
+    const nebulaRepo = document.querySelector('#projects a[href="https://github.com/bynoorio/nebula"]');
     expect(nebulaRepo).not.toBeNull();
     expect(nebulaRepo.getAttribute('target')).toBe('_blank');
     expect(nebulaRepo.getAttribute('rel')).toContain('noopener');
@@ -236,7 +246,7 @@ describe('Projects Section', () => {
     expect(auraLive.getAttribute('target')).toBe('_blank');
     expect(auraLive.getAttribute('rel')).toContain('noopener');
 
-    expect(document.querySelector('#projects a[href="https://github.com/NoorGuru/irec"]')).toBeNull();
+    expect(document.querySelector('#projects a[href="https://github.com/bynoorio/irec"]')).toBeNull();
   });
 
   it('featured project browser chrome has https URL pill, green status dot with LIVE · PRODUCTION, and window controls', () => {

@@ -165,7 +165,7 @@ Always open to conversations about AI in developer tooling, platform engineering
 ## Social Links
 - LinkedIn: https://www.linkedin.com/in/mohnoor94
 - GitHub: https://github.com/mohnoor94
-- GitHub Organizations: https://github.com/NoorGuru (Product Lab), https://github.com/GoBanana-io (AI Agent Tooling)
+- GitHub Organizations: https://github.com/bynoorio (Product Lab), https://github.com/GoBanana-io (AI Agent Tooling)
 - YouTube: https://www.youtube.com/c/CodeWithNoor
 - Instagram: https://www.instagram.com/bynoor.io
 - Twitter/X: https://x.com/mohnoor94
